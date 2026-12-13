@@ -7,7 +7,10 @@ type Props = {
 
 const LANDING_OFFSET = 100;
 const BUBBLE_HALF = 36;
-const BUBBLE_TOP_SPACE = 80;
+// Gap between the finger and the bottom of the bubble, in px.
+const BUBBLE_GAP = 48;
+// Bubble height (h-14 = 56px) plus the gap, plus a small top margin.
+const BUBBLE_TOP_SPACE = 56 + BUBBLE_GAP + 8;
 
 const LetterScrubber = ({ letters }: Props) => {
   const barRef = useRef<HTMLDivElement>(null);
@@ -88,9 +91,9 @@ const LetterScrubber = ({ letters }: Props) => {
     >
       {scrub && (
         <div
-          style={{ left: scrub.x, top: scrub.y }}
+          style={{ left: scrub.x, top: scrub.y - BUBBLE_GAP }}
           className={twMerge(
-            "fixed -translate-x-1/2 -translate-y-[calc(100%+12px)]",
+            "fixed -translate-x-1/2 -translate-y-full",
             "pointer-events-none flex h-14 w-14 items-center justify-center",
             "rounded-2xl bg-zinc-800/90",
             "text-3xl font-bold text-white",
