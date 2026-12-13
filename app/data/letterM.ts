@@ -260,13 +260,6 @@ export const letterM: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Maybe",
   },
   {
-    id: generateId("Marina Bay Sands (Place)"),
-    name: "Marina Bay Sands (Place)",
-    images: getImages({ name: "marina_bay_sands", formatStatic: "png" }),
-    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=MBS%20(Place)",
-    tags: ["place"],
-  },
-  {
     id: generateId("Mayonnaise"),
     name: "Mayonnaise",
     images: getImages({
@@ -275,6 +268,13 @@ export const letterM: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mayonnaise",
+  },
+  {
+    id: generateId("Marina Bay Sands (Place)"),
+    name: "Marina Bay Sands (Place)",
+    images: getImages({ name: "marina_bay_sands", formatStatic: "png" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=MBS%20(Place)",
+    tags: ["place"],
   },
   {
     id: generateId("Mcdonald's (Brand)"),

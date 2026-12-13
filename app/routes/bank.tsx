@@ -1,5 +1,5 @@
 import { usePrevious, useWindowScroll } from "@uidotdev/usehooks";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { PiArrowFatLinesUpFill } from "react-icons/pi";
 import { useFetcher } from "react-router";
 import { twMerge } from "tailwind-merge";
@@ -155,17 +155,26 @@ export default function Bank() {
       >
         {filteredSigns.map((sign) => {
           return (
-            <div key={sign.id} className="flex flex-col">
-              <BankButton
-                sign={sign}
-                isOpen={visibleImages === sign.id}
-                handleToggleVisible={() => handleToggleVisible(sign.id)}
-                hasClickedGif={hasClickedGif}
-                setHasClickedGif={setHasClickedGif}
-              />
+            <Fragment key={sign.id}>
+              <div className="flex flex-col">
+                <BankButton
+                  sign={sign}
+                  isOpen={visibleImages === sign.id}
+                  handleToggleVisible={() => handleToggleVisible(sign.id)}
+                  hasClickedGif={hasClickedGif}
+                  setHasClickedGif={setHasClickedGif}
+                />
 
-              {IS_DEV && <p className="text-center">{sign.id}</p>}
-            </div>
+                {IS_DEV && <p className="text-center">{sign.id}</p>}
+              </div>
+
+              {/* TEMPORARY: the NTU index lists Candle twice. This empty cell
+                  keeps the dev grid column-aligned with the site. Remove if
+                  the site fixes its index. */}
+              {IS_DEV && inputValue.trim() === "" && sign.name === "Candle" && (
+                <div aria-hidden="true" />
+              )}
+            </Fragment>
           );
         })}
       </section>
