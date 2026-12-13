@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-DailyHands is a web app for practicing Singapore Sign Language (SgSL) signs. It is a React Router v7 framework-mode app (SSR enabled) with Tailwind CSS v4 and daisyUI 5. It is one folder of the larger "Project DailyHands" monorepo-style parent folder.
+DailyHands is a web app for practicing Singapore Sign Language (SgSL) signs. It is a React Router v8 framework-mode app (SSR enabled, React 19.3) with Tailwind CSS v4 and daisyUI 5. It is one folder of the larger "Project DailyHands" monorepo-style parent folder.
 
 ## Commands
 
@@ -71,9 +71,14 @@ daisyUI components are used heavily (`btn`, `drawer`, `input`, `progress`, `load
 
 ### Deployment
 
-Multi-stage [Dockerfile](Dockerfile) (node:20-alpine) builds and runs `npm run start`; the app is also deployed on Vercel with `@vercel/analytics` and `@vercel/speed-insights` embedded in `root.tsx`.
+Multi-stage [Dockerfile](Dockerfile) (node:24-alpine) builds and runs `npm run start`; the app is also deployed on Vercel with `@vercel/analytics` and `@vercel/speed-insights` embedded in `root.tsx`.
 
 ## Conventions
 
 - Path alias `~/*` → `app/*` (tsconfig `paths`).
 - `VERSION_NUMBER` in [app/utils/constants.ts](app/utils/constants.ts) is displayed site-wide and should be bumped in the same change as any notable feature; the README keeps a matching changelog.
+
+## Working Style
+
+- In any grilling session — `/grilling`, the `grill-with-docs` skill, or any request to be grilled — ask exactly **one question at a time** and wait for the answer before asking the next. Do not batch multiple questions into a round, and ignore the skills' default multi-question round format.
+- After a grilling session, if the task involves coding, the user will enter Plan mode manually. Do not start any edits after the grilling — stop once shared understanding is reached and wait for the plan.

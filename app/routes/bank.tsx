@@ -153,9 +153,6 @@ export default function Bank() {
           "gap-2 min-h-[50vh] auto-rows-min min-w-3/5 md:max-w-7xl",
         )}
       >
-        {/* Replicate extra slot from SgSL site */}
-        {IS_DEV && <button className="btn"></button>}
-
         {filteredSigns.map((sign) => {
           return (
             <div key={sign.id} className="flex flex-col">
