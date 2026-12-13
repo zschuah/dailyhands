@@ -1,9 +1,10 @@
 import { usePrevious } from "@uidotdev/usehooks";
-import { FaBars, FaTrophy } from "react-icons/fa6";
+import { FaTrophy } from "react-icons/fa6";
 import { TiArrowSortedDown, TiArrowSortedUp } from "react-icons/ti";
 import { useLocation, useNavigate } from "react-router";
 import SlotCounter from "react-slot-counter";
 import { twMerge } from "tailwind-merge";
+import HamburgerIcon from "~/assets/icons/HamburgerIcon";
 import { useAppContext } from "~/context/AppContext";
 
 type Props = {
@@ -15,14 +16,19 @@ const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { score } = useAppContext();
+  const { score, isMenuOpen, openMenu, closeMenu } = useAppContext();
   const prevScore = usePrevious(score);
 
   const handleClickLogo = () => {
+    closeMenu();
+
     if (location.pathname === "/") {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
+      // Wait a frame so the menu's scroll lock is released first
+      requestAnimationFrame(() => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
       });
     } else {
       navigate("/");
@@ -32,7 +38,7 @@ const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
   return (
     <nav
       className={twMerge(
-        "fixed top-5 h-16 w-9/10 max-w-3xl bg-zinc-300 rounded-full z-10",
+        "fixed top-5 h-16 w-9/10 max-w-3xl bg-zinc-300 rounded-full z-60",
         "transition duration-500 select-none",
         isScrolled && "bg-zinc-200 shadow-2xl",
         isHidden && "-translate-y-32",
@@ -52,6 +58,7 @@ const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
       </h1>
 
       <section
+        inert={!isScrolled}
         className={twMerge(
           "h-full flex items-center justify-between mx-6",
           "opacity-0 pointer-events-none transition duration-700",
@@ -77,9 +84,17 @@ const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
           )}
         </div>
 
-        <label htmlFor="my-drawer-1">
-          <FaBars className="cursor-pointer text-2xl" />
-        </label>
+        <button
+          id="menu-toggle"
+          type="button"
+          onClick={isMenuOpen ? closeMenu : openMenu}
+          aria-expanded={isMenuOpen}
+          aria-controls="main-menu"
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          className="cursor-pointer"
+        >
+          <HamburgerIcon isOpen={isMenuOpen} className="text-2xl" />
+        </button>
       </section>
     </nav>
   );

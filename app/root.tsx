@@ -11,8 +11,8 @@ import {
 } from "react-router";
 import type { Route } from "./+types/root";
 import "./app.css";
+import NavbarMenu from "./components/NavbarMenu";
 import { AppProvider } from "./context/AppContext";
-import Drawer from "./layouts/Drawer";
 import { VERSION_NUMBER } from "./utils/constants";
 
 export const links: Route.LinksFunction = () => [
@@ -54,15 +54,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <AppProvider>
-      <Drawer>
-        <Outlet />
+      <NavbarMenu />
+      <Outlet />
 
-        <div className="fixed bottom-5 right-5 md:right-10 select-none">
-          <p className="text-zinc-500/50 font-mono text-xs md:text-sm">
-            {VERSION_NUMBER}
-          </p>
-        </div>
-      </Drawer>
+      <div className="fixed bottom-5 right-5 md:right-10 select-none">
+        <p className="text-zinc-500/50 font-mono text-xs md:text-sm">
+          {VERSION_NUMBER}
+        </p>
+      </div>
     </AppProvider>
   );
 }
