@@ -5,6 +5,7 @@ import { useFetcher } from "react-router";
 import { twMerge } from "tailwind-merge";
 import supabase from "~/api/supabase";
 import BankButton from "~/components/BankButton";
+import LetterScrubber from "~/components/LetterScrubber";
 import NavbarIsland from "~/components/NavbarIsland";
 import { useSSRLocalStorage } from "~/hooks/useSSRLocalStorage";
 import { IS_DEV } from "~/utils/constants";
@@ -64,6 +65,14 @@ export default function Bank() {
     );
   }, [inputValue]);
 
+  const letters = useMemo(
+    () =>
+      Array.from(
+        new Set(filteredSigns.map((sign) => sign.id[0].toLowerCase())),
+      ).sort(),
+    [filteredSigns],
+  );
+
   const fetcher = useFetcher<{ isSuccess: boolean }>();
   const isUpdating = fetcher.state !== "idle";
   const isSuccess = fetcher.data?.isSuccess;
@@ -89,9 +98,12 @@ export default function Bank() {
     });
   };
 
+  const seenLetters = new Set<string>();
+
   return (
     <div className="bg-zinc-300 min-h-dvh grid place-items-center gap-8 p-8 pb-40">
       <NavbarIsland isScrolled isHidden={isNavHidden} />
+      <LetterScrubber letters={letters} />
 
       <h2 className="text-5xl pt-20">Bank</h2>
 
@@ -154,9 +166,18 @@ export default function Bank() {
         )}
       >
         {filteredSigns.map((sign) => {
+          const letter = sign.id[0].toLowerCase();
+          const isFirstOfLetter = !seenLetters.has(letter);
+          if (isFirstOfLetter) {
+            seenLetters.add(letter);
+          }
+
           return (
             <Fragment key={sign.id}>
-              <div className="flex flex-col">
+              <div
+                id={isFirstOfLetter ? `letter-${letter}` : undefined}
+                className="flex flex-col"
+              >
                 <BankButton
                   sign={sign}
                   isOpen={visibleImages === sign.id}

@@ -15,3 +15,4 @@ A platform for accessing and practicing common SgSL signs.
 - v0.3.0: Added Hard Mode
 - v0.4.0: Using ImageKit for STORAGE_URL
 - v0.5.0: Upgraded React Router to v8
+- v0.6.0: Added LetterScrubber
