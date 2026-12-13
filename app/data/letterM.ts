@@ -72,11 +72,11 @@ export const letterM: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Malay",
   },
   {
-    id: generateId("Malaysia (Place)"),
-    name: "Malaysia (Place)",
+    id: generateId("Malaysia (Country)"),
+    name: "Malaysia (Country)",
     images: getImages({ name: "malaysia", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Malaysia%20(Place)",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Mammal"),
@@ -224,7 +224,7 @@ export const letterM: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Marry",
   },
   {
-    id: generateId("Marsiling (Place)-"),
+    id: generateId("Marsiling (Place)"),
     name: "Marsiling (Place)",
     images: getImages({ name: "marsiling", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Marsiling%20(Place)",
@@ -361,15 +361,15 @@ export const letterM: SignProps[] = [
     tags: ["place"],
   },
   {
-    id: generateId("Mexico (Place)"),
-    name: "Mexico (Place)",
+    id: generateId("Mexico (Country)"),
+    name: "Mexico (Country)",
     images: getImages({
       name: "mexico",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mexico",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Microphone"),
@@ -487,15 +487,15 @@ export const letterM: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Money",
   },
   {
-    id: generateId("Mongolia (Place)"),
-    name: "Mongolia (Place)",
+    id: generateId("Mongolia (Country)"),
+    name: "Mongolia (Country)",
     images: getImages({
       name: "mongolia",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mongolia",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Monkey (Animal)"),

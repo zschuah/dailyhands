@@ -264,15 +264,15 @@ export const letterF: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Finish",
   },
   {
-    id: generateId("Finland (Place)"),
-    name: "Finland (Place)",
+    id: generateId("Finland (Country)"),
+    name: "Finland (Country)",
     images: getImages({
       name: "finland",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Finland",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Fire"),
@@ -514,15 +514,15 @@ export const letterF: SignProps[] = [
     tags: ["animal"],
   },
   {
-    id: generateId("France (Place)"),
-    name: "France (Place)",
+    id: generateId("France (Country)"),
+    name: "France (Country)",
     images: getImages({
       name: "france",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=France",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Free (Adj)"),
@@ -614,7 +614,7 @@ export const letterF: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Front",
   },
   {
-    id: generateId("Frozen"),
+    id: generateId("Frozen (Adj)"),
     name: "Frozen (Adj)",
     images: getImages({ name: "freeze", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Frozen%20(adjectif)",

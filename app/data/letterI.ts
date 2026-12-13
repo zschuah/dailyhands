@@ -87,11 +87,11 @@ export const letterI: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Indian",
   },
   {
-    id: generateId("Indonesia (Place)"),
-    name: "Indonesia (Place)",
+    id: generateId("Indonesia (Country)"),
+    name: "Indonesia (Country)",
     images: getImages({ name: "indonesia", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Indonesia%20(Place)",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Infection"),
@@ -300,26 +300,26 @@ export const letterI: SignProps[] = [
     tags: ["place"],
   },
   {
-    id: generateId("Ireland (Place)"),
-    name: "Ireland (Place)",
+    id: generateId("Ireland (Country)"),
+    name: "Ireland (Country)",
     images: getImages({
       name: "ireland",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Ireland",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
-    id: generateId("Italy (Place)"),
-    name: "Italy (Place)",
+    id: generateId("Italy (Country)"),
+    name: "Italy (Country)",
     images: getImages({
       name: "italy",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Italy",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Itchy"),

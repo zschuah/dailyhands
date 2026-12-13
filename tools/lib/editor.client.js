@@ -15,7 +15,7 @@
 
   function generateId(rootWord) {
     if (!rootWord) return "";
-    var ID_LENGTH = 5;
+    var ID_LENGTH = 6;
     var hashString = HASH(rootWord).toString();
     var firstBlock = rootWord
       .substring(0, 3)

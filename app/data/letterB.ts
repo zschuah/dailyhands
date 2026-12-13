@@ -124,15 +124,15 @@ export const letterB: SignProps[] = [
     tags: ["place"],
   },
   {
-    id: generateId("Bangladesh (Place)"),
-    name: "Bangladesh (Place)",
+    id: generateId("Bangladesh (Country)"),
+    name: "Bangladesh (Country)",
     images: getImages({
       name: "bangladesh",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bangladesh",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Bank (Noun)"),
@@ -351,15 +351,15 @@ export const letterB: SignProps[] = [
     tags: ["place"],
   },
   {
-    id: generateId("Belgium (Place)"),
-    name: "Belgium (Place)",
+    id: generateId("Belgium (Country)"),
+    name: "Belgium (Country)",
     images: getImages({
       name: "belgium",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Belgium",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Belief"),
@@ -656,7 +656,7 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Book%20(v)",
   },
   {
-    id: generateId("Boon Lay (Place"),
+    id: generateId("Boon Lay (Place)"),
     name: "Boon Lay (Place)",
     images: getImages({ name: "boon_lay", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Boon%20Lay%20(Place)",
@@ -748,15 +748,15 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Brain",
   },
   {
-    id: generateId("Brazil (Place)"),
-    name: "Brazil (Place)",
+    id: generateId("Brazil (Country)"),
+    name: "Brazil (Country)",
     images: getImages({
       name: "brazil",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Brazil",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Bread"),
@@ -825,15 +825,15 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Brown",
   },
   {
-    id: generateId("Brunei (Place)"),
-    name: "Brunei (Place)",
+    id: generateId("Brunei (Country)"),
+    name: "Brunei (Country)",
     images: getImages({
       name: "brunei",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Brunei",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Brush"),

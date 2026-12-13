@@ -157,15 +157,15 @@ export const letterD: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Delicious",
   },
   {
-    id: generateId("Denmark (Place)"),
-    name: "Denmark (Place)",
+    id: generateId("Denmark (Country)"),
+    name: "Denmark (Country)",
     images: getImages({
       name: "denmark",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Denmark",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Dentist"),

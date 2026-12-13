@@ -282,11 +282,11 @@ export const letterA: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Always",
   },
   {
-    id: generateId("America (Place)"),
-    name: "America (Place)",
+    id: generateId("America (Country)"),
+    name: "America (Country)",
     images: getImages({ name: "america", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=America%20(Place)",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Analyse"),
@@ -533,22 +533,22 @@ export const letterA: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Aunt",
   },
   {
-    id: generateId("Australia (Place)"),
-    name: "Australia (Place)",
+    id: generateId("Australia (Country)"),
+    name: "Australia (Country)",
     images: getImages({ name: "australia", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Australia%20(Place)",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
-    id: generateId("Austria (Place)"),
-    name: "Austria (Place)",
+    id: generateId("Austria (Country)"),
+    name: "Austria (Country)",
     images: getImages({
       name: "austria",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Austria",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Autumn"),

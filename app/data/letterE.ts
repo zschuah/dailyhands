@@ -89,15 +89,15 @@ export const letterE: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Egg",
   },
   {
-    id: generateId("Egypt (Place)"),
-    name: "Egypt (Place)",
+    id: generateId("Egypt (Country)"),
+    name: "Egypt (Country)",
     images: getImages({
       name: "egypt",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Egypt",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Eight (Numeral)"),
@@ -206,15 +206,15 @@ export const letterE: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Engaged%20(Marital%20status)",
   },
   {
-    id: generateId("England (Place)"),
-    name: "England (Place)",
+    id: generateId("England (Country)"),
+    name: "England (Country)",
     images: getImages({
       name: "england",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=England",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Enjoy"),

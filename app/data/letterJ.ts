@@ -16,11 +16,11 @@ export const letterJ: SignProps[] = [
     tags: ["month"],
   },
   {
-    id: generateId("Japan (Place)"),
-    name: "Japan (Place)",
+    id: generateId("Japan (Country)"),
+    name: "Japan (Country)",
     images: getImages({ name: "japan", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Japan%20(Place)",
-    tags: ["month"],
+    tags: ["country"],
   },
   {
     id: generateId("Jealous"),

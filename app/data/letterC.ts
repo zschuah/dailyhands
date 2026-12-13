@@ -45,15 +45,15 @@ export const letterC: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Calm%20(Noun)",
   },
   {
-    id: generateId("Cambodia (Place)"),
-    name: "Cambodia (Place)",
+    id: generateId("Cambodia (Country)"),
+    name: "Cambodia (Country)",
     images: getImages({
       name: "cambodia",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Cambodia",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Camel (Animal)"),
@@ -85,15 +85,15 @@ export const letterC: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Can",
   },
   {
-    id: generateId("Canada (Place)"),
-    name: "Canada (Place)",
+    id: generateId("Canada (Country)"),
+    name: "Canada (Country)",
     images: getImages({
       name: "canada",
       formatStatic: "png",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Canada",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Cancel"),
@@ -400,11 +400,11 @@ export const letterC: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Children",
   },
   {
-    id: generateId("China (Place)"),
-    name: "China (Place)",
+    id: generateId("China (Country)"),
+    name: "China (Country)",
     images: getImages({ name: "china", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=China%20(Place)",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Chinese"),

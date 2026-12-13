@@ -361,15 +361,15 @@ export const letterH: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Holiday",
   },
   {
-    id: generateId("Holland (Place)"),
-    name: "Holland (Place)",
+    id: generateId("Holland (Country)"),
+    name: "Holland (Country)",
     images: getImages({
       name: "holland",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Holland",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Home"),
@@ -469,15 +469,15 @@ export const letterH: SignProps[] = [
     tags: ["numeral"],
   },
   {
-    id: generateId("Hungary (Place)"),
-    name: "Hungary (Place)",
+    id: generateId("Hungary (Country)"),
+    name: "Hungary (Country)",
     images: getImages({
       name: "hungary",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Hungary",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Hungry"),

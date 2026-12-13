@@ -63,15 +63,15 @@ export const letterL: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lantern%20Festival",
   },
   {
-    id: generateId("Laos (Place)"),
-    name: "Laos (Place)",
+    id: generateId("Laos (Country)"),
+    name: "Laos (Country)",
     images: getImages({
       name: "laos",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Laos",
-    tags: ["place"],
+    tags: ["country"],
   },
   {
     id: generateId("Large"),

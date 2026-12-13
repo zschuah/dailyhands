@@ -15,7 +15,9 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 - **One chosen variant per sign.** Different site variants may depict the same sign (e.g. `FOOT_a` vs `FOOT_b`); the user's explicit choice is the source of truth.
 - **Variant identification is pixel-based**: compare the user's unoptimised Step 1 still against every variant's Step 1 still. Byte comparison fails because the site re-encodes (15,771 vs 15,600 bytes for an identical image). A correct match measures ~0; wrong variants measure 9–98.
 - **`_1` still = the site's Step 1** ("Units of Sign" → Step 1 → `img1_*`). It is not extracted from the GIF.
-- **Homographs**: hard-mode answers run through `getNormalised`, which strips parentheticals. `Foot (Unit)` therefore answers as "foot" and needs no exclusion; `Feet` normalises to "feet" and does need one (`FEEXA`). This logic is correct and unchanged.
+- **Homographs**: hard-mode answers run through `getNormalised`, which strips parentheticals. `Foot (Unit)` therefore answers as "foot" and needs no exclusion; `Feet` normalises to "feet" and does need one (`FEEYIE`). This logic is correct and unchanged.
+- **Country rename (2026-12-13)**: the 27 country entries moved from `(Place)` to `(Country)` and from the `place` tag to a new `country` tag in one migration. Their IDs changed (IDs derive from names); re-sync the Supabase `signs` table via the bank's dev "Update Signs" action. Display names remain frozen otherwise.
+- **ID length (2026-12-13)**: sign IDs moved from 5 to 6 characters (3 from the name + 3 from the hash) to remove the `March (Noun)`/`Marsiling (Place)` collision. Every ID changed; `PROBLEM_IDS`/`EXCLUDED_IDS` were recomputed and Supabase must be re-synced. Phase 1–4 history below uses the old 5-character IDs.
 
 ## Site facts (2026-12-13)
 
@@ -123,7 +125,7 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 - [ ] Land code changes with the upload, not before (otherwise 404s).
 - [ ] Treat word labels as unreliable; always use the stored `link` and verify emptiness on HTTP 200.
 - [ ] Keep the sweep polite: bounded concurrency, descriptive UA.
-- [ ] **Stale exclusion found in Phase 3:** `FRORO` in `EXCLUDED_IDS` matches no current entry. The entry is now `Frozen (Adj)`, whose ID differs, so the intended Frozen/Freeze hard-mode exclusion no longer applies. Pre-existing; fix separately (Phase 4 or its own change).
+- [x] **Frozen exclusion (resolved 2026-12-13):** the `Frozen (Adj)` entry's id literal was `generateId("Frozen")`, which produced `FRORO` and kept the exclusion working; the literal was corrected to the display name at the same time as the `Boon Lay (Place)` and `Marsiling (Place)` literals. After the 6-character migration the exclusion is `FROZGE`.
 
 ## Key evidence
 
@@ -170,7 +172,7 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 - **Tools added**: `tools/signs/phase3-gaps.mjs`, `phase3-preview.mjs`, `phase3-editor.mjs`; helpers `lib/ids.mjs` (verified replica of `generateId`) and `lib/log.mjs` (console tee to a file). Scripts: `signs:phase3`, `signs:phase3:targets`, `signs:phase3:preview`, `signs:phase3:editor`.
 - **Parser fix**: `tools/signs/lib/data.mjs` now tolerates the trailing comma Prettier adds to multi-line `getImages` calls. Before the fix the sweep thought 247 existing entries were missing (364 "gaps", 536 covered params); after it, all 785 entries / 736 bases / 783 params parse correctly.
 - **Gap sweep**: 117 targets / 116 addable / 1 empty (`At (preposition)`) / 164 variants / 38 multi-variant / 0 errors, 59 s. Artifacts `sign-images/phase3-targets.json` + `.csv`; live log `sign-images/phase3-gaps.log`.
-- **IDs**: the replica resolves 31 of 32 `EXCLUDED_IDS`; `FRORO` is stale (see Risks).
+- **IDs**: the replica resolves 31 of 32 `EXCLUDED_IDS`; `FRORO` appeared stale at the time (see Risks; resolved 2026-12-13).
 - **Previews**: **164/164** variant GIFs + Step 1s downloaded in 53 s (901.51 MB, 329 files, 0 errors); manifest at `phase3-preview/manifest.json`; live log `sign-images/phase3-preview.log`. GIFs verified animated (120–156 frames, 20 ms, looping).
 - **Editor**: `sign-images/phase3-review.html` — 117 cards, 164 animated previews **plus each variant's Step 1 still** (328 images total, labelled GIF / Step 1), editable name/base/tags/note, variant radios, live ID and collision warnings, `localStorage` autosave, section "Looks good", filters, export + copy JSON. Verified in Chrome from `file://`: 117 cards / 164 images; defaults correct (`Age (Verb)` → `age_verb` / `AGESJ`, warning for `Age (Noun)`); rename to `Able` triggers both the duplicate-name and `ABLYM` ID errors; export blocked with exactly the 38 missing variant choices, then clean; state survives reload.
 - **Empty card quirk**: the site index stores `At  (preposition)` with a double space in `frm-word`; the editor keys on the param as-is, so the card and its skip state are stable.

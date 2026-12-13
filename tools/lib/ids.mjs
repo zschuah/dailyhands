@@ -26,7 +26,7 @@ const getAlphaFromHash = (rootWord, alphaLength) => {
 
 export const generateId = (rootWord) => {
   if (!rootWord) return "";
-  const ID_LENGTH = 5;
+  const ID_LENGTH = 6;
 
   const firstBlock = rootWord
     .substring(0, 3)

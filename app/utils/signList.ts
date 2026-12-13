@@ -10,51 +10,51 @@ export const RAW_LIST = Object.values(letters).flat();
 
 // Kept in the bank for parity, but not playable.
 const PROBLEM_IDS = new Set<string>([
-  "ATDCW", // At (Preposition)  — site page empty; placeholder images
+  "ATIWNI", // At (Preposition)  — site page empty; placeholder images
 ]);
 
 // These are excluded from Hard Mode
 const EXCLUDED_IDS = new Set([
-  "ABLYM", // Able            Can
-  "ACTBL", // Actress         Actor
-  "ATFDR", // At sign         Asia
-  "BELYV", // Belief          Believe
-  "BUSSC", // Business        Busy
-  "CINTP", // Cinema          Movie
-  "CLOSQ", // Cloudy          Cloud
-  "CONBQ", // Condominium     Condo
-  "COUXY", // Cough Mixture   Cough Syrup
-  "CYCXS", // Cycle (Verb)    Bicycle
-  "DEAGY", // Death           Die
-  "ENDZF", // Endurance       Endure
-  "EXPTD", // Explosion       Explode
-  "FASQU", // Fast (Verb)     Fasting
-  "FEEXA", // Feet            Foot
-  "FILVI", // Film            Movie
-  "FREQS", // Freezing        Freeze
-  "FRORO", // Frozen          Freeze
-  "IMMWK", // Immediately     Immediate
-  "INVHX", // Investment      Invest
-  "INTGC", // IWDP
-  "INTLW", // IWD
-  "LANMK", // Lantern Festival    Mid-Autumn Festival
-  "LAUHK", // Laughter            Laugh
-  "LIGNT", // Light (Colour)      Clear (Adj)
-  "LONOZ", // Long ago            Ancient
-  "LONCI", // Long time ago       Ancient
-  "LOSKW", // Loss (Noun)         Lose (Verb)
-  "LOSQW", // Lost                Lose (Verb)
-  "MALGY", // Malay               Malaysia
-  "MARKQ", // Married             Marry
-  "MEAPM", // Meaning (Noun)      Mean (Verb)
-  "MOTDC", // Motorbike           Motorcycle
+  "ABLEAA", // Able            Can
+  "ACTYZH", // Actress         Actor
+  "ATQENB", // At sign         Asia
+  "BELEXR", // Belief          Believe
+  "BUSCRE", // Business        Busy
+  "CINSPH", // Cinema          Movie
+  "CLOLBI", // Cloudy          Cloud
+  "CONLLO", // Condominium     Condo
+  "COUVWM", // Cough Mixture   Cough Syrup
+  "CYCQPK", // Cycle (Verb)    Bicycle
+  "DEAAAG", // Death           Die
+  "ENDSWD", // Endurance       Endure
+  "EXPUCX", // Explosion       Explode
+  "FASYMI", // Fast (Verb)     Fasting
+  "FEEYIE", // Feet            Foot
+  "FILGHG", // Film            Movie
+  "FREVLG", // Freezing        Freeze
+  "FROZGE", // Frozen          Freeze
+  "IMMWCA", // Immediately     Immediate
+  "INVDQH", // Investment      Invest
+  "INTQTC", // IWDP
+  "INTBMQ", // IWD
+  "LANRCG", // Lantern Festival    Mid-Autumn Festival
+  "LAUJXK", // Laughter            Laugh
+  "LIGFNL", // Light (Colour)      Clear (Adj)
+  "LONHOZ", // Long ago            Ancient
+  "LONELY", // Long time ago       Ancient
+  "LOSHKE", // Loss (Noun)         Lose (Verb)
+  "LOSSTO", // Lost                Lose (Verb)
+  "MALZKE", // Malay               Malaysia
+  "MARYKE", // Married             Marry
+  "MEAXNQ", // Meaning (Noun)      Mean (Verb)
+  "MOTBDI", // Motorbike           Motorcycle
 ]);
 
 export const SIGN_LIST = RAW_LIST.filter((sign) => !PROBLEM_IDS.has(sign.id));
 
 export const HARD_MODE_LIST = SIGN_LIST.filter(
   (sign) => !EXCLUDED_IDS.has(sign.id),
-  // (sign) => sign.id === "MCDWU",
+  // (sign) => sign.id === "MCDPLE",
 );
 
 export const AVAILABLE_LETTERS = Array.from(
