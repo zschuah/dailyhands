@@ -5,26 +5,42 @@ export const letterM: SignProps[] = [
   {
     id: generateId("Macau (Place)"),
     name: "Macau (Place)",
-    images: getImages({ name: "macau", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "macau",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Macau",
     tags: ["place"],
   },
   {
     id: generateId("Mad"),
     name: "Mad",
-    images: getImages({ name: "mad", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "mad",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mad",
   },
   {
     id: generateId("Magazine"),
     name: "Magazine",
-    images: getImages({ name: "magazine", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "magazine",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Magazine",
   },
   {
     id: generateId("Magic"),
     name: "Magic",
-    images: getImages({ name: "magic", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "magic",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Magic",
   },
   {
@@ -55,7 +71,11 @@ export const letterM: SignProps[] = [
   {
     id: generateId("Mammal"),
     name: "Mammal",
-    images: getImages({ name: "mammal", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "mammal",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mammal",
   },
   {
@@ -80,7 +100,11 @@ export const letterM: SignProps[] = [
   {
     id: generateId("Mandarin"),
     name: "Mandarin",
-    images: getImages({ name: "mandarin", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "mandarin",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mandarin",
   },
   {
@@ -111,26 +135,42 @@ export const letterM: SignProps[] = [
   {
     id: generateId("March (Noun)"),
     name: "March (Noun)",
-    images: getImages({ name: "march", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "march",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=March%20(Noun)%20(Activity)",
   },
   {
     id: generateId("March (Verb)"),
     name: "March (Verb)",
-    images: getImages({ name: "march", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "march",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=March%20(Verb)",
   },
   {
     id: generateId("Marina Barrage (Place)"),
     name: "Marina Barrage (Place)",
-    images: getImages({ name: "marina_barrage", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "marina_barrage",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Marina%20Barrage%20(place)",
     tags: ["place"],
   },
   {
     id: generateId("Marina Bay (Place)"),
     name: "Marina Bay (Place)",
-    images: getImages({ name: "marina_bay", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "marina_bay",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Marina%20Bay%20(place)",
     tags: ["place"],
   },
@@ -182,7 +222,11 @@ export const letterM: SignProps[] = [
   {
     id: generateId("Maybe"),
     name: "Maybe",
-    images: getImages({ name: "maybe", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "maybe",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Maybe",
   },
   {
@@ -220,13 +264,21 @@ export const letterM: SignProps[] = [
   {
     id: generateId("Medical Certificate"),
     name: "Medical Certificate",
-    images: getImages({ name: "medical_certificate", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "medical_certificate",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Medical%20Certificate",
   },
   {
     id: generateId("Medicine"),
     name: "Medicine",
-    images: getImages({ name: "medicine", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "medicine",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Medicine",
   },
   {
@@ -250,14 +302,22 @@ export const letterM: SignProps[] = [
   {
     id: generateId("Merlion (Place)"),
     name: "Merlion (Place)",
-    images: getImages({ name: "merlion", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "merlion",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Merlion%20(place)",
     tags: ["place"],
   },
   {
     id: generateId("Mexico (Place)"),
     name: "Mexico (Place)",
-    images: getImages({ name: "mexico", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "mexico",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mexico",
     tags: ["place"],
   },
@@ -270,7 +330,11 @@ export const letterM: SignProps[] = [
   {
     id: generateId("Mid-Autumn Festival"),
     name: "Mid-Autumn Festival",
-    images: getImages({ name: "lantern_festival", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "lantern_festival",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mid-Autumn%20Festival",
   },
   {
@@ -288,7 +352,11 @@ export const letterM: SignProps[] = [
   {
     id: generateId("Mile (Unit)"),
     name: "Mile (Unit)",
-    images: getImages({ name: "mile", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "mile",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mile%20(Unit%20of%20measurement)",
   },
   {
@@ -319,7 +387,11 @@ export const letterM: SignProps[] = [
   {
     id: generateId("Minute (Time)"),
     name: "Minute (Time)",
-    images: getImages({ name: "minute_time", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "minute_time",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Minute%20(time)",
   },
   {
@@ -337,14 +409,22 @@ export const letterM: SignProps[] = [
   {
     id: generateId("Mongolia (Place)"),
     name: "Mongolia (Place)",
-    images: getImages({ name: "mongolia", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "mongolia",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mongolia",
     tags: ["place"],
   },
   {
     id: generateId("Monkey (Animal)"),
     name: "Monkey (Animal)",
-    images: getImages({ name: "monkey", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "monkey",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Monkey%20(Animal)",
     tags: ["animal"],
   },
@@ -363,13 +443,21 @@ export const letterM: SignProps[] = [
   {
     id: generateId("Mooncake"),
     name: "Mooncake",
-    images: getImages({ name: "mooncake", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "mooncake",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mooncake",
   },
   {
     id: generateId("More"),
     name: "More",
-    images: getImages({ name: "more", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "more",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=More",
   },
   {
@@ -381,13 +469,21 @@ export const letterM: SignProps[] = [
   {
     id: generateId("Mosque"),
     name: "Mosque",
-    images: getImages({ name: "mosque", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "mosque",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mosque",
   },
   {
     id: generateId("Most"),
     name: "Most",
-    images: getImages({ name: "most", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "most",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Most",
   },
   {

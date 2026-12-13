@@ -23,20 +23,32 @@ export const letterG: SignProps[] = [
   {
     id: generateId("Germany (Place)"),
     name: "Germany (Place)",
-    images: getImages({ name: "germany", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "germany",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Germany",
     tags: ["place"],
   },
   {
     id: generateId("Ghost"),
     name: "Ghost",
-    images: getImages({ name: "ghost", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "ghost",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Ghost",
   },
   {
     id: generateId("Giddy"),
     name: "Giddy",
-    images: getImages({ name: "giddy", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "giddy",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Giddy",
   },
   {
@@ -66,7 +78,11 @@ export const letterG: SignProps[] = [
   {
     id: generateId("Glow stick"),
     name: "Glow stick",
-    images: getImages({ name: "glow_stick", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "glow_stick",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Glow%20stick",
   },
   {
@@ -108,7 +124,11 @@ export const letterG: SignProps[] = [
   {
     id: generateId("Gorilla (Animal)"),
     name: "Gorilla (Animal)",
-    images: getImages({ name: "gorilla", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "gorilla",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Gorilla%20(Animal)",
     tags: ["animal"],
   },
@@ -146,19 +166,31 @@ export const letterG: SignProps[] = [
   {
     id: generateId("Grave"),
     name: "Grave",
-    images: getImages({ name: "grave", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "grave",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Grave",
   },
   {
     id: generateId("Great"),
     name: "Great",
-    images: getImages({ name: "great", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "great",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Great",
   },
   {
     id: generateId("Greece (Place)"),
     name: "Greece (Place)",
-    images: getImages({ name: "greece", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "greece",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Greece",
     tags: ["place"],
   },
@@ -177,19 +209,31 @@ export const letterG: SignProps[] = [
   {
     id: generateId("Grocer"),
     name: "Grocer",
-    images: getImages({ name: "grocer", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "grocer",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Grocer",
   },
   {
     id: generateId("Group"),
     name: "Group",
-    images: getImages({ name: "group", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "group",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Group",
   },
   {
     id: generateId("Guess"),
     name: "Guess",
-    images: getImages({ name: "guess", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "guess",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Guess",
   },
 ];

@@ -12,14 +12,22 @@ export const letterK: SignProps[] = [
   {
     id: generateId("Kallang River (Place)"),
     name: "Kallang River (Place)",
-    images: getImages({ name: "kallang_river", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "kallang_river",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Kallang%20river%20(place)",
     tags: ["place"],
   },
   {
     id: generateId("Kangaroo (Animal)"),
     name: "Kangaroo (Animal)",
-    images: getImages({ name: "kangaroo", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "kangaroo",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Kangaroo%20(Animal)",
     tags: ["animal"],
   },
@@ -63,7 +71,11 @@ export const letterK: SignProps[] = [
   {
     id: generateId("Kidney"),
     name: "Kidney",
-    images: getImages({ name: "kidney", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "kidney",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Kidney",
   },
   {
@@ -75,13 +87,21 @@ export const letterK: SignProps[] = [
   {
     id: generateId("Kind"),
     name: "Kind",
-    images: getImages({ name: "kind", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "kind",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Kind",
   },
   {
     id: generateId("King"),
     name: "King",
-    images: getImages({ name: "king", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "king",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=King",
   },
   {
@@ -93,7 +113,11 @@ export const letterK: SignProps[] = [
   {
     id: generateId("Kitten (Animal)"),
     name: "Kitten (Animal)",
-    images: getImages({ name: "kitten", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "kitten",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Kitten%20(Animal)",
     tags: ["animal"],
   },

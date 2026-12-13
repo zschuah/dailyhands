@@ -47,7 +47,11 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Incense"),
     name: "Incense",
-    images: getImages({ name: "incense", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "incense",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Incense",
   },
   {
@@ -65,7 +69,11 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Indian"),
     name: "Indian",
-    images: getImages({ name: "indian", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "indian",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Indian",
   },
   {
@@ -78,25 +86,41 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Infection"),
     name: "Infection",
-    images: getImages({ name: "infection", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "infection",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Infection%20(Medical)",
   },
   {
     id: generateId("Injection"),
     name: "Injection",
-    images: getImages({ name: "injection", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "injection",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Injection",
   },
   {
     id: generateId("Innocent (Adj)"),
     name: "Innocent (Adj)",
-    images: getImages({ name: "innocent", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "innocent",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Innocent%20(Adjective)",
   },
   {
     id: generateId("Innocent (Noun)"),
     name: "Innocent (Noun)",
-    images: getImages({ name: "innocent", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "innocent",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Innocent%20(Noun)",
   },
   {
@@ -169,19 +193,31 @@ export const letterI: SignProps[] = [
   {
     id: generateId("International"),
     name: "International",
-    images: getImages({ name: "international", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "international",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=International",
   },
   {
     id: generateId("International Week of Deaf People"),
     name: "International Week of Deaf People",
-    images: getImages({ name: "iwdp", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "iwdp",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=International%20Week%20of%20Deaf%20People",
   },
   {
     id: generateId("International Week of the Deaf"),
     name: "International Week of the Deaf",
-    images: getImages({ name: "iwd", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "iwd",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=International%20Week%20of%20the%20Deaf",
   },
   {
@@ -217,13 +253,21 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Invite"),
     name: "Invite",
-    images: getImages({ name: "invite", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "invite",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Invite",
   },
   {
     id: generateId("ION (Place)"),
     name: "ION (Place)",
-    images: getImages({ name: "ion_place", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "ion_place",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=ION%20(place)",
     tags: ["place"],
   },
@@ -237,27 +281,43 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Ireland (Place)"),
     name: "Ireland (Place)",
-    images: getImages({ name: "ireland", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "ireland",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Ireland",
     tags: ["place"],
   },
   {
     id: generateId("Italy (Place)"),
     name: "Italy (Place)",
-    images: getImages({ name: "italy", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "italy",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Italy",
     tags: ["place"],
   },
   {
     id: generateId("Itchy"),
     name: "Itchy",
-    images: getImages({ name: "itchy", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "itchy",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Itchy",
   },
   {
     id: generateId("Item"),
     name: "Item",
-    images: getImages({ name: "item", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "item",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Item",
   },
 ];

@@ -71,13 +71,21 @@ export const letterD: SignProps[] = [
   {
     id: generateId("Dear (Adj)"),
     name: "Dear (Adj)",
-    images: getImages({ name: "dear", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "dear",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Dear%20(Adj)",
   },
   {
     id: generateId("Death"),
     name: "Death",
-    images: getImages({ name: "die", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "die",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Death",
   },
   {
@@ -90,7 +98,11 @@ export const letterD: SignProps[] = [
   {
     id: generateId("Decide"),
     name: "Decide",
-    images: getImages({ name: "decide", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "decide",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Decide",
   },
   {
@@ -108,7 +120,11 @@ export const letterD: SignProps[] = [
   {
     id: generateId("Deepavali"),
     name: "Deepavali",
-    images: getImages({ name: "deepavali", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "deepavali",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Deepavali",
   },
   {
@@ -121,7 +137,11 @@ export const letterD: SignProps[] = [
   {
     id: generateId("Defecate"),
     name: "Defecate",
-    images: getImages({ name: "defecate", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "defecate",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Defecate",
   },
   {
@@ -139,20 +159,32 @@ export const letterD: SignProps[] = [
   {
     id: generateId("Denmark (Place)"),
     name: "Denmark (Place)",
-    images: getImages({ name: "denmark", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "denmark",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Denmark",
     tags: ["place"],
   },
   {
     id: generateId("Dentist"),
     name: "Dentist",
-    images: getImages({ name: "dentist", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "dentist",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Dentist",
   },
   {
     id: generateId("Depression"),
     name: "Depression",
-    images: getImages({ name: "depression", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "depression",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Depression",
   },
   {
@@ -177,31 +209,51 @@ export const letterD: SignProps[] = [
   {
     id: generateId("Diabetes"),
     name: "Diabetes",
-    images: getImages({ name: "diabetes", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "diabetes",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Diabetes",
   },
   {
     id: generateId("Dialect"),
     name: "Dialect",
-    images: getImages({ name: "dialect", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "dialect",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Dialect",
   },
   {
     id: generateId("Die"),
     name: "Die",
-    images: getImages({ name: "die", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "die",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Die",
   },
   {
     id: generateId("Diet"),
     name: "Diet",
-    images: getImages({ name: "diet", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "diet",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Diet",
   },
   {
     id: generateId("Different"),
     name: "Different",
-    images: getImages({ name: "different", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "different",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Different",
   },
   {
@@ -298,7 +350,11 @@ export const letterD: SignProps[] = [
   {
     id: generateId("Dizzy"),
     name: "Dizzy",
-    images: getImages({ name: "dizzy", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "dizzy",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Dizzy",
   },
   {
@@ -341,14 +397,22 @@ export const letterD: SignProps[] = [
   {
     id: generateId("Dolphin (Animal)"),
     name: "Dolphin (Animal)",
-    images: getImages({ name: "dolphin", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "dolphin",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Dolphin%20(Animal)",
     tags: ["animal"],
   },
   {
     id: generateId("Donor"),
     name: "Donor",
-    images: getImages({ name: "donor", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "donor",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Donor",
   },
   {
@@ -360,13 +424,21 @@ export const letterD: SignProps[] = [
   {
     id: generateId("Dragon Boat Festival"),
     name: "Dragon Boat Festival",
-    images: getImages({ name: "dragon_boat_festival", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "dragon_boat_festival",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Dragon%20Boat%20Festival",
   },
   {
     id: generateId("Drama"),
     name: "Drama",
-    images: getImages({ name: "drama", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "drama",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Drama",
   },
   {
@@ -409,25 +481,41 @@ export const letterD: SignProps[] = [
   {
     id: generateId("Drought"),
     name: "Drought",
-    images: getImages({ name: "drought", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "drought",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Drought",
   },
   {
     id: generateId("Drowsy"),
     name: "Drowsy",
-    images: getImages({ name: "drowsy", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "drowsy",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Drowsy",
   },
   {
     id: generateId("Drum"),
     name: "Drum",
-    images: getImages({ name: "drum", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "drum",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Drum",
   },
   {
     id: generateId("Drunk"),
     name: "Drunk",
-    images: getImages({ name: "drunk", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "drunk",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Drunk%20(adjective)",
   },
   {
@@ -453,7 +541,11 @@ export const letterD: SignProps[] = [
   {
     id: generateId("Dumb"),
     name: "Dumb",
-    images: getImages({ name: "dumb", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "dumb",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Dumb",
   },
   {

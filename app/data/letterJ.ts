@@ -31,7 +31,11 @@ export const letterJ: SignProps[] = [
   {
     id: generateId("Jeans"),
     name: "Jeans",
-    images: getImages({ name: "jeans", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "jeans",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Jeans",
   },
   {
@@ -55,7 +59,11 @@ export const letterJ: SignProps[] = [
   {
     id: generateId("Joint (Noun)"),
     name: "Joint (Noun)",
-    images: getImages({ name: "joint", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "joint",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Joint%20(Noun)",
   },
   {
@@ -88,7 +96,11 @@ export const letterJ: SignProps[] = [
   {
     id: generateId("Jungle"),
     name: "Jungle",
-    images: getImages({ name: "jungle", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "jungle",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Jungle",
   },
   {
@@ -101,7 +113,11 @@ export const letterJ: SignProps[] = [
   {
     id: generateId("Just"),
     name: "Just",
-    images: getImages({ name: "just", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "just",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Just",
   },
 ];

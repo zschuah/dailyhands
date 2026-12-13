@@ -35,14 +35,22 @@ export const letterE: SignProps[] = [
   {
     id: generateId("East Coast (Place)"),
     name: "East Coast (Place)",
-    images: getImages({ name: "east_coast", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "east_coast",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=East%20Coast%20(place)",
     tags: ["place"],
   },
   {
     id: generateId("Easter"),
     name: "Easter",
-    images: getImages({ name: "easter", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "easter",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Easter",
   },
   {
@@ -72,7 +80,11 @@ export const letterE: SignProps[] = [
   {
     id: generateId("Egypt (Place)"),
     name: "Egypt (Place)",
-    images: getImages({ name: "egypt", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "egypt",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Egypt",
     tags: ["place"],
   },
@@ -112,7 +124,11 @@ export const letterE: SignProps[] = [
   {
     id: generateId("Emergency"),
     name: "Emergency",
-    images: getImages({ name: "emergency", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "emergency",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Emergency",
   },
   {
@@ -124,13 +140,21 @@ export const letterE: SignProps[] = [
   {
     id: generateId("Endurance"),
     name: "Endurance",
-    images: getImages({ name: "endure", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "endure",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Endurance",
   },
   {
     id: generateId("Endure"),
     name: "Endure",
-    images: getImages({ name: "endure", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "endure",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Endure",
   },
   {
@@ -142,20 +166,32 @@ export const letterE: SignProps[] = [
   {
     id: generateId("England (Place)"),
     name: "England (Place)",
-    images: getImages({ name: "england", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "england",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=England",
     tags: ["place"],
   },
   {
     id: generateId("Enjoy"),
     name: "Enjoy",
-    images: getImages({ name: "enjoy", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "enjoy",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Enjoy",
   },
   {
     id: generateId("Enough"),
     name: "Enough",
-    images: getImages({ name: "enough", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "enough",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Enough",
   },
   {
@@ -167,7 +203,11 @@ export const letterE: SignProps[] = [
   {
     id: generateId("Entertainment"),
     name: "Entertainment",
-    images: getImages({ name: "entertainment", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "entertainment",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Entertainment",
   },
   {
@@ -179,7 +219,11 @@ export const letterE: SignProps[] = [
   {
     id: generateId("Escape"),
     name: "Escape",
-    images: getImages({ name: "escape", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "escape",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Escape",
   },
   {
@@ -218,7 +262,11 @@ export const letterE: SignProps[] = [
   {
     id: generateId("Event"),
     name: "Event",
-    images: getImages({ name: "event", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "event",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Event",
   },
   {
@@ -230,25 +278,41 @@ export const letterE: SignProps[] = [
   {
     id: generateId("Exam"),
     name: "Exam",
-    images: getImages({ name: "exam", formatStatic: "jpg", formatAnimated: "webp" }),
+    images: getImages({
+      name: "exam",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Exam",
   },
   {
     id: generateId("Exchange (Noun)"),
     name: "Exchange (Noun)",
-    images: getImages({ name: "exchange", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "exchange",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Exchange%20(noun)",
   },
   {
     id: generateId("Exchange (Verb)"),
     name: "Exchange (Verb)",
-    images: getImages({ name: "exchange", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "exchange",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Exchange%20(verb)",
   },
   {
     id: generateId("Excited"),
     name: "Excited",
-    images: getImages({ name: "excited", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "excited",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Excited",
   },
   {
@@ -279,13 +343,21 @@ export const letterE: SignProps[] = [
   {
     id: generateId("Explode"),
     name: "Explode",
-    images: getImages({ name: "explode", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "explode",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Explode",
   },
   {
     id: generateId("Explosion"),
     name: "Explosion",
-    images: getImages({ name: "explode", formatStatic: "png", formatAnimated: "webp" }),
+    images: getImages({
+      name: "explode",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Explosion",
   },
 ];
