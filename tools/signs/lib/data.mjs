@@ -23,15 +23,19 @@ export function loadBases(dataDir) {
     const src = fs.readFileSync(path.join(dataDir, file), "utf8");
     for (const block of src.split(/\{\s*\n\s*id: generateId/).slice(1)) {
       const name = (block.match(/name:\s*"([^"]+)"/) || [])[1];
-      const images = block.match(/getImages\("([^"]+)",\s*"([^"]+)"\)/);
+      const images =
+        block.match(
+          /getImages\(\{\s*name:\s*"([^"]+)"\s*,\s*formatStatic:\s*"([^"]+)"(?:\s*,\s*formatAnimated:\s*"([^"]+)")?\s*\}\)/,
+        ) || block.match(/getImages\("([^"]+)",\s*"([^"]+)"\)/);
       const link = (block.match(/link:\s*"([^"]+)"/) || [])[1] || "";
       if (!name || !images) continue;
 
-      const [, base, fmt] = images;
+      const [, base, fmt, animatedFmt = "gif"] = images;
       if (!bases.has(base)) {
         bases.set(base, {
           base,
           fmt,
+          animatedFmt,
           names: [],
           links: [],
           link,

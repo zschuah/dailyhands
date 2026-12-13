@@ -18,9 +18,13 @@ const DEFAULT_SIGN_IMAGES = path.resolve(REPO_ROOT, "..", "sign-images");
 
 const SRC_FOLDER = "261213_movie";
 const OUT_FOLDER = "optimised";
+const LOCAL_STILLS = "260705_meeting";
 const OVER_BUDGET_BYTES = 500 * 1024;
+const DEFAULT_KEEP_GIF_UNDER = 2 * 1024 * 1024; // 2 MiB
 
 export const PHASE2_COLUMNS = [
+  "output_format",
+  "output_bytes",
   "webp_bytes",
   "ratio",
   "quality",
@@ -36,6 +40,8 @@ export const PHASE2_COLUMNS = [
 export const FLAG_COLUMNS = [
   "base",
   "entries",
+  "output_format",
+  "output_bytes",
   "phase2_status",
   "phase2_flags",
   "gif_bytes",
@@ -49,15 +55,19 @@ export const FLAG_COLUMNS = [
 ];
 
 function usage() {
-  console.log(`Phase 2 — encode sign GIFs to animated WebP
+  console.log(`Phase 2b — build the mixed GIF/WebP upload set
 
 Usage: node tools/signs/optimise.mjs [options]
 
-  --only base1,base2    Limit to image bases (e.g. can,clinic)
-  --quality N           Default WebP quality (default 80)
-  --overrides FILE      Per-base overrides JSON (default <sign-images>/phase2-overrides.json)
-  --force               Re-encode bases that already look done
-  --sign-images PATH    sign-images folder (default ../../../sign-images)
+  --only base1,base2        Limit to image bases
+  --quality N               WebP quality for encoded bases (default 80)
+  --keep-gif-under BYTES    Keep the source GIF at or below this size
+                            (default 2097152 = 2 MiB)
+  --overrides FILE          Per-base overrides JSON
+                            (default <sign-images>/phase2-overrides.json)
+  --clean                   Empty the output folder before rebuilding
+  --force                   Re-process bases already marked done
+  --sign-images PATH        sign-images folder (default ../../../sign-images)
 
 Per-base overrides: { "<base>": { "quality": 60, "width": 480 } }`);
 }
@@ -66,7 +76,9 @@ function parseArgs(argv) {
   const options = {
     only: null,
     quality: 80,
+    keepGifUnder: DEFAULT_KEEP_GIF_UNDER,
     overridesPath: null,
+    clean: false,
     force: false,
     signImages: DEFAULT_SIGN_IMAGES,
   };
@@ -84,8 +96,14 @@ function parseArgs(argv) {
       case "--quality":
         options.quality = Number(argv[++i]);
         break;
+      case "--keep-gif-under":
+        options.keepGifUnder = Number(argv[++i]);
+        break;
       case "--overrides":
         options.overridesPath = path.resolve(argv[++i]);
+        break;
+      case "--clean":
+        options.clean = true;
         break;
       case "--force":
         options.force = true;
@@ -104,6 +122,9 @@ function parseArgs(argv) {
   }
 
   if (!Number.isFinite(options.quality)) options.quality = 80;
+  if (!Number.isFinite(options.keepGifUnder)) {
+    options.keepGifUnder = DEFAULT_KEEP_GIF_UNDER;
+  }
   return options;
 }
 
@@ -120,36 +141,83 @@ const sumDelays = (delays) =>
     ? delays.reduce((total, delay) => total + delay, 0)
     : Number(delays || 0);
 
-// Browsers bump sub-20 ms GIF frame delays to 100 ms; sharp does the same for
-// WebP output, so this is the duration we compare against.
 const effectiveDelays = (delays) =>
   Array.isArray(delays)
     ? delays.reduce((total, delay) => total + (delay < 20 ? 100 : delay), 0)
     : Number(delays || 0);
 
-async function encodeBase(row, context) {
+function expectedOutput(base, keepGif, keepGifUnder) {
+  return keepGif ? `${base}.gif` : `${base}.webp`;
+}
+
+async function processBase(row, context) {
   const { base } = row;
-  const srcPath = path.join(context.srcDir, `${base}.gif`);
-  const outPath = path.join(context.outDir, `${base}.webp`);
-  const override = context.overrides[base] || {};
-  const quality = Number(override.quality ?? context.quality);
-  const width = override.width ? Number(override.width) : null;
+  const { srcDir, outDir, quality, overrides, keepGifUnder } = context;
+  const gifPath = path.join(srcDir, `${base}.gif`);
   const startedAt = Date.now();
+  let keepGif = false;
 
   try {
-    if (!fs.existsSync(srcPath)) throw new Error("source GIF missing");
+    if (!fs.existsSync(gifPath)) throw new Error("source GIF missing");
+    const gifBytes = fs.statSync(gifPath).size;
+    keepGif = gifBytes <= keepGifUnder;
 
-    const meta = await sharp(srcPath, { animated: true }).metadata();
-    let pipeline = sharp(srcPath, { animated: true });
+    // Copy the still for every base.
+    const stillName = `${base}_1.${row.still_ext}`;
+    const stillSrc = path.join(srcDir, stillName);
+    if (!fs.existsSync(stillSrc)) {
+      throw new Error(`source still missing: ${stillName}`);
+    }
+    fs.copyFileSync(stillSrc, path.join(outDir, stillName));
+
+    if (keepGif) {
+      const outGif = path.join(outDir, `${base}.gif`);
+      fs.copyFileSync(gifPath, outGif);
+      const staleWebp = path.join(outDir, `${base}.webp`);
+      if (fs.existsSync(staleWebp)) fs.rmSync(staleWebp);
+
+      const meta = await sharp(gifPath, { animated: true }).metadata();
+      const pages = meta.pages ?? 1;
+      const duration = effectiveDelays(meta.delay);
+      return {
+        kind: "gif",
+        row: {
+          base,
+          output_format: "gif",
+          output_bytes: gifBytes,
+          webp_bytes: "",
+          ratio: 1,
+          quality: "",
+          src_pages: pages,
+          out_pages: pages,
+          src_duration_ms: duration,
+          out_duration_ms: duration,
+          webp_loop: "",
+          phase2_status: "ok",
+          phase2_flags: "",
+        },
+        outBytes: gifBytes,
+        ms: Date.now() - startedAt,
+      };
+    }
+
+    const override = overrides[base] || {};
+    const webpQuality = Number(override.quality ?? quality);
+    const width = override.width ? Number(override.width) : null;
+
+    const meta = await sharp(gifPath, { animated: true }).metadata();
+    let pipeline = sharp(gifPath, { animated: true });
     if (width) {
       pipeline = pipeline.resize({ width, withoutEnlargement: true });
     }
+    const outPath = path.join(outDir, `${base}.webp`);
     await pipeline
-      .webp({ quality, effort: 4, loop: meta.loop ?? 0 })
+      .webp({ quality: webpQuality, effort: 4, loop: meta.loop ?? 0 })
       .toFile(outPath);
+    const staleGif = path.join(outDir, `${base}.gif`);
+    if (fs.existsSync(staleGif)) fs.rmSync(staleGif);
 
     const outMeta = await sharp(outPath, { animated: true }).metadata();
-    const srcBytes = fs.statSync(srcPath).size;
     const outBytes = fs.statSync(outPath).size;
 
     const srcPages = meta.pages ?? 1;
@@ -166,7 +234,7 @@ async function encodeBase(row, context) {
     if (Math.abs(outDuration - srcDuration) > tolerance) {
       flags.push("timing_mismatch");
     }
-    if (outBytes >= srcBytes) flags.push("webp_not_smaller");
+    if (outBytes >= gifBytes) flags.push("webp_not_smaller");
     if (srcLoop !== outLoop) flags.push("loop_mismatch");
     const uniqueFlags = [...new Set(flags)];
 
@@ -174,9 +242,11 @@ async function encodeBase(row, context) {
       kind: uniqueFlags.length ? "flagged" : "ok",
       row: {
         base,
+        output_format: "webp",
+        output_bytes: outBytes,
         webp_bytes: outBytes,
-        ratio: +(outBytes / srcBytes).toFixed(3),
-        quality,
+        ratio: +(outBytes / gifBytes).toFixed(3),
+        quality: webpQuality,
         src_pages: srcPages,
         out_pages: outPages,
         src_duration_ms: srcDuration,
@@ -185,7 +255,6 @@ async function encodeBase(row, context) {
         phase2_status: uniqueFlags.length ? "flagged" : "ok",
         phase2_flags: uniqueFlags.join("; "),
       },
-      srcBytes,
       outBytes,
       flags: uniqueFlags,
       ms: Date.now() - startedAt,
@@ -195,7 +264,7 @@ async function encodeBase(row, context) {
       kind: "error",
       row: {
         base,
-        quality,
+        output_format: keepGif ? "gif" : "webp",
         phase2_status: "error",
         phase2_flags: `error: ${error.message}`,
       },
@@ -240,18 +309,21 @@ async function main() {
     selected = phase1Rows.filter((row) => options.only.has(row.base));
   }
 
-  const queue = options.force
-    ? selected
-    : selected.filter((row) => {
-        if (row.phase2_status === "ok" && !row.phase2_flags) {
-          return !fs.existsSync(path.join(outDir, `${row.base}.webp`));
-        }
-        return true;
-      });
+  const queue =
+    options.force || options.clean
+      ? selected
+      : selected.filter((row) => {
+          const keepGif = Number(row.gif_bytes) <= options.keepGifUnder;
+          const output = expectedOutput(row.base, keepGif, options.keepGifUnder);
+          return (
+            row.phase2_status !== "ok" ||
+            !fs.existsSync(path.join(outDir, output))
+          );
+        });
 
   const skipped = selected.length - queue.length;
   console.log(
-    `Phase 2: ${phase1Rows.length} source bases, ${queue.length} to encode, ${skipped} skipped (resume).`,
+    `Phase 2b: ${phase1Rows.length} bases, ${queue.length} to build, ${skipped} skipped (resume). Keep GIF ≤ ${formatBytes(options.keepGifUnder)}; WebP q${options.quality}.`,
   );
 
   const overrides = loadOverrides(options);
@@ -260,18 +332,29 @@ async function main() {
     console.log(`Overrides loaded for ${overrideCount} base(s).`);
   }
 
+  if (options.clean) {
+    fs.rmSync(outDir, { recursive: true, force: true });
+  }
   fs.mkdirSync(outDir, { recursive: true });
+
+  const canary = path.join(signImages, LOCAL_STILLS, "aa_small.jpg");
+  if (fs.existsSync(canary)) {
+    fs.copyFileSync(canary, path.join(outDir, "aa_small.jpg"));
+  } else {
+    console.warn(`[warn] canary not found: ${canary}`);
+  }
 
   const results = [];
   let completed = 0;
   const startedAt = Date.now();
 
   for (const row of queue) {
-    const result = await encodeBase(row, {
+    const result = await processBase(row, {
       srcDir,
       outDir,
       quality: options.quality,
       overrides,
+      keepGifUnder: options.keepGifUnder,
     });
     results.push(result);
     completed++;
@@ -279,7 +362,9 @@ async function main() {
     const detail =
       result.kind === "error"
         ? result.error
-        : `${formatBytes(result.outBytes)} (${result.row.ratio}) q${result.row.quality}`;
+        : result.kind === "gif"
+          ? `kept ${formatBytes(result.outBytes)}`
+          : `${formatBytes(result.outBytes)} (${result.row.ratio}) q${result.row.quality}`;
     const flagText = result.row.phase2_flags
       ? ` [${result.row.phase2_flags}]`
       : "";
@@ -300,6 +385,8 @@ async function main() {
     flagged.map((row) => ({
       base: row.base,
       entries: row.entries,
+      output_format: row.output_format,
+      output_bytes: row.output_bytes,
       phase2_status: row.phase2_status,
       phase2_flags: row.phase2_flags,
       gif_bytes: row.gif_bytes,
@@ -314,35 +401,44 @@ async function main() {
     FLAG_COLUMNS,
   );
 
-  const ok = results.filter((result) => result.kind === "ok").length;
-  const flagCount = results.filter((result) => result.kind === "flagged").length;
+  const keptGif = results.filter((result) => result.kind === "gif").length;
+  const webpOk = results.filter((result) => result.kind === "ok").length;
+  const webpFlagged = results.filter(
+    (result) => result.kind === "flagged",
+  ).length;
   const errors = results.filter((result) => result.kind === "error").length;
 
+  const gifRows = merged.filter((row) => row.output_format === "gif");
+  const webpRows = merged.filter((row) => row.output_format === "webp");
   const totalGif = merged.reduce(
     (total, row) => total + Number(row.gif_bytes || 0),
     0,
   );
-  const totalWebp = merged.reduce(
-    (total, row) => total + Number(row.webp_bytes || 0),
+  const totalOutput = merged.reduce(
+    (total, row) => total + Number(row.output_bytes || 0),
     0,
   );
 
   console.log("\nSummary");
-  console.log(`  encoded:  ${results.length} (${ok} ok, ${flagCount} flagged, ${errors} errors)`);
-  console.log(`  skipped:  ${skipped}`);
-  console.log(`  gif total:  ${formatBytes(totalGif)}`);
-  console.log(`  webp total: ${formatBytes(totalWebp)}`);
-  console.log(`  flags:    ${flagsPath} (${flagged.length} row(s))`);
-  console.log(`  manifest: ${manifestPath}`);
+  console.log(`  built:     ${results.length}`);
+  console.log(`  kept GIF:  ${keptGif}`);
+  console.log(`  WebP:      ${webpOk + webpFlagged} (${webpFlagged} flagged)`);
+  console.log(`  errors:    ${errors}`);
+  console.log(`  skipped:   ${skipped}`);
+  console.log(`  set:       ${gifRows.length} GIF bases + ${webpRows.length} WebP bases`);
+  console.log(`  gif total:    ${formatBytes(totalGif)}`);
+  console.log(`  output total: ${formatBytes(totalOutput)}`);
+  console.log(`  flags:     ${flagsPath} (${flagged.length} row(s))`);
+  console.log(`  manifest:  ${manifestPath}`);
 
-  const largest = merged
-    .filter((row) => Number(row.webp_bytes) > 0)
-    .sort((a, b) => Number(b.webp_bytes) - Number(a.webp_bytes))
+  const largest = webpRows
+    .filter((row) => Number(row.output_bytes) > 0)
+    .sort((a, b) => Number(b.output_bytes) - Number(a.output_bytes))
     .slice(0, 20);
   console.log("\nLargest WebP outputs:");
   for (const row of largest) {
     console.log(
-      `  ${row.base}: ${formatBytes(Number(row.webp_bytes))} (ratio ${row.ratio})${row.phase2_flags ? ` [${row.phase2_flags}]` : ""}`,
+      `  ${row.base}: ${formatBytes(Number(row.output_bytes))} (ratio ${row.ratio})${row.phase2_flags ? ` [${row.phase2_flags}]` : ""}`,
     );
   }
 

@@ -8,9 +8,8 @@ import * as letters from "~/data";
  */
 export const RAW_LIST = Object.values(letters).flat();
 
-const PROBLEM_IDS = new Set([
-  "LASSK", // Last
-]);
+// No entries currently: Last/LASSK is fixed and playable.
+const PROBLEM_IDS = new Set<string>();
 
 // These are excluded from Hard Mode
 const EXCLUDED_IDS = new Set([

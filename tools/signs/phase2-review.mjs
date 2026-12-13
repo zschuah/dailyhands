@@ -85,25 +85,27 @@ function main() {
   }
 
   const { rows } = readCsv(manifestPath);
-  const processed = rows.filter((row) => row.phase2_status);
-  const flagged = processed
+  const withOutput = rows.filter((row) => row.output_format);
+  const gifRows = withOutput.filter((row) => row.output_format === "gif");
+  const webpRows = withOutput.filter((row) => row.output_format === "webp");
+  const flagged = webpRows
     .filter((row) => row.phase2_status === "flagged" || row.phase2_status === "error")
-    .sort((a, b) => Number(b.webp_bytes || 0) - Number(a.webp_bytes || 0));
-  const largest = processed
+    .sort((a, b) => Number(b.output_bytes || 0) - Number(a.output_bytes || 0));
+  const largest = webpRows
     .filter(
       (row) =>
         !flagged.includes(row) &&
-        Number(row.webp_bytes || 0) > 0,
+        Number(row.output_bytes || 0) > 0,
     )
-    .sort((a, b) => Number(b.webp_bytes || 0) - Number(a.webp_bytes || 0))
+    .sort((a, b) => Number(b.output_bytes || 0) - Number(a.output_bytes || 0))
     .slice(0, 20);
 
-  const totalGif = processed.reduce(
+  const totalGif = withOutput.reduce(
     (total, row) => total + Number(row.gif_bytes || 0),
     0,
   );
-  const totalWebp = processed.reduce(
-    (total, row) => total + Number(row.webp_bytes || 0),
+  const totalOutput = withOutput.reduce(
+    (total, row) => total + Number(row.output_bytes || 0),
     0,
   );
   const generated = new Date().toISOString();
@@ -144,8 +146,9 @@ function main() {
 </head>
 <body>
   <h1>Phase 2 — WebP review</h1>
-  <p class="summary">Generated ${escapeHtml(generated)} · <strong>${processed.length}</strong> encoded
-    · GIF ${formatBytes(totalGif)} → WebP ${formatBytes(totalWebp)}
+  <p class="summary">Generated ${escapeHtml(generated)} · <strong>${withOutput.length}</strong> bases
+    (${gifRows.length} GIF kept, ${webpRows.length} WebP)
+    · source GIF ${formatBytes(totalGif)} → output set ${formatBytes(totalOutput)}
     · flags <strong>${flagged.length}</strong>
     · <a href="manifest.csv">manifest.csv</a> · <a href="phase2-flags.csv">phase2-flags.csv</a></p>
 
@@ -174,7 +177,9 @@ function main() {
   const output = options.output || path.join(signImages, "phase2-review.html");
   fs.writeFileSync(output, html, "utf8");
   console.log(`Wrote ${output}`);
-  console.log(`  reviewed: ${processed.length}, flagged: ${flagged.length}, largest: ${largest.length}`);
+  console.log(
+    `  bases: ${withOutput.length} (${gifRows.length} GIF, ${webpRows.length} WebP), flagged: ${flagged.length}, largest: ${largest.length}`,
+  );
 }
 
 main();

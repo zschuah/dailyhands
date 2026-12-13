@@ -118,3 +118,13 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 - Artifacts: `sign-images/optimised/` (736 `.webp`), `sign-images/manifest.csv` (Phase 2 columns), `sign-images/phase2-flags.csv` (247 rows), `sign-images/phase2-review.html`, `sign-images/phase2-overrides.json`, `sign-images/phase2-run.log`.
 - **Upload set assembled**: `sign-images/optimised/` now contains 736 `.webp` + 736 stills + the canary `aa_small.jpg` = **1,473 files (826 MB)**, no zero-byte files.
 - **Phase 2.5 not started**: ImageKit upload, URL verification, and app data changes remain deferred.
+
+## Phase 2b — mixed GIF/WebP policy (2026-12-13)
+
+- **Quality decision**: keep the pristine GIF when the source is ≤ 2 MiB (505 bases); encode WebP at q80 only when > 2 MiB (231 bases). This supersedes the all-WebP Phase 2 set.
+- **Mixed upload set**: 505 `.gif` + 231 `.webp` + 736 stills + `aa_small.jpg` = **1,473 files (1,086.3 MB)** from 1,563.6 MB of source GIFs. The five HD WebP files keep the 720 px width override.
+- **Car still fixed**: its source still was a 1920×1080 screenshot that did not match its 600×338 GIF. It is now GIF frame 0 (600×338) in both `261213_movie/car_1.jpg` and the upload set.
+- **Data model**: `getImages` takes an options object `{ name, formatStatic, formatAnimated = "gif" }`. All 785 data calls are object-form; the 247 entries on the 231 WebP bases set `formatAnimated: "webp"`; everything else uses the `"gif"` default. Phase 2.5 still-format corrections are preserved.
+- **Versioning**: `VERSION_NUMBER` reverted to `v0.5.0`; the `v0.6.0` README entry was removed. No version bump or changelog until the Vercel push.
+- **QA**: 229 of the 231 WebP bases are flagged `over_budget` (>500 KB); zero timing mismatches and zero errors. Review page: `sign-images/phase2-review.html`; flags: `sign-images/phase2-flags.csv`.
+- **Upload**: the user reuploads manually. Recommended to delete the existing ImageKit `optimised/` folder first, removing the 505 stale `.webp` files from the previous all-WebP run.

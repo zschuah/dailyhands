@@ -42,13 +42,18 @@ export const generateId = (rootWord?: string) => {
   return [firstBlock, secondBlock].join("").toUpperCase();
 };
 
-export const getImages = (
-  name: string,
-  format: "jpg" | "png",
-): SignProps["images"] => {
+export const getImages = ({
+  name,
+  formatStatic,
+  formatAnimated = "gif",
+}: {
+  name: string;
+  formatStatic: "jpg" | "png";
+  formatAnimated?: "gif" | "webp";
+}): SignProps["images"] => {
   return {
-    imageAnimated: `${STORAGE_URL}/${name}.gif`,
-    imageStatic: `${STORAGE_URL}/${name}_1.${format}`,
+    imageAnimated: `${STORAGE_URL}/${name}.${formatAnimated}`,
+    imageStatic: `${STORAGE_URL}/${name}_1.${formatStatic}`,
   };
 };
 
