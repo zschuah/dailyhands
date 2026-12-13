@@ -50,8 +50,6 @@ Signs live in [app/data/letterA.ts](app/data/letterA.ts) … `letterM.ts` (only 
 
 [app/utils/signList.ts](app/utils/signList.ts) aggregates everything: `RAW_LIST` (all signs), `SIGN_LIST` (minus `PROBLEM_IDS`), `HARD_MODE_LIST` (minus ambiguous/homograph `EXCLUDED_IDS`, keyed by ID), plus `AVAILABLE_LETTERS`/`AVAILABLE_TAGS`. Prefer these exports over importing letter files directly.
 
-`clean-data.cjs` is a one-off, hardcoded-path migration script for reformatting data files. It is not wired into any npm script; leave it alone unless doing a bulk data migration.
-
 ### Game modes and state
 
 - [app/routes/home.tsx](app/routes/home.tsx) hosts CardTrio: shows a word and three sign cards; users pick one (correct = +3, wrong = −1).
