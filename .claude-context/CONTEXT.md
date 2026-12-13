@@ -1,7 +1,7 @@
 # Sign asset refresh — shared understanding
 
 Date: 2026-12-13
-Status: Phase 1 and Phase 2 specified. **Phase 3 parked by the user's choice.**
+Status: Phases 1, 2 and 2b executed. **Phase 3 implemented (review editor ready); Phase 4 parked.**
 
 ## Goal
 
@@ -75,11 +75,45 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
   - Bump `VERSION_NUMBER` and update the README changelog.
 - **Stills**: not optimised (15–35 KB); copied through untouched.
 
-## Phase 3 — parked
+## Phase 3 — review editor (2026-12-13)
 
-- Scope invariant: the **117 genuine gaps + Last**; same page/still/variant pipeline; **nothing inserted into the repo without the user's approval**.
-- Deliberately unresolved until Phase 2 runs: variant-selection UX for new signs (batch contact sheets vs one-by-one), naming conventions for new entries, tag inference, hard-mode homograph exclusions, automated data-entry generation, insertion mechanics.
-- `TOTAL_SIGNS` in [app/routes/bank.tsx:53](../../app/routes/bank.tsx#L53) is stale at 1357 while the site reports 1,578 words; revisit in Phase 3.
+**Scope split (user decision):** Phase 3 delivers **only** the target list, the preview assets and the review editor, then stops. Everything after the exported JSON — building the upload set, quality review, data insertion, upload and verification — is **Phase 4**, parked until later.
+
+### Scope and facts
+
+- **117 genuine gaps → 117 entries.** Of the 119 unlinked site words, 2 are the deliberate Foot aliases (no action). `At (preposition)` is a **dead site page** — empty at every spelling (`At`, `At (preposition)`, `At (Preposition)`), no GIFs — but the user chose to keep it for parity using the `not_found` placeholder and mark it a problem ID. Final expected bank size: **785 + 117 = 902 entries**.
+- **Variant breakdown:** 78 words have exactly one variant; 38 have 2–4 (29×2, 8×3, 1×4 — `FILM` has four). 164 variants in total, every one with at least one Step 1.
+- **Sense-labelled variants** where the pick changes meaning: `AGE (verb)` (single variant), `BRUSH_a (v)` / `BRUSH_c (n)`, `COOL_a (adj)` / `COOL_b (verb)`, `HIDE_a (verb)` / `HIDE_b (verb)`.
+- **Every new GIF is > 2 MiB:** 164/164, range 2.96–11.13 MiB, median 5.24 MiB, 98 over 5 MiB, 9 over 8 MiB (`BLOCK_a` largest at 11.13 MiB); 898.8 MiB of source GIFs across all variants. Under the Phase 2b rule **all 116 new signs ship as WebP q80** (720 px width override where it beats the GIF). There is no GIF half this time.
+- **Duplicate check:** 0 of the 164 new Step 1 stills match any of the 736 existing stills (closest 7.84; a match measures ≈0). No automatic hard-mode exclusions from identical assets. Semantic same-sign cases (different recordings) remain the user's call in the editor.
+- **No naming collisions:** zero base collisions against the existing 736, zero display-name collisions, zero ID clashes (computed with the real `hash-it` hash), zero duplicates among the new words. One title-case change: `Age (verb)` → `Age (Verb)`.
+- **Normalised-answer warning:** `Age (Verb)` normalises to `age`, colliding with the existing `Age (Noun)`. Harmless for hard mode (the answer is the same either way), so it is surfaced as a warning, not an exclusion.
+
+### Editor (the single review artifact)
+
+- `sign-images/phase3-review.html`: **one card per word** — the 116 addable plus `At (preposition)` pre-set to **skip** with a "site page has no sign" badge, so the omission is explicit.
+- Per card, all prefilled and editable: **Include** toggle, **Name** (live computed ID beside it), **Base** (follows the name until edited; reset button), **Tags** (empty by default; chips for `place`, `animal`, `numeral`, `month`, `job`, `brand`), **Variant** radios with animated previews on the 38 multi-variant words, **Note**, read-only **link**.
+- **Live validation:** duplicate/invalid names and bases are hard errors; normalised-answer clashes are warnings.
+- **State:** autosaved to `localStorage`; per-card review mark plus section-level "Looks good"; progress counter; A–M sections; "unreviewed" filter.
+- **Export** downloads `phase3-insertions.json` (copy-to-clipboard alternative). Export refuses while any card is unreviewed or any included multi-variant sign lacks a choice. The exported JSON **is the approval** for the whole insertion.
+- **Previews** are local copies of **all 164 variants' GIFs + Step 1s** in `sign-images/phase3-preview/` (throwaway, **~900 MiB** — corrected from the earlier ~300 MB estimate), named by sanitised site variant label so editor renames cannot break the page.
+
+### Phase 4 — parked pipeline (not built in Phase 3)
+
+1. Validate `phase3-insertions.json` (names, bases, IDs, review flags); hard-fail on error.
+2. Build `sign-images/phase4-upload/` — one animation + one Step 1 per included word, named by the **final base**; all WebP q80 under Phase 2b, with a width-720 retry when it produces the smaller file.
+3. Generate `phase4-quality-review.html` (source GIF vs encoded WebP); user eyeballs before upload.
+4. Generate the TS entry blocks and insert them **in alphabetical position** into the 13 letter files by lowercased `localeCompare`, in the established property order; Prettier-formatted. Existing entries are never reordered (two pre-existing inversions in `letterD`/`letterM` are left alone).
+5. `npm run typecheck`; parity report → 902 entries; the only site words with no own link param are the 2 Foot aliases (covered indirectly by `Foot (Body part)`).
+6. User reviews `git diff` before committing.
+
+### Facts for Phase 4
+
+- `TOTAL_SIGNS = 1578` in [app/routes/bank.tsx:53](../../app/routes/bank.tsx#L53) already matches the site; no change needed.
+- Upload `phase4-upload/` into ImageKit `optimised/` **before** deploying the data change (otherwise 404s); the user uploads manually.
+- After insertion, the bank's dev-only "Update Signs" action re-syncs the Supabase `signs` table (user action).
+- No version bump or README changelog entry until the Vercel push (standing decision).
+- Delete `phase3-preview/` once the Phase 4 upload set is built.
 
 ## Risks and checklist
 
@@ -89,6 +123,7 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 - [ ] Land code changes with the upload, not before (otherwise 404s).
 - [ ] Treat word labels as unreliable; always use the stored `link` and verify emptiness on HTTP 200.
 - [ ] Keep the sweep polite: bounded concurrency, descriptive UA.
+- [ ] **Stale exclusion found in Phase 3:** `FRORO` in `EXCLUDED_IDS` matches no current entry. The entry is now `Frozen (Adj)`, whose ID differs, so the intended Frozen/Freeze hard-mode exclusion no longer applies. Pre-existing; fix separately (Phase 4 or its own change).
 
 ## Key evidence
 
@@ -128,3 +163,26 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 - **Versioning**: `VERSION_NUMBER` reverted to `v0.5.0`; the `v0.6.0` README entry was removed. No version bump or changelog until the Vercel push.
 - **QA**: 229 of the 231 WebP bases are flagged `over_budget` (>500 KB); zero timing mismatches and zero errors. Review page: `sign-images/phase2-review.html`; flags: `sign-images/phase2-flags.csv`.
 - **Upload**: the user reuploads manually. Recommended to delete the existing ImageKit `optimised/` folder first, removing the 505 stale `.webp` files from the previous all-WebP run.
+
+## Phase 3 execution (2026-12-13)
+
+- **Scope**: targets + previews + the review editor only; the post-export pipeline is Phase 4.
+- **Tools added**: `tools/signs/phase3-gaps.mjs`, `phase3-preview.mjs`, `phase3-editor.mjs`; helpers `lib/ids.mjs` (verified replica of `generateId`) and `lib/log.mjs` (console tee to a file). Scripts: `signs:phase3`, `signs:phase3:targets`, `signs:phase3:preview`, `signs:phase3:editor`.
+- **Parser fix**: `tools/signs/lib/data.mjs` now tolerates the trailing comma Prettier adds to multi-line `getImages` calls. Before the fix the sweep thought 247 existing entries were missing (364 "gaps", 536 covered params); after it, all 785 entries / 736 bases / 783 params parse correctly.
+- **Gap sweep**: 117 targets / 116 addable / 1 empty (`At (preposition)`) / 164 variants / 38 multi-variant / 0 errors, 59 s. Artifacts `sign-images/phase3-targets.json` + `.csv`; live log `sign-images/phase3-gaps.log`.
+- **IDs**: the replica resolves 31 of 32 `EXCLUDED_IDS`; `FRORO` is stale (see Risks).
+- **Previews**: **164/164** variant GIFs + Step 1s downloaded in 53 s (901.51 MB, 329 files, 0 errors); manifest at `phase3-preview/manifest.json`; live log `sign-images/phase3-preview.log`. GIFs verified animated (120–156 frames, 20 ms, looping).
+- **Editor**: `sign-images/phase3-review.html` — 117 cards, 164 animated previews **plus each variant's Step 1 still** (328 images total, labelled GIF / Step 1), editable name/base/tags/note, variant radios, live ID and collision warnings, `localStorage` autosave, section "Looks good", filters, export + copy JSON. Verified in Chrome from `file://`: 117 cards / 164 images; defaults correct (`Age (Verb)` → `age_verb` / `AGESJ`, warning for `Age (Noun)`); rename to `Able` triggers both the duplicate-name and `ABLYM` ID errors; export blocked with exactly the 38 missing variant choices, then clean; state survives reload.
+- **Empty card quirk**: the site index stores `At  (preposition)` with a double space in `frm-word`; the editor keys on the param as-is, so the card and its skip state are stable.
+
+### Export received (2026-12-13)
+
+- User exported `phase3-insertions.json` (50 KB). Canonical copy: `sign-images/phase3-insertions.json`; the untouched raw export is preserved as `sign-images/phase3-insertions.raw.json`.
+- **117 cards, 117 reviewed, 117 included.** The user renamed 18 animal words to `X (Animal)`; `Age (verb)` → `Age (Verb)`; 17 cards carry the `animal` tag. One card used "No preference" (`Film`), superseded by its note.
+- Every exported ID matches the Node `generateId` replica; no duplicate names, bases or IDs.
+- **Resolved special cases** (from the cards' notes, encoded as structured fields in the canonical JSON):
+  - `At (Preposition)` — include with `not_found` placeholders: `base: "not_found"`, `placeholder: true`, `problemId: true`; add `ATDCW` to `PROBLEM_IDS`.
+  - `Belief` — reuse Believe's images: `base: "believe"`, `aliasOf: "Believe"`, `excludeHardMode: true`, `deferTo: "Believe"`; add `BELYV` to `EXCLUDED_IDS`.
+  - `Film` — reuse Cinema's images: `base: "cinema"` (existing jpg/GIF base), `aliasOf: "Cinema"`, `excludeHardMode: true`, `deferTo: "Movie"`; add `FILVI` to `EXCLUDED_IDS` (`CINTP` is already excluded).
+- **Placeholder assets:** `optimised/not_found.*` are both 404; in the old folder `sign-images/not_found_1.png` is 200 but `sign-images/not_found.gif` is 404. Local copies exist in `260705_meeting` (`not_found.gif` 18,579 B, `not_found_1.png` 39,622 B). Phase 4 must copy both into `phase4-upload/`.
+- **Phase 4 upload count:** 117 entries − 2 aliases (Belief, Film) − 1 placeholder (At) = **114 new sign assets** (114 WebP + 114 stills) + the 2 `not_found` placeholder files = **230 files**.

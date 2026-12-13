@@ -23,9 +23,11 @@ export function loadBases(dataDir) {
     const src = fs.readFileSync(path.join(dataDir, file), "utf8");
     for (const block of src.split(/\{\s*\n\s*id: generateId/).slice(1)) {
       const name = (block.match(/name:\s*"([^"]+)"/) || [])[1];
+      // Prettier breaks longer object calls across lines and adds a trailing
+      // comma, so the closing tolerant of `,\n})` is required.
       const images =
         block.match(
-          /getImages\(\{\s*name:\s*"([^"]+)"\s*,\s*formatStatic:\s*"([^"]+)"(?:\s*,\s*formatAnimated:\s*"([^"]+)")?\s*\}\)/,
+          /getImages\(\{\s*name:\s*"([^"]+)"\s*,\s*formatStatic:\s*"([^"]+)"(?:\s*,\s*formatAnimated:\s*"([^"]+)")?\s*,?\s*\}\)/,
         ) || block.match(/getImages\("([^"]+)",\s*"([^"]+)"\)/);
       const link = (block.match(/link:\s*"([^"]+)"/) || [])[1] || "";
       if (!name || !images) continue;
