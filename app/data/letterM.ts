@@ -613,4 +613,131 @@ export const letterM: SignProps[] = [
     images: getImages({ name: "cinema", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Movie",
   },
+  {
+    id: generateId("MRT"),
+    name: "MRT",
+    images: getImages({ name: "mrt", formatStatic: "png" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=MRT%20(Abbreviation)",
+  },
+  {
+    id: generateId("Much"),
+    name: "Much",
+    images: getImages({
+      name: "much",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Much",
+  },
+  {
+    id: generateId("Multilingual"),
+    name: "Multilingual",
+    images: getImages({
+      name: "multilingual",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Multilingual",
+  },
+  {
+    id: generateId("Multiply (Math)"),
+    name: "Multiply (Math)",
+    images: getImages({ name: "multiply_math", formatStatic: "png" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Multiply%20(Mathematics)",
+  },
+  {
+    id: generateId("Mumps"),
+    name: "Mumps",
+    images: getImages({
+      name: "mumps",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mumps",
+  },
+  {
+    id: generateId("Mural"),
+    name: "Mural",
+    images: getImages({
+      name: "mural",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mural",
+  },
+  {
+    id: generateId("Muscle"),
+    name: "Muscle",
+    images: getImages({
+      name: "muscle",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Muscle",
+  },
+  {
+    id: generateId("Museum"),
+    name: "Museum",
+    images: getImages({
+      name: "museum",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Museum",
+  },
+  {
+    id: generateId("Mushroom"),
+    name: "Mushroom",
+    images: getImages({ name: "mushroom", formatStatic: "png" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mushroom%20(food)",
+  },
+  {
+    id: generateId("Muslim"),
+    name: "Muslim",
+    images: getImages({
+      name: "muslim",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Muslim",
+  },
+  {
+    id: generateId("Must"),
+    name: "Must",
+    images: getImages({ name: "must", formatStatic: "jpg" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Must",
+  },
+  {
+    id: generateId("Mustard"),
+    name: "Mustard",
+    images: getImages({
+      name: "mustard",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mustard",
+  },
+  {
+    id: generateId("Mutton"),
+    name: "Mutton",
+    images: getImages({ name: "mutton", formatStatic: "png" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mutton",
+  },
+  {
+    id: generateId("My"),
+    name: "My",
+    images: getImages({ name: "my", formatStatic: "jpg" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=My",
+  },
+  {
+    id: generateId("Myanmar (Country)"),
+    name: "Myanmar (Country)",
+    images: getImages({
+      name: "myanmar",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Myanmar",
+    tags: ["country"],
+  },
 ];
