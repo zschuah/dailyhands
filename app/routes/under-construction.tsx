@@ -6,6 +6,7 @@ import { apiRequest } from "~/utils/apiRequest";
 import { safeJsonStringify } from "~/utils/helpers";
 import { createMeta } from "~/utils/meta";
 import type { Route } from "./+types/under-construction";
+import { GiPirateFlag } from "react-icons/gi";
 
 export function meta({}: Route.MetaArgs) {
   return createMeta({ title: "Under Construction" });
@@ -58,15 +59,15 @@ export default function UnderConstruction() {
         <img className="w-60 h-60" src={monkeySeeImg} alt="🙈" />
 
         <fetcher.Form method="POST">
-          <div className="join">
+          <div className="join group">
             <input
               className="input input-ghost join-item"
               type="text"
               name="konami"
               autoComplete="off"
             />
-            <button className="btn btn-ghost join-item text-zinc-200">
-              Submit
+            <button className="btn bg-black join-item opacity-0 cursor-auto group-focus-within:opacity-100">
+              <GiPirateFlag className="text-2xl text-white" />
             </button>
           </div>
         </fetcher.Form>
