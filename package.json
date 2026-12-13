@@ -7,7 +7,9 @@
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
-    "signs:sweep": "node tools/signs/sweep.mjs"
+    "signs:sweep": "node tools/signs/sweep.mjs",
+    "signs:optimise": "node tools/signs/optimise.mjs",
+    "signs:review": "node tools/signs/phase2-review.mjs"
   },
   "dependencies": {
     "@react-router/node": "8.5.4",

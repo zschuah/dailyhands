@@ -108,3 +108,13 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 - **Rate limiting**: two pages returned HTTP 429 mid-run; a sequential retry succeeded.
 - **Tooling**: `tools/signs/sweep.mjs` + `tools/signs/lib/{data,site,images,manifest}.mjs`; `npm run signs:sweep`; `sharp` as a devDependency; `tsconfig.json` excludes `tools`. Review sheets: `tools/signs/review-sheets.mjs` → `sign-images/phase1-review/`. Run log: `sign-images/phase1-run.log`.
 - **Verification**: `npm run typecheck` exits 0; output files non-empty; no duplicate bases; all manifest sizes populated.
+
+## Phase 2 execution (2026-12-13)
+
+- Encoded **736/736** GIFs to animated WebP (q80, effort 4, loop preserved): **1,563.6 MB → 791.7 MB (49.4% smaller)**.
+- Status: **489 `ok`, 247 `over_budget` (>500 KB)**, 0 errors, 0 `timing_mismatch`, 0 `webp_not_smaller`.
+- Five high-resolution sources were downscaled to **720 px** via `sign-images/phase2-overrides.json` (`just`, `grocer`, `classroom`, `basketball`, `alright`): 42 MB → 5.2 MB combined, all now below their GIFs, timing preserved; `alright` fell under the 500 KB budget.
+- The remaining large outputs are the 560×498, 60–72-frame high-motion signs (4–5 MB, ratio ~0.62). The optional q70 pass was **not** applied.
+- Artifacts: `sign-images/optimised/` (736 `.webp`), `sign-images/manifest.csv` (Phase 2 columns), `sign-images/phase2-flags.csv` (247 rows), `sign-images/phase2-review.html`, `sign-images/phase2-overrides.json`, `sign-images/phase2-run.log`.
+- **Upload set assembled**: `sign-images/optimised/` now contains 736 `.webp` + 736 stills + the canary `aa_small.jpg` = **1,473 files (826 MB)**, no zero-byte files.
+- **Phase 2.5 not started**: ImageKit upload, URL verification, and app data changes remain deferred.
