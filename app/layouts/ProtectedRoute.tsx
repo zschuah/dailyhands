@@ -25,7 +25,7 @@ export async function clientLoader({}: Route.ClientLoaderArgs) {
 
   // ===== Keep SUPABASE free tier alive (7 days) =====
   const SUPABASE_IMG_NAME = RAW_LIST[
-    Math.floor(Math.random() * 500)
+    Math.floor(Math.random() * 50)
   ].images.imageStatic
     .split("/")
     .pop();

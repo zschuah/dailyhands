@@ -192,6 +192,7 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 
 - **Build:** 114 own entries encoded to WebP q80; 2 aliases (Belief → `believe`, Film → `cinema`); 1 placeholder (At → `not_found`). **230 files** (114 WebP + 114 stills + `not_found.gif` + `not_found_1.png`), **0 empty, 0 errors**. Source **609.36 MB → 199.27 MB**. All 114 carry only `over_budget` (>500 KB) — expected, since every source is 3–11 MB; zero timing/size/loop issues. Widths 363–665 px, so no 720 px retry was needed.
 - **Quality page:** `sign-images/phase4-quality-review.html` — 114 cards (source GIF vs WebP), aliases/placeholder noted.
+- **Local staging:** `phase4-stage.mjs` copies the upload set into `optimised/` (now **1,703 files**, +230, 201.14 MB) and the chosen originals into `261213_movie/` (now **1,702 files**: +114 GIFs + 114 stills + `not_found.*`, 611.23 MB). Both folders have 0 empty files. `phase4-upload/` and `phase3-preview/` are left intact.
 - **Animal base rule applied:** `elephant` (not `elephant_animal`); the other 16 were already bare.
 - **Insertion:** 117 entries into 13 letter files; **additions only, 0 deletions** (no existing entry reordered). Data now **902 entries / 900 unique link params**; `npm run typecheck` exits 0.
 - **ID sets:** `PROBLEM_IDS` = `ATDCW`; `EXCLUDED_IDS` gains `BELYV` (Belief → Believe) and `FILVI` (Film → Cinema, Movie).

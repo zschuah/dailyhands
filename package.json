@@ -16,7 +16,8 @@
     "signs:phase3:editor": "node tools/signs/phase3-editor.mjs",
     "signs:phase4:build": "node tools/signs/phase4-build.mjs",
     "signs:phase4:review": "node tools/signs/phase4-review.mjs",
-    "signs:phase4:insert": "node tools/signs/phase4-insert.mjs"
+    "signs:phase4:insert": "node tools/signs/phase4-insert.mjs",
+    "signs:phase4:stage": "node tools/signs/phase4-stage.mjs"
   },
   "dependencies": {
     "@react-router/node": "8.5.4",
