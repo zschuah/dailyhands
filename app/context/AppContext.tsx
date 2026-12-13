@@ -1,6 +1,5 @@
 import {
   createContext,
-  useCallback,
   useContext,
   useMemo,
   useState,
@@ -13,16 +12,14 @@ type AppContextType = {
   score: number;
   setScore: Dispatch<SetStateAction<number>>;
   isMenuOpen: boolean;
-  openMenu: () => void;
-  closeMenu: () => void;
+  setIsMenuOpen: Dispatch<SetStateAction<boolean>>;
 };
 
 const NULL_CONTEXT: AppContextType = {
   score: 0,
   setScore: () => {},
   isMenuOpen: false,
-  openMenu: () => {},
-  closeMenu: () => {},
+  setIsMenuOpen: () => {},
 };
 
 const AppContext = createContext<AppContextType>(NULL_CONTEXT);
@@ -31,13 +28,10 @@ export const AppProvider = ({ children }: { children: React.ReactNode }) => {
   const [score, setScore] = useSSRLocalStorage("score", 0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const openMenu = useCallback(() => setIsMenuOpen(true), []);
-  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
-
   // Memoize the context value so it doesn't trigger accidental re-renders
   const contextValue = useMemo(
-    () => ({ score, setScore, isMenuOpen, openMenu, closeMenu }),
-    [score, isMenuOpen, openMenu, closeMenu],
+    () => ({ score, setScore, isMenuOpen, setIsMenuOpen }),
+    [score, isMenuOpen],
   );
 
   return (

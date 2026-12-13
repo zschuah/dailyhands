@@ -16,11 +16,11 @@ const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { score, isMenuOpen, openMenu, closeMenu } = useAppContext();
+  const { score, isMenuOpen, setIsMenuOpen } = useAppContext();
   const prevScore = usePrevious(score);
 
   const handleClickLogo = () => {
-    closeMenu();
+    setIsMenuOpen(false);
 
     if (location.pathname === "/") {
       // Wait a frame so the menu's scroll lock is released first
@@ -87,7 +87,7 @@ const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
         <button
           id="menu-toggle"
           type="button"
-          onClick={isMenuOpen ? closeMenu : openMenu}
+          onClick={() => setIsMenuOpen((prev) => !prev)}
           aria-expanded={isMenuOpen}
           aria-controls="main-menu"
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}

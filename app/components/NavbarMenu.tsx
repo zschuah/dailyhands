@@ -10,7 +10,7 @@ import { twMerge } from "tailwind-merge";
 import { useAppContext } from "~/context/AppContext";
 
 const NavbarMenu = () => {
-  const { setScore, isMenuOpen, closeMenu } = useAppContext();
+  const { setScore, isMenuOpen, setIsMenuOpen } = useAppContext();
   const { pathname } = useLocation();
 
   const firstItemRef = useRef<HTMLAnchorElement>(null);
@@ -22,7 +22,7 @@ const NavbarMenu = () => {
   };
 
   const handleDismiss = () => {
-    closeMenu();
+    setIsMenuOpen(false);
     returnFocusToToggle();
   };
 
@@ -34,14 +34,14 @@ const NavbarMenu = () => {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        closeMenu();
+        setIsMenuOpen(false);
         returnFocusToToggle();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isMenuOpen, closeMenu]);
+  }, [isMenuOpen, setIsMenuOpen]);
 
   // Lock body scroll while open, compensating for the scrollbar width
   useEffect(() => {
@@ -63,7 +63,7 @@ const NavbarMenu = () => {
     const isConfirm = confirm("Are you sure you want to reset your score?");
 
     if (isConfirm) {
-      closeMenu();
+      setIsMenuOpen(false);
       returnFocusToToggle();
       setScore(0);
     }
@@ -104,7 +104,7 @@ const NavbarMenu = () => {
             <Link
               ref={firstItemRef}
               to="/"
-              onClick={closeMenu}
+              onClick={() => setIsMenuOpen(false)}
               className={pathname === "/" ? "menu-active" : ""}
             >
               <PiHandWavingFill className="text-2xl" />
@@ -115,7 +115,7 @@ const NavbarMenu = () => {
           <li>
             <Link
               to="/bank"
-              onClick={closeMenu}
+              onClick={() => setIsMenuOpen(false)}
               className={pathname === "/bank" ? "menu-active" : ""}
             >
               <PiBankFill className="text-2xl" />
@@ -126,15 +126,19 @@ const NavbarMenu = () => {
           <li>
             <Link
               to="/hard-mode"
-              onClick={closeMenu}
+              onClick={() => setIsMenuOpen(false)}
               className={pathname === "/hard-mode" ? "menu-active" : ""}
             >
               <PiSkullFill className="text-2xl" />
               <span>Hard Mode</span>
             </Link>
           </li>
+        </ul>
 
-          <li className="mt-2 border-t border-zinc-300/70 pt-2">
+        <div aria-hidden="true" className="divider my-1" />
+
+        <ul className="menu menu-lg w-full bg-transparent p-0">
+          <li>
             <button onClick={handleResetScore}>
               <PiArrowCounterClockwiseBold className="text-2xl" />
               <span>Reset score</span>
