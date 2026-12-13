@@ -80,3 +80,4 @@ Multi-stage [Dockerfile](Dockerfile) (node:24-alpine) builds and runs `npm run s
 
 - In any grilling session — `/grilling`, the `grill-with-docs` skill, or any request to be grilled — ask exactly **one question at a time** and wait for the answer before asking the next. Do not batch multiple questions into a round, and ignore the skills' default multi-question round format.
 - After a grilling session, if the task involves coding, the user will enter Plan mode manually. Do not start any edits after the grilling — stop once shared understanding is reached and wait for the plan.
+- Any files created by a `grill-with-docs` session belong in the `.claude-context/` folder at the repo root.
