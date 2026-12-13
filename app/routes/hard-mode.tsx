@@ -55,7 +55,7 @@ export default function Bank() {
 
     // Scoring only if not scored yet
     if (!isScored) {
-      const points = isCorrect ? 5 : -3;
+      const points = isCorrect ? 2 : -1;
 
       setScore((prev) => Math.max(0, prev + points));
       setIsScored(true);

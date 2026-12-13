@@ -51,7 +51,7 @@ const CardTrio = () => {
     // Scoring only if not scored yet
     if (!isScored) {
       const isCorrect = selectedId === answer.id;
-      const points = isCorrect ? 3 : -1;
+      const points = isCorrect ? 1 : -1;
 
       setScore((prev) => Math.max(0, prev + points));
       setIsScored(true);
