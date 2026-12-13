@@ -1,5 +1,3 @@
-import sharp from "sharp";
-
 import { USER_AGENT } from "./site.mjs";
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -43,37 +41,4 @@ export function extFrom(contentType, url) {
   if (contentType.includes("image/gif")) return "gif";
   const match = url.split("?")[0].match(/\.([a-z0-9]+)$/i);
   return match ? match[1].toLowerCase() : "bin";
-}
-
-async function normalise(input) {
-  return sharp(input)
-    .flatten({ background: "#000" })
-    .resize(200, 200, {
-      fit: "contain",
-      background: { r: 0, g: 0, b: 0, alpha: 1 },
-    })
-    .removeAlpha()
-    .raw()
-    .toBuffer();
-}
-
-/**
- * Mean absolute per-channel difference (0–255) between a local still and a
- * downloaded still. Both are flattened onto black, scaled to 200×200 with
- * letterboxing, and compared as raw RGB. Identical images score ≈0; different
- * variants score well above the match threshold.
- */
-export async function diffImages(localPath, remoteBuffer) {
-  const [local, remote] = await Promise.all([
-    normalise(localPath),
-    normalise(remoteBuffer),
-  ]);
-  if (local.length !== remote.length) {
-    throw new Error("normalised image sizes differ");
-  }
-  let sum = 0;
-  for (let i = 0; i < local.length; i++) {
-    sum += Math.abs(local[i] - remote[i]);
-  }
-  return +(sum / local.length).toFixed(2);
 }

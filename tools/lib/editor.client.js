@@ -1,14 +1,15 @@
 (function () {
   "use strict";
 
-  var PAYLOAD = window.__PHASE3_PAYLOAD__;
-  var STORAGE_KEY = "dailyhands/phase3/v1";
+  var PAYLOAD = window.__BATCH_PAYLOAD__;
   var HASH = window["hash-it"] && window["hash-it"].hash;
 
   if (!PAYLOAD || !HASH) {
     document.body.innerHTML = "<p>This page failed to initialise.</p>";
     return;
   }
+
+  var STORAGE_KEY = "dailyhands/batch/" + PAYLOAD.batch + "/v1";
 
   // --- App helpers, replicated exactly from app/utils/helpers.ts ----------
 
@@ -258,7 +259,9 @@
       target.variants
         .map(function (variant) {
           var stillPane = variant.stillFile
-            ? '<div class="pane"><img class="still" loading="lazy" decoding="async" src="phase3-preview/' +
+            ? '<div class="pane"><img class="still" loading="lazy" decoding="async" src="' +
+              PAYLOAD.previewBase +
+              "/" +
               variant.stillFile +
               '" alt="' +
               escapeHtml(variant.label) +
@@ -267,7 +270,9 @@
               "</span></div>"
             : '<div class="pane no-still"><span>no Step 1</span></div>';
           return (
-            '<figure><div class="pair"><div class="pane"><img loading="lazy" decoding="async" src="phase3-preview/' +
+            '<figure><div class="pair"><div class="pane"><img loading="lazy" decoding="async" src="' +
+            PAYLOAD.previewBase +
+            "/" +
             variant.gifFile +
             '" alt="' +
             escapeHtml(variant.label) +
@@ -668,10 +673,11 @@
     var exported = new Date().toISOString();
     return {
       version: 1,
-      flow: "phase3",
+      flow: "batch",
+      batch: PAYLOAD.batch,
       generatedAt: PAYLOAD.generatedAt,
       exportedAt: exported,
-      targetsSource: "sign-images/phase3-targets.json",
+      targetsSource: "sign-images/batches/" + PAYLOAD.batch + "/targets.json",
       cards: targets.map(function (target) {
         var state = cards[target.param];
         var variant = "";
@@ -740,7 +746,7 @@
     var url = URL.createObjectURL(blob);
     var link = document.createElement("a");
     link.href = url;
-    link.download = "phase3-insertions.json";
+    link.download = PAYLOAD.batch + "-insertions.json";
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -817,7 +823,7 @@
 
   // Small read/write handle for debugging and for verifying the sheet without
   // triggering a download. Not used by the UI.
-  window.__phase3Debug = {
+  window.__batchDebug = {
     cards: cards,
     targets: targets,
     validate: validate,

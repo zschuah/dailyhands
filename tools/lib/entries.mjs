@@ -4,33 +4,50 @@ import path from "node:path";
 import { generateId } from "./ids.mjs";
 
 /**
- * Resolve the Phase 3 export into the exact entries Phase 4 will build and
- * insert.
+ * Resolve the editor's exported cards into the exact entries the build and
+ * insert steps use.
  *
  * Three kinds:
- *  - own:         the entry's chosen variant has its own GIF + Step 1.
+ *  - own:         the chosen variant has its own GIF + Step 1.
  *  - alias:       reuse another entry's images (new card or existing entry).
- *  - placeholder: the site page is empty; use the not_found assets.
+ *  - placeholder: the site page is empty; use the shared not_found assets.
+ *
+ * Two resolution modes:
+ *  - build (`previewVariants`): verify each own card's chosen variant against
+ *    the downloaded previews, optionally checking the files exist.
+ *  - insert (`buildRows`): verify against the durable `manifest.csv` written by
+ *    the build, so insertion still works after the preview scratch is cleared.
  */
 export function resolveEntries({
   cards,
-  previewVariants,
+  previewVariants = {},
+  buildRows = null,
   dataEntries,
-  signImages,
+  previewDir = null,
+  assetsDir = null,
+  checkFiles = true,
 }) {
   const problems = [];
   const included = cards.filter((card) => card.include);
   const byName = new Map(cards.map((card) => [card.name, card]));
   const existingByName = new Map();
   const existingByBase = new Map();
+  const buildByName = new Map((buildRows || []).map((row) => [row.name, row]));
+  const usingBuild = Array.isArray(buildRows);
 
   for (const entry of dataEntries) {
     if (!existingByName.has(entry.name)) existingByName.set(entry.name, entry);
     if (!existingByBase.has(entry.base)) existingByBase.set(entry.base, entry);
   }
 
-  const previewDir = path.join(signImages, "phase3-preview");
   const resolved = new Map();
+
+  function missingFile(file, label) {
+    if (!checkFiles || !previewDir) return;
+    if (!fs.existsSync(path.join(previewDir, file))) {
+      problems.push(`${label}: file not found (${file})`);
+    }
+  }
 
   function resolveCard(card, stack) {
     if (resolved.has(card.word)) return resolved.get(card.word);
@@ -53,10 +70,11 @@ export function resolveEntries({
         formatStatic: "png",
         formatAnimated: "gif",
       };
-      for (const file of ["not_found.gif", "not_found_1.png"]) {
-        const source = path.join(signImages, "260705_meeting", file);
-        if (!fs.existsSync(source)) {
-          problems.push(`${card.name}: placeholder missing ${source}`);
+      if (checkFiles && assetsDir) {
+        for (const file of ["not_found.gif", "not_found_1.png"]) {
+          if (!fs.existsSync(path.join(assetsDir, file))) {
+            problems.push(`${card.name}: placeholder missing ${path.join(assetsDir, file)}`);
+          }
         }
       }
     } else if (card.aliasOf) {
@@ -84,43 +102,78 @@ export function resolveEntries({
         };
       }
     } else {
+      const cardVariants = Array.isArray(card.variants) ? card.variants : [];
       const variantLabel =
-        card.variants.length === 1 ? card.variants[0] : card.variant;
+        cardVariants.length === 1 ? cardVariants[0] : card.variant;
       if (!variantLabel) {
         problems.push(`${card.name}: no variant chosen`);
         return null;
       }
-      if (!card.variants.includes(variantLabel)) {
+      if (!cardVariants.includes(variantLabel)) {
         problems.push(`${card.name}: variant ${variantLabel} is not on the card`);
         return null;
       }
-      const preview = previewVariants[variantLabel];
-      if (!preview) {
-        problems.push(`${card.name}: variant ${variantLabel} has no preview`);
-        return null;
-      }
-      for (const [kind, file] of [
-        ["GIF", preview.gifFile],
-        ["Step 1", preview.stillFile],
-      ]) {
-        if (!file) {
-          problems.push(`${card.name}: ${kind} file missing from manifest`);
-          continue;
+
+      if (usingBuild) {
+        const row = buildByName.get(card.name);
+        if (!row) {
+          problems.push(`${card.name}: not in the build manifest — run signs:build`);
+          return null;
         }
-        if (!fs.existsSync(path.join(previewDir, file))) {
-          problems.push(`${card.name}: ${kind} file not found (${file})`);
+        if (row.kind !== "own") {
+          problems.push(`${card.name}: build row is ${row.kind}, expected own`);
+          return null;
         }
+        if (row.base !== card.base) {
+          problems.push(
+            `${card.name}: base ${card.base} differs from built base ${row.base} — rebuild`,
+          );
+          return null;
+        }
+        if (row.variant && row.variant !== variantLabel) {
+          problems.push(
+            `${card.name}: variant ${variantLabel} differs from built ${row.variant} — rebuild`,
+          );
+          return null;
+        }
+        resolvedEntry = {
+          kind: "own",
+          base: card.base,
+          formatStatic: row.format_static,
+          formatAnimated: row.output_format === "gif" ? "gif" : "webp",
+          variant: variantLabel,
+          gifFile: row.gif_file,
+          stillFile: row.still_file,
+          stillExt: row.format_static,
+        };
+      } else {
+        const preview = previewVariants[variantLabel];
+        if (!preview) {
+          problems.push(`${card.name}: variant ${variantLabel} has no preview`);
+          return null;
+        }
+        for (const [kind, file] of [
+          ["GIF", preview.gifFile],
+          ["Step 1", preview.stillFile],
+        ]) {
+          if (!file) {
+            problems.push(`${card.name}: ${kind} file missing from manifest`);
+            continue;
+          }
+          missingFile(file, `${card.name}: ${kind}`);
+        }
+        resolvedEntry = {
+          kind: "own",
+          base: card.base,
+          formatStatic: preview.stillExt,
+          // Decided by build-upload-set from the source GIF size.
+          formatAnimated: null,
+          variant: variantLabel,
+          gifFile: preview.gifFile,
+          stillFile: preview.stillFile,
+          stillExt: preview.stillExt,
+        };
       }
-      resolvedEntry = {
-        kind: "own",
-        base: card.base,
-        formatStatic: preview.stillExt,
-        formatAnimated: "webp",
-        variant: variantLabel,
-        gifFile: preview.gifFile,
-        stillFile: preview.stillFile,
-        stillExt: preview.stillExt,
-      };
     }
 
     const entry = { ...card, ...resolvedEntry, id };

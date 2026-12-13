@@ -7,17 +7,11 @@
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
-    "signs:sweep": "node tools/signs/sweep.mjs",
-    "signs:optimise": "node tools/signs/optimise.mjs",
-    "signs:review": "node tools/signs/phase2-review.mjs",
-    "signs:phase3": "node tools/signs/phase3-gaps.mjs && node tools/signs/phase3-preview.mjs && node tools/signs/phase3-editor.mjs",
-    "signs:phase3:targets": "node tools/signs/phase3-gaps.mjs",
-    "signs:phase3:preview": "node tools/signs/phase3-preview.mjs",
-    "signs:phase3:editor": "node tools/signs/phase3-editor.mjs",
-    "signs:phase4:build": "node tools/signs/phase4-build.mjs",
-    "signs:phase4:review": "node tools/signs/phase4-review.mjs",
-    "signs:phase4:insert": "node tools/signs/phase4-insert.mjs",
-    "signs:phase4:stage": "node tools/signs/phase4-stage.mjs"
+    "signs:check": "node tools/check-signs.mjs",
+    "signs:preview": "node tools/preview-signs.mjs",
+    "signs:edit": "node tools/edit-variants.mjs",
+    "signs:build": "node tools/build-upload-set.mjs",
+    "signs:insert": "node tools/insert-signs.mjs"
   },
   "dependencies": {
     "@react-router/node": "8.5.4",

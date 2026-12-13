@@ -2,15 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 
 /**
- * Parse the app's sign data files into unique image bases.
+ * Parse the app's sign data files into entries.
  *
  * The data files are TypeScript, but their shape is regular, so we read them
  * as text rather than importing them (they use the `~` alias and React Router
  * types that Node cannot resolve).
- *
- * Each base maps to every entry that uses the same image, e.g. Actor (Job) and
- * Actress (Job) both use `actor`. The first entry's stored link is the page we
- * fetch; display names are never used to locate a page.
  */
 export function loadEntries(dataDir) {
   const entries = [];
@@ -40,6 +36,14 @@ export function loadEntries(dataDir) {
   return entries;
 }
 
+/**
+ * Group entries by image base.
+ *
+ * Each base maps to every entry that uses the same image, e.g. Actor (Job) and
+ * Actress (Job) both use `actor`. `not_found` is excluded: it is the
+ * placeholder base and must not look like an available asset name to the
+ * editor's collision checks.
+ */
 export function loadBases(dataDir) {
   const bases = new Map();
 
@@ -52,7 +56,6 @@ export function loadBases(dataDir) {
         names: [],
         links: [],
         link: entry.link,
-        special: null,
       });
     }
     const grouped = bases.get(entry.base);
@@ -61,31 +64,6 @@ export function loadBases(dataDir) {
     if (!grouped.link && entry.link) grouped.link = entry.link;
   }
 
-  // A shared base generally sources from its first entry's page. The exception
-  // is Malay + Malaysia (Place), which share one sign: the chosen image is the
-  // Malaysia (Place) sign (pixel-verified against the local still), not the
-  // two-variant Malay page.
-  const malaysia = bases.get("malaysia");
-  if (malaysia) {
-    malaysia.link =
-      "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Malaysia%20(Place)";
-  }
-
-  // Last's assets were never downloaded; it uses the placeholder base. Phase 1
-  // now sources it from the live page. The chosen variant is LAST_b.
   bases.delete("not_found");
-  bases.set("last", {
-    base: "last",
-    fmt: "png",
-    names: ["Last"],
-    links: ["https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Last"],
-    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Last",
-    special: "last",
-  });
-
   return bases;
-}
-
-export function sortedBases(bases) {
-  return [...bases.values()].sort((a, b) => a.base.localeCompare(b.base));
 }

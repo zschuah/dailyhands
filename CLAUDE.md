@@ -43,12 +43,16 @@ The user enters the passphrase on [app/routes/under-construction.tsx](app/routes
 
 ### Sign data pipeline
 
-Signs live in [app/data/letterA.ts](app/data/letterA.ts) … `letterM.ts` (only A–M exist so far, ~785 entries). Each entry is built by two helpers in [app/utils/helpers.ts](app/utils/helpers.ts):
+Signs live in [app/data/letterA.ts](app/data/letterA.ts) … `letterM.ts` (A–M so far, 902 entries). Each entry is built by two helpers in [app/utils/helpers.ts](app/utils/helpers.ts):
 
 - `generateId(rootWord)` — deterministic 5-char uppercase ID: first 3 chars of the word plus 2 letters derived from a hash. IDs are derived from the sign name, so **renaming a sign changes its ID**, which is referenced by hard-mode exclusions and by the Supabase `signs` table.
-- `getImages(name, format)` — returns `{ imageAnimated: <storage>/<name>.gif, imageStatic: <storage>/<name>_1.<format> }`.
+- `getImages({ name, formatStatic, formatAnimated = "gif" })` — returns `{ imageAnimated: <storage>/<name>.<formatAnimated>, imageStatic: <storage>/<name>_1.<formatStatic> }`.
 
 [app/utils/signList.ts](app/utils/signList.ts) aggregates everything: `RAW_LIST` (all signs), `SIGN_LIST` (minus `PROBLEM_IDS`), `HARD_MODE_LIST` (minus ambiguous/homograph `EXCLUDED_IDS`, keyed by ID), plus `AVAILABLE_LETTERS`/`AVAILABLE_TAGS`. Prefer these exports over importing letter files directly.
+
+### Sign bank batches
+
+Coverage is a contiguous alphabetical prefix of the NTU sign-bank index; the frontier is derived from stored `link` params, never configured. New signs are added one letter at a time with five commands in `tools/`: `signs:check`, `signs:preview`, `signs:edit`, `signs:build`, `signs:insert`. Their workspaces live in the sibling `sign-images/` folder (`batches/<batchId>/` records, `batches-preview/` and `batches-upload/` single-batch scratch). Read [tools/workflows/sign-bank.md](tools/workflows/sign-bank.md) before running a batch; the terms and the prefix rationale are in `.claude-context/GLOSSARY.md` and ADR 0001.
 
 ### Game modes and state
 

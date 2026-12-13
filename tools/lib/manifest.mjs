@@ -1,35 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const PHASE1_COLUMNS = [
-  "base",
-  "entries",
-  "site_page",
-  "variants",
-  "variant_label",
-  "match_diff",
-  "gif_url",
-  "step1_url",
-  "steps",
-  "gif_bytes",
-  "still_ext",
-  "declared_fmt",
-  "status",
-];
-
-export const AMBIGUOUS_COLUMNS = [
-  "base",
-  "entries",
-  "site_page",
-  "variants",
-  "variant_labels",
-  "diffs",
-  "step1_urls",
-  "local_still",
-];
-
-export const ERROR_COLUMNS = ["base", "entries", "site_page", "reason"];
-
 export function readCsv(file) {
   if (!fs.existsSync(file)) return { columns: [], rows: [] };
   const records = parseCsv(fs.readFileSync(file, "utf8"));
@@ -102,15 +73,4 @@ export function writeCsv(file, rows, columns) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(temp, `${lines.join("\n")}\n`, "utf8");
   fs.renameSync(temp, file);
-}
-
-export function mergeRows(existingRows, newRows) {
-  const byBase = new Map(existingRows.map((row) => [row.base, row]));
-  for (const row of newRows) {
-    const previous = byBase.get(row.base) || {};
-    byBase.set(row.base, { ...previous, ...row });
-  }
-  return [...byBase.values()].sort((a, b) =>
-    String(a.base).localeCompare(String(b.base)),
-  );
 }

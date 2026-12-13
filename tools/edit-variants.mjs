@@ -1,19 +1,18 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
+import {
+  DEFAULT_SIGN_IMAGES,
+  REPO_ROOT,
+  batchPaths,
+  relativeUrl,
+  resolveBatchId,
+} from "./lib/batch.mjs";
 import { loadBases } from "./lib/data.mjs";
 import { generateId } from "./lib/ids.mjs";
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(HERE, "../..");
 const DATA_DIR = path.join(REPO_ROOT, "app", "data");
-const DEFAULT_SIGN_IMAGES = path.resolve(REPO_ROOT, "..", "sign-images");
-
-const TARGETS = "phase3-targets.json";
-const PREVIEW_MANIFEST = "phase3-preview/manifest.json";
-const OUTPUT = "phase3-review.html";
 const HASH_UMD = path.join(
   REPO_ROOT,
   "node_modules",
@@ -22,23 +21,31 @@ const HASH_UMD = path.join(
   "umd",
   "index.js",
 );
-const CLIENT = path.join(HERE, "lib", "phase3-editor.client.js");
+const CLIENT = path.join(REPO_ROOT, "tools", "lib", "editor.client.js");
 
 function usage() {
-  console.log(`Phase 3 — build the missing-sign review editor
+  console.log(`Sign bank — build the variant/naming review editor
 
-Usage: node tools/signs/phase3-editor.mjs [options]
+Usage: node tools/edit-variants.mjs [options]
 
-  --sign-images PATH   sign-images folder (default ../../../sign-images)
+  --letter X           Batch letter (shorthand for --batch letterX)
+  --batch ID           Batch record id (default from --letter)
+  --sign-images PATH   sign-images folder (default ../sign-images)
 
-Reads phase3-targets.json and phase3-preview/manifest.json, then writes
-<sign-images>/phase3-review.html.`);
+Reads <sign-images>/batches/<id>/targets.json and preview-manifest.json, then
+writes <sign-images>/batches/<id>/editor.html.`);
 }
 
 function parseArgs(argv) {
-  const options = { signImages: DEFAULT_SIGN_IMAGES };
+  const options = {
+    batch: null,
+    letter: null,
+    signImages: DEFAULT_SIGN_IMAGES,
+  };
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === "--sign-images") options.signImages = path.resolve(argv[++i]);
+    if (argv[i] === "--batch") options.batch = argv[++i];
+    else if (argv[i] === "--letter") options.letter = argv[++i];
+    else if (argv[i] === "--sign-images") options.signImages = path.resolve(argv[++i]);
     else if (argv[i] === "--help" || argv[i] === "-h") {
       usage();
       process.exit(0);
@@ -85,21 +92,27 @@ function loadExisting() {
 
 function main() {
   const options = parseArgs(process.argv.slice(2));
-  const signImages = options.signImages;
-  const targetsPath = path.join(signImages, TARGETS);
-  const manifestPath = path.join(signImages, PREVIEW_MANIFEST);
-  const outputPath = path.join(signImages, OUTPUT);
+  const batchId = resolveBatchId(options);
+  if (!batchId) throw new Error("pass --letter X or --batch ID");
+
+  const paths = batchPaths(options.signImages, batchId);
+  const targetsPath = path.join(paths.recordsDir, "targets.json");
+  const manifestPath = path.join(paths.recordsDir, "preview-manifest.json");
+  const outputPath = path.join(paths.recordsDir, "editor.html");
 
   for (const file of [targetsPath, manifestPath, HASH_UMD, CLIENT]) {
     if (!fs.existsSync(file)) {
       throw new Error(
-        `missing ${file} — run signs:phase3:targets and signs:phase3:preview first`,
+        `missing ${file} — run signs:check and signs:preview first`,
       );
     }
   }
 
   const targetsPayload = JSON.parse(fs.readFileSync(targetsPath, "utf8"));
   const preview = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  if (preview.batch && preview.batch !== batchId) {
+    throw new Error(`previews belong to ${preview.batch}, not ${batchId}`);
+  }
   const existing = loadExisting();
 
   const missing = [];
@@ -111,7 +124,7 @@ function main() {
         missing.push(`${target.word} / ${variant.label}: no preview entry`);
         continue;
       }
-      const gifPath = path.join(signImages, preview.previewFolder, item.gifFile);
+      const gifPath = path.join(paths.previewDir, item.gifFile);
       if (!fs.existsSync(gifPath)) {
         missing.push(`${target.word} / ${variant.label}: ${item.gifFile} missing`);
       }
@@ -121,7 +134,7 @@ function main() {
     console.error(`Preview assets are incomplete (${missing.length}):`);
     for (const line of missing.slice(0, 20)) console.error(`  ${line}`);
     if (missing.length > 20) console.error(`  …and ${missing.length - 20} more`);
-    console.error("Re-run: npm run signs:phase3:preview");
+    console.error("Re-run: npm run signs:preview");
     process.exitCode = 1;
     return;
   }
@@ -158,6 +171,8 @@ function main() {
   );
 
   const payload = {
+    batch: batchId,
+    previewBase: relativeUrl(paths.recordsDir, paths.previewDir),
     generatedAt: targetsPayload.generatedAt,
     summary: {
       targets: targets.length,
@@ -180,7 +195,7 @@ function main() {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Phase 3 — missing signs review</title>
+<title>Sign batch ${batchId} — review</title>
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
@@ -260,7 +275,7 @@ function main() {
 <body data-filter="all">
   <div class="topbar">
     <div>
-      <h1>Phase 3 — missing signs review</h1>
+      <h1>${batchId} — review</h1>
       <p class="sub">Generated ${generated} · ${targets.length} words (${addable.length} addable, ${empty.length} empty) · ${variantCount} variants · state saves to this browser automatically</p>
     </div>
     <div class="status" id="status"></div>
@@ -270,7 +285,7 @@ function main() {
     <button type="button" data-filter="all" class="active">All</button>
     <button type="button" data-filter="unreviewed">Unreviewed</button>
     <button type="button" data-filter="included">Included</button>
-    <button type="button" id="export-btn">Export phase3-insertions.json</button>
+    <button type="button" id="export-btn">Export ${batchId}-insertions.json</button>
     <button type="button" id="copy-btn">Copy JSON</button>
   </div>
 
@@ -278,7 +293,7 @@ function main() {
   <main id="cards"></main>
 
   <script>__HASH_UMD__</script>
-  <script>window.__PHASE3_PAYLOAD__ = __PAYLOAD_JSON__;</script>
+  <script>window.__BATCH_PAYLOAD__ = __PAYLOAD_JSON__;</script>
   <script>__CLIENT_JS__</script>
 </body>
 </html>
@@ -293,13 +308,13 @@ function main() {
 
   console.log(`Wrote ${outputPath}`);
   console.log(
-    `  ${targets.length} cards · ${addable.length} addable · ${empty.length} empty · ${variantCount} variants`,
+    `  ${batchId} · ${targets.length} cards · ${addable.length} addable · ${empty.length} empty · ${variantCount} variants`,
   );
 }
 
 try {
   main();
 } catch (error) {
-  console.error(error);
+  console.error(`Error: ${error.message}`);
   process.exit(1);
 }

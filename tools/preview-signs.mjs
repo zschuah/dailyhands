@@ -1,34 +1,36 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
+import {
+  DEFAULT_SIGN_IMAGES,
+  batchPaths,
+  claimScratch,
+  relativeUrl,
+  resolveBatchId,
+} from "./lib/batch.mjs";
 import { downloadBuffer, extFrom } from "./lib/images.mjs";
 import { teeConsole } from "./lib/log.mjs";
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(HERE, "../..");
-const DEFAULT_SIGN_IMAGES = path.resolve(REPO_ROOT, "..", "sign-images");
-
-const TARGETS = "phase3-targets.json";
-const PREVIEW_FOLDER = "phase3-preview";
-const MANIFEST = "phase3-preview/manifest.json";
-
 function usage() {
-  console.log(`Phase 3 — download preview assets for the review editor
+  console.log(`Sign bank — download preview assets for the review editor
 
-Usage: node tools/signs/phase3-preview.mjs [options]
+Usage: node tools/preview-signs.mjs [options]
 
-  --sign-images PATH   sign-images folder (default ../../../sign-images)
+  --letter X           Batch letter (shorthand for --batch letterX)
+  --batch ID           Batch record id (default from --letter)
+  --sign-images PATH   sign-images folder (default ../sign-images)
   --concurrency N      Parallel downloads (default 4)
   --force              Re-download existing files
 
-Downloads every variant's GIF and Step 1 into <sign-images>/phase3-preview/,
-then writes phase3-preview/manifest.json for the editor.`);
+Downloads every variant's GIF and Step 1 into <sign-images>/batches-preview/,
+then writes <sign-images>/batches/<id>/preview-manifest.json.`);
 }
 
 function parseArgs(argv) {
   const options = {
+    batch: null,
+    letter: null,
     signImages: DEFAULT_SIGN_IMAGES,
     concurrency: 4,
     force: false,
@@ -36,6 +38,12 @@ function parseArgs(argv) {
 
   for (let i = 0; i < argv.length; i++) {
     switch (argv[i]) {
+      case "--batch":
+        options.batch = argv[++i];
+        break;
+      case "--letter":
+        options.letter = argv[++i];
+        break;
       case "--sign-images":
         options.signImages = path.resolve(argv[++i]);
         break;
@@ -84,20 +92,30 @@ function formatBytes(bytes) {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  const signImages = options.signImages;
-  const targetsPath = path.join(signImages, TARGETS);
-  const previewDir = path.join(signImages, PREVIEW_FOLDER);
-  const manifestPath = path.join(signImages, MANIFEST);
-
-  if (!fs.existsSync(targetsPath)) {
-    throw new Error(`targets not found: ${targetsPath} (run signs:phase3:targets)`);
+  const batchId = resolveBatchId(options);
+  if (!batchId) {
+    throw new Error("pass --letter X or --batch ID");
   }
 
-  const { targets } = JSON.parse(fs.readFileSync(targetsPath, "utf8"));
-  fs.mkdirSync(previewDir, { recursive: true });
-  console.log(
-    `Log: ${teeConsole(path.join(signImages, "phase3-preview.log"))}`,
-  );
+  const paths = batchPaths(options.signImages, batchId);
+  const targetsPath = path.join(paths.recordsDir, "targets.json");
+  const manifestPath = path.join(paths.recordsDir, "preview-manifest.json");
+
+  if (!fs.existsSync(targetsPath)) {
+    throw new Error(`targets not found: ${targetsPath} (run signs:check first)`);
+  }
+
+  const payload = JSON.parse(fs.readFileSync(targetsPath, "utf8"));
+  if (payload.batch && payload.batch !== batchId) {
+    throw new Error(
+      `targets belong to ${payload.batch}, not ${batchId}`,
+    );
+  }
+  const targets = payload.targets;
+
+  fs.mkdirSync(paths.recordsDir, { recursive: true });
+  const previewDir = claimScratch(options.signImages, "preview", batchId);
+  console.log(`Log: ${teeConsole(path.join(paths.recordsDir, "preview.log"))}`);
 
   const used = new Set();
   const uniqueName = (label) => {
@@ -126,7 +144,7 @@ async function main() {
   }
 
   console.log(
-    `Phase 3 preview: ${jobs.length} variants from ${targets.filter((t) => !t.empty && !t.error).length} words → ${previewDir}`,
+    `Preview ${batchId}: ${jobs.length} variants from ${targets.filter((t) => !t.empty && !t.error).length} words → ${previewDir}`,
   );
 
   const results = new Array(jobs.length);
@@ -204,8 +222,9 @@ async function main() {
   );
 
   const manifest = {
+    batch: batchId,
     generatedAt: new Date().toISOString(),
-    previewFolder: PREVIEW_FOLDER,
+    previewFolder: relativeUrl(paths.recordsDir, previewDir),
     variants: Object.fromEntries(
       results.filter(Boolean).map((result) => [result.label, result]),
     ),
@@ -229,6 +248,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error(error);
+  console.error(`Error: ${error.message}`);
   process.exit(1);
 });

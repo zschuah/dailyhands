@@ -200,3 +200,20 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 - **Pending (user):** upload `phase4-upload/` (230 files) into ImageKit `optimised/`, then HEAD-check `ant.webp`, `ant_1.jpg`, `age_verb.webp`, `believe.webp`, `believe_1.jpg`, `not_found.gif`, `not_found_1.png`. New signs 404 in dev until the upload. Optionally run the bank's "Update Signs" action to re-sync Supabase.
 - **Git:** the user committed Phase 3 at `c4c24d7`; all Phase 4 changes are **uncommitted and unstaged** per instruction. No version bump or README entry until the Vercel push.
 - **Cleanup:** delete `phase3-preview/` only after the upload is verified; it is also the source for any rebuild.
+
+## Tooling restructure (2026-12-13)
+
+The phase-named tooling was retired after Phase 4. The sign bank now extends in
+letter-scoped batches (`letterM`, `letterN`, …) with coverage derived from stored
+link params; see [adr/0001-letter-batch-pipeline.md](adr/0001-letter-batch-pipeline.md)
+for the decision and [GLOSSARY.md](GLOSSARY.md) for the vocabulary.
+
+- Five commands: `signs:check`, `signs:preview`, `signs:edit`, `signs:build`,
+  `signs:insert` (runbook: `tools/workflows/sign-bank.md`).
+- Workspaces: `sign-images/batches/<batchId>/` records;
+  `sign-images/batches-preview/` and `sign-images/batches-upload/` single-batch
+  scratch; shared placeholders in `sign-images/batches/assets/`.
+- Phase 1–4 records were moved to `sign-images/batches/legacy/`; the three
+  review pages and the regenerable targets/supabase file list were deleted.
+- `sgsl-check` skill wraps `signs:check --summary` for a read-only coverage check.
+- Scope was tooling only: no batch was run, and the app data was not modified.

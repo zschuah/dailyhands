@@ -1,0 +1,138 @@
+# Sign bank batches
+
+How DailyHands extends its sign bank one letter at a time. Five commands, two
+human gates, a few manual release steps.
+
+## Concepts
+
+- **Coverage** is a contiguous alphabetical prefix of the NTU sign-bank index
+  (`https://blogs.ntu.edu.sg/sgslsignbank/signs-2/`), which lists 1,577 unique
+  words. The eventual goal is full parity.
+- **Frontier** is the last site word with a stored `link` param. It is derived
+  from `app/data` on every run — never keep a range constant in code.
+- **Batch** is one letter-scoped run: `letterM`, then `letterN`, … A re-run uses
+  `letterM2`; a letter-less/mixed insertion uses `manual`.
+- **Site-word alias** — `Feet (body part)` and `Foot (Unit of measurement)` are
+  index words with no link of their own. The bank's `Feet`, `Foot` and
+  `Foot (Unit)` entries all point at `Foot (Body part)`, the same sign. These
+  two are **not gaps**.
+- **Entry alias** — a bank entry that reuses another entry's images (e.g.
+  `Belief` → `Believe`, `Film` → `Cinema`). The data expresses this by storing
+  the target's link, so it needs no special handling.
+- **Preview** — every variant's GIF + Step 1 for the current batch.
+- **Upload set** — the encoded/copied files for the current batch.
+- **Record** — the small, durable per-batch files.
+
+## Workspaces
+
+`sign-images/` is a sibling of this repo. Inside it:
+
+```
+batches/<batchId>/        records: targets, manifest, insertions, editor, logs
+batches-preview/          scratch: current batch's variant GIFs/stills only
+batches-upload/           scratch: current batch's upload set only
+batches/assets/           shared not_found placeholders
+batches/legacy/           Phase 1–4 provenance
+```
+
+Scratch is single-batch: the next batch's first command empties both folders.
+Records accumulate (they are tiny). A batch is safe to delete once it has been
+uploaded and inserted.
+
+## Prerequisites
+
+- `.env` present for the app (not needed by the tools).
+- `sign-images/` exists at the default `../sign-images`; override with
+  `--sign-images`.
+- `sharp` installed (`npm install`).
+- Network access to the NTU site; the index page can take ~10 s.
+
+## 1. Quick check
+
+```bash
+npm run signs:check -- --summary
+```
+
+Fetches only the index and writes nothing. It reports coverage, real gaps, the
+next batch, and remaining words per letter. The `sgsl-check` skill wraps this.
+
+## 2. Run a batch
+
+The next batch is the frontier letter. For `letterM`:
+
+```bash
+npm run signs:check -- --letter M          # 1. targets (fetches each word page)
+npm run signs:preview -- --letter M        # 2. download every variant + Step 1
+npm run signs:edit -- --letter M           # 3. build the review editor
+```
+
+**Human gate — variant/naming review.** Open
+`sign-images/batches/letterM/editor.html` in Chrome. Mark every card reviewed,
+choose a variant where there is more than one, set names/base/tags, then
+**Export**. The browser saves `letterM-insertions.json` to **Downloads**; move
+it to `sign-images/batches/letterM/insertions.json`.
+
+```bash
+npm run signs:build -- --letter M          # 4. upload set + quality page
+```
+
+**Human gate — quality review.** Open
+`sign-images/batches/letterM/quality-review.html`. Compare source GIF vs output
+for every flagged/largest card. Per-base quality/width overrides go in
+`sign-images/batches/letterM/overrides.json`, then re-run build.
+
+```bash
+npm run signs:insert -- --letter M         # 5. write app/data/letterM.ts
+npm run typecheck
+git diff                                   # review the data change
+```
+
+Insert creates `app/data/letter<X>.ts` and its `index.ts` export when missing.
+It prints the `PROBLEM_IDS` / `EXCLUDED_IDS` lines to add to
+`app/utils/signList.ts` by hand.
+
+### A letter-less insertion
+
+Put the reviewed JSON in `sign-images/batches/manual/insertions.json` (with the
+build manifest beside it) and run:
+
+```bash
+npm run signs:insert -- --batch manual
+```
+
+Entries still route to `letter<FirstLetter>.ts` by display name. A payload whose
+site words fall outside the batch letter is refused unless `--allow-gaps`.
+
+## 3. Manual release
+
+1. Drag `sign-images/batches-upload/` into ImageKit `optimised/`. Upload **before**
+   deploying the data change, or new signs 404.
+2. HEAD-check a few new files (e.g. `mrt.webp`, `mrt_1.jpg`).
+3. In the bank's dev UI, run **Update Signs** to re-sync the Supabase `signs`
+   table.
+4. Decide on `VERSION_NUMBER` and the README changelog yourself; there is no
+   per-batch policy and no tooling for it.
+5. Commit the tooling/data changes when you are satisfied. Nothing is committed
+   automatically.
+
+## Retention
+
+- `batches-preview/` and `batches-upload/` belong to one batch. Starting the
+  next batch clears them; a same-batch re-run reuses them.
+- Keep `batches/<batchId>/` as the record. `manifest.csv` is the durable
+  validation source for `insert-signs`, so insertion works after scratch clears.
+- Delete a batch folder only after upload + insertion are verified.
+
+## Troubleshooting
+
+- **`FRORO` in `EXCLUDED_IDS`** is stale: it matches no current entry (`Frozen
+  (Adj)` now has a different ID). Fix it separately.
+- **Page returns HTTP 200 but no GIFs** — a dead site page (e.g. `At
+  (preposition)`). The editor presets it to skip; include it with the
+  `not_found` placeholder only for parity, and add its ID to `PROBLEM_IDS`.
+- **Index has 1,578 links but 1,577 words** — `Candle` appears twice; the tools
+  dedupe by normalised param.
+- **There are no X words.** `--next` skips empty letters correctly.
+- **404s after deploy** — assets were not uploaded before the data change.
+- **`webp_not_smaller`** — the encoder fell back to the source size; check the
+  quality page and consider a width override.

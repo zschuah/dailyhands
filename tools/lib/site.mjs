@@ -1,6 +1,11 @@
 export const USER_AGENT =
   "dailyhands-signs/1.0 (personal SgSL practice app)";
 
+export const INDEX_URL = "https://blogs.ntu.edu.sg/sgslsignbank/signs-2/";
+
+export const WORD_URL =
+  "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=";
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function fetchText(url, { timeout = 30_000, retries = 3 } = {}) {
@@ -43,6 +48,32 @@ function decodeHtml(value) {
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&nbsp;/g, " ");
+}
+
+/** Normalised form used to compare site words and stored link params. */
+export function normaliseParam(value) {
+  return String(value).toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Extract the site index (every word link, in site order) from the index page.
+ *
+ * The index has one anchor per word: `/word?frm-word=<param>`. Labels can
+ * differ from stored display names, so callers must key on `param`, never the
+ * label. Duplicate words exist (e.g. Candle); callers dedupe by `param`.
+ */
+export function parseIndex(html) {
+  const words = [];
+  for (const match of html.matchAll(
+    /<a[^>]+href="[^"]*\/word\?frm-word=([^"]+)"[^>]*>([\s\S]*?)<\/a>/g,
+  )) {
+    const param = decodeHtml(match[1]).trim();
+    const label = decodeHtml(match[2].replace(/<[^>]+>/g, " "))
+      .replace(/\s+/g, " ")
+      .trim();
+    if (param && label) words.push({ label, param });
+  }
+  return words;
 }
 
 /**
