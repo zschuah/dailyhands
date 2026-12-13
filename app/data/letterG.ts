@@ -15,6 +15,46 @@ export const letterG: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Game%20(Noun)",
   },
   {
+    id: generateId("Garage"),
+    name: "Garage",
+    images: getImages({
+      name: "garage",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Garage",
+  },
+  {
+    id: generateId("Garden"),
+    name: "Garden",
+    images: getImages({
+      name: "garden",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Garden",
+  },
+  {
+    id: generateId("Gas"),
+    name: "Gas",
+    images: getImages({
+      name: "gas",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Gas",
+  },
+  {
+    id: generateId("Gate"),
+    name: "Gate",
+    images: getImages({
+      name: "gate",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Gate",
+  },
+  {
     id: generateId("Generation"),
     name: "Generation",
     images: getImages({ name: "generation", formatStatic: "png" }),
@@ -52,6 +92,27 @@ export const letterG: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Giddy",
   },
   {
+    id: generateId("Gift (Noun)"),
+    name: "Gift (Noun)",
+    images: getImages({
+      name: "gift_noun",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Gift%20(Noun)",
+  },
+  {
+    id: generateId("Giraffe (Animal)"),
+    name: "Giraffe (Animal)",
+    images: getImages({
+      name: "giraffe",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Giraffe",
+    tags: ["animal"],
+  },
+  {
     id: generateId("Girl"),
     name: "Girl",
     images: getImages({ name: "girl", formatStatic: "jpg" }),
@@ -68,6 +129,16 @@ export const letterG: SignProps[] = [
     name: "Give",
     images: getImages({ name: "give", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Give",
+  },
+  {
+    id: generateId("Glass"),
+    name: "Glass",
+    images: getImages({
+      name: "glass",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Glass",
   },
   {
     id: generateId("Gloves"),
@@ -116,6 +187,17 @@ export const letterG: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Good",
   },
   {
+    id: generateId("Goose (Animal)"),
+    name: "Goose (Animal)",
+    images: getImages({
+      name: "goose",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Goose",
+    tags: ["animal"],
+  },
+  {
     id: generateId("Goosebumps"),
     name: "Goosebumps",
     images: getImages({ name: "goosebumps", formatStatic: "jpg" }),
@@ -131,6 +213,16 @@ export const letterG: SignProps[] = [
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Gorilla%20(Animal)",
     tags: ["animal"],
+  },
+  {
+    id: generateId("Government"),
+    name: "Government",
+    images: getImages({
+      name: "government",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Government",
   },
   {
     id: generateId("Grab (Brand)"),
@@ -227,6 +319,16 @@ export const letterG: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Group",
   },
   {
+    id: generateId("Grow"),
+    name: "Grow",
+    images: getImages({
+      name: "grow",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Grow",
+  },
+  {
     id: generateId("Guess"),
     name: "Guess",
     images: getImages({
@@ -235,5 +337,15 @@ export const letterG: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Guess",
+  },
+  {
+    id: generateId("Gum (Food)"),
+    name: "Gum (Food)",
+    images: getImages({
+      name: "gum_food",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Gum%20(Food)",
   },
 ];

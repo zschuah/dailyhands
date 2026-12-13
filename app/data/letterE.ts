@@ -9,6 +9,17 @@ export const letterE: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Each",
   },
   {
+    id: generateId("Eagle (Animal)"),
+    name: "Eagle (Animal)",
+    images: getImages({
+      name: "eagle",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Eagle",
+    tags: ["animal"],
+  },
+  {
     id: generateId("Ear"),
     name: "Ear",
     images: getImages({ name: "ear", formatStatic: "jpg" }),
@@ -109,6 +120,27 @@ export const letterE: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Eldest",
   },
   {
+    id: generateId("Electric"),
+    name: "Electric",
+    images: getImages({
+      name: "electric",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Electric",
+  },
+  {
+    id: generateId("Elephant (Animal)"),
+    name: "Elephant (Animal)",
+    images: getImages({
+      name: "elephant",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Elephant",
+    tags: ["animal"],
+  },
+  {
     id: generateId("Eleven (Numeral)"),
     name: "Eleven (Numeral)",
     images: getImages({ name: "eleven", formatStatic: "png" }),
@@ -136,6 +168,16 @@ export const letterE: SignProps[] = [
     name: "Empty",
     images: getImages({ name: "empty", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Empty",
+  },
+  {
+    id: generateId("End"),
+    name: "End",
+    images: getImages({
+      name: "end",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=End",
   },
   {
     id: generateId("Endurance"),
@@ -268,6 +310,16 @@ export const letterE: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Event",
+  },
+  {
+    id: generateId("Ever"),
+    name: "Ever",
+    images: getImages({
+      name: "ever",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Ever",
   },
   {
     id: generateId("Every"),

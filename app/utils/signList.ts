@@ -8,14 +8,17 @@ import * as letters from "~/data";
  */
 export const RAW_LIST = Object.values(letters).flat();
 
-// No entries currently: Last/LASSK is fixed and playable.
-const PROBLEM_IDS = new Set<string>();
+// Kept in the bank for parity, but not playable.
+const PROBLEM_IDS = new Set<string>([
+  "ATDCW", // At (Preposition)  — site page empty; placeholder images
+]);
 
 // These are excluded from Hard Mode
 const EXCLUDED_IDS = new Set([
   "ABLYM", // Able            Can
   "ACTBL", // Actress         Actor
   "ATFDR", // At sign         Asia
+  "BELYV", // Belief          Believe
   "BUSSC", // Business        Busy
   "CINTP", // Cinema          Movie
   "CLOSQ", // Cloudy          Cloud
@@ -27,6 +30,7 @@ const EXCLUDED_IDS = new Set([
   "EXPTD", // Explosion       Explode
   "FASQU", // Fast (Verb)     Fasting
   "FEEXA", // Feet            Foot
+  "FILVI", // Film            Movie
   "FREQS", // Freezing        Freeze
   "FRORO", // Frozen          Freeze
   "IMMWK", // Immediately     Immediate

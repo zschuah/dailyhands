@@ -50,6 +50,16 @@ export const letterM: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Maid",
   },
   {
+    id: generateId("Mail"),
+    name: "Mail",
+    images: getImages({
+      name: "mail",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mail",
+  },
+  {
     id: generateId("Make"),
     name: "Make",
     images: getImages({ name: "make", formatStatic: "jpg" }),
@@ -126,6 +136,16 @@ export const letterM: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Many",
   },
   {
+    id: generateId("Map"),
+    name: "Map",
+    images: getImages({
+      name: "map",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Map",
+  },
+  {
     id: generateId("March (Month)"),
     name: "March (Month)",
     images: getImages({ name: "march_month", formatStatic: "png" }),
@@ -180,6 +200,16 @@ export const letterM: SignProps[] = [
     images: getImages({ name: "marina_south_pier", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Marina%20South%20Pier%20(Place)",
     tags: ["place"],
+  },
+  {
+    id: generateId("Market"),
+    name: "Market",
+    images: getImages({
+      name: "market",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Market",
   },
   {
     id: generateId("Married (Adj)"),
@@ -237,6 +267,16 @@ export const letterM: SignProps[] = [
     tags: ["place"],
   },
   {
+    id: generateId("Mayonnaise"),
+    name: "Mayonnaise",
+    images: getImages({
+      name: "mayonnaise",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mayonnaise",
+  },
+  {
     id: generateId("Mcdonald's (Brand)"),
     name: "Mcdonald's (Brand)",
     images: getImages({ name: "mcdonalds", formatStatic: "png" }),
@@ -254,6 +294,16 @@ export const letterM: SignProps[] = [
     name: "Meaning (Noun)",
     images: getImages({ name: "mean_verb", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Meaning%20(Noun)",
+  },
+  {
+    id: generateId("Measure"),
+    name: "Measure",
+    images: getImages({
+      name: "measure",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Measure",
   },
   {
     id: generateId("Meat"),
@@ -395,6 +445,36 @@ export const letterM: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Minute%20(time)",
   },
   {
+    id: generateId("Mirror"),
+    name: "Mirror",
+    images: getImages({
+      name: "mirror",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mirror",
+  },
+  {
+    id: generateId("Mix"),
+    name: "Mix",
+    images: getImages({
+      name: "mix",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mix",
+  },
+  {
+    id: generateId("Moment"),
+    name: "Moment",
+    images: getImages({
+      name: "moment",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Moment",
+  },
+  {
     id: generateId("Monday"),
     name: "Monday",
     images: getImages({ name: "monday", formatStatic: "png" }),
@@ -516,6 +596,16 @@ export const letterM: SignProps[] = [
     images: getImages({ name: "mouse", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mouse",
     tags: ["animal"],
+  },
+  {
+    id: generateId("Move"),
+    name: "Move",
+    images: getImages({
+      name: "move",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Move",
   },
   {
     id: generateId("Movie"),

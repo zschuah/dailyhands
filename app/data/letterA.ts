@@ -9,6 +9,26 @@ export const letterA: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Able",
   },
   {
+    id: generateId("About"),
+    name: "About",
+    images: getImages({
+      name: "about",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=About",
+  },
+  {
+    id: generateId("Above"),
+    name: "Above",
+    images: getImages({
+      name: "above",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Above",
+  },
+  {
     id: generateId("Abuse"),
     name: "Abuse",
     images: getImages({ name: "abuse", formatStatic: "png" }),
@@ -19,6 +39,26 @@ export const letterA: SignProps[] = [
     name: "Account (Noun)",
     images: getImages({ name: "account_noun", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Account%20(Noun)",
+  },
+  {
+    id: generateId("Ache"),
+    name: "Ache",
+    images: getImages({
+      name: "ache",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Ache",
+  },
+  {
+    id: generateId("Across"),
+    name: "Across",
+    images: getImages({
+      name: "across",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Across",
   },
   {
     id: generateId("Act (Verb)"),
@@ -55,6 +95,16 @@ export const letterA: SignProps[] = [
     name: "Add (Math)",
     images: getImages({ name: "add", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Add%20(Mathematics)",
+  },
+  {
+    id: generateId("Address"),
+    name: "Address",
+    images: getImages({
+      name: "address",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Address",
   },
   {
     id: generateId("Administrator (Job)"),
@@ -109,6 +159,16 @@ export const letterA: SignProps[] = [
     name: "Age (Noun)",
     images: getImages({ name: "age_noun", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Age%20(noun)",
+  },
+  {
+    id: generateId("Age (Verb)"),
+    name: "Age (Verb)",
+    images: getImages({
+      name: "age_verb",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Age%20(verb)",
   },
   {
     id: generateId("Ago"),
@@ -196,6 +256,16 @@ export const letterA: SignProps[] = [
     tags: ["animal"],
   },
   {
+    id: generateId("Already"),
+    name: "Already",
+    images: getImages({
+      name: "already",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Already",
+  },
+  {
     id: generateId("Alright"),
     name: "Alright",
     images: getImages({
@@ -242,6 +312,16 @@ export const letterA: SignProps[] = [
     tags: ["place"],
   },
   {
+    id: generateId("Angel"),
+    name: "Angel",
+    images: getImages({
+      name: "angel",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Angel",
+  },
+  {
     id: generateId("Angry"),
     name: "Angry",
     images: getImages({ name: "angry", formatStatic: "jpg" }),
@@ -278,6 +358,17 @@ export const letterA: SignProps[] = [
     name: "Answer",
     images: getImages({ name: "answer", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Answer",
+  },
+  {
+    id: generateId("Ant (Animal)"),
+    name: "Ant (Animal)",
+    images: getImages({
+      name: "ant",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Ant",
+    tags: ["animal"],
   },
   {
     id: generateId("Any"),
@@ -319,6 +410,16 @@ export const letterA: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Appointment",
   },
   {
+    id: generateId("Apricot"),
+    name: "Apricot",
+    images: getImages({
+      name: "apricot",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Apricot",
+  },
+  {
     id: generateId("April (Month)"),
     name: "April (Month)",
     images: getImages({ name: "april", formatStatic: "png" }),
@@ -336,10 +437,30 @@ export const letterA: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=April%20Fools%27%20Day%20(Calendar)",
   },
   {
+    id: generateId("Area"),
+    name: "Area",
+    images: getImages({
+      name: "area",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Area",
+  },
+  {
     id: generateId("Argue"),
     name: "Argue",
     images: getImages({ name: "argue", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Argue",
+  },
+  {
+    id: generateId("Around"),
+    name: "Around",
+    images: getImages({
+      name: "around",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Around",
   },
   {
     id: generateId("Arrive"),
@@ -385,6 +506,12 @@ export const letterA: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Asthma",
+  },
+  {
+    id: generateId("At (Preposition)"),
+    name: "At (Preposition)",
+    images: getImages({ name: "not_found", formatStatic: "png" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=At%20%20(preposition)",
   },
   {
     id: generateId("At sign (Symbol)"),

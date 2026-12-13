@@ -39,6 +39,26 @@ export const letterJ: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Jeans",
   },
   {
+    id: generateId("Jelly"),
+    name: "Jelly",
+    images: getImages({
+      name: "jelly",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Jelly",
+  },
+  {
+    id: generateId("Job"),
+    name: "Job",
+    images: getImages({
+      name: "job",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Job",
+  },
+  {
     id: generateId("Jog (Noun)"),
     name: "Jog (Noun)",
     images: getImages({ name: "jog", formatStatic: "png" }),
@@ -85,6 +105,16 @@ export const letterJ: SignProps[] = [
     images: getImages({ name: "july", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=July%20(Month)",
     tags: ["month"],
+  },
+  {
+    id: generateId("Jump"),
+    name: "Jump",
+    images: getImages({
+      name: "jump",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Jump",
   },
   {
     id: generateId("June (Month)"),

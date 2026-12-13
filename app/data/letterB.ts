@@ -27,6 +27,16 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Backpack",
   },
   {
+    id: generateId("Bacon"),
+    name: "Bacon",
+    images: getImages({
+      name: "bacon",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bacon",
+  },
+  {
     id: generateId("Bacteria"),
     name: "Bacteria",
     images: getImages({
@@ -49,6 +59,16 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bag",
   },
   {
+    id: generateId("Bake"),
+    name: "Bake",
+    images: getImages({
+      name: "bake",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bake",
+  },
+  {
     id: generateId("Bald"),
     name: "Bald",
     images: getImages({ name: "bald", formatStatic: "png" }),
@@ -59,6 +79,26 @@ export const letterB: SignProps[] = [
     name: "Ball",
     images: getImages({ name: "ball", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Ball",
+  },
+  {
+    id: generateId("Balloon"),
+    name: "Balloon",
+    images: getImages({
+      name: "balloon",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Balloon",
+  },
+  {
+    id: generateId("Banana"),
+    name: "Banana",
+    images: getImages({
+      name: "banana",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Banana",
   },
   {
     id: generateId("Bandage"),
@@ -101,6 +141,16 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bank%20(Noun)",
   },
   {
+    id: generateId("Bar"),
+    name: "Bar",
+    images: getImages({
+      name: "bar",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bar",
+  },
+  {
     id: generateId("Barefoot"),
     name: "Barefoot",
     images: getImages({
@@ -117,6 +167,16 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bargain",
   },
   {
+    id: generateId("Barn"),
+    name: "Barn",
+    images: getImages({
+      name: "barn",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Barn",
+  },
+  {
     id: generateId("Basement"),
     name: "Basement",
     images: getImages({ name: "basement", formatStatic: "png" }),
@@ -131,6 +191,16 @@ export const letterB: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Basketball",
+  },
+  {
+    id: generateId("Bath"),
+    name: "Bath",
+    images: getImages({
+      name: "bath",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bath",
   },
   {
     id: generateId("Bathroom"),
@@ -156,6 +226,17 @@ export const letterB: SignProps[] = [
     name: "Beautiful",
     images: getImages({ name: "beautiful", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Beautiful",
+  },
+  {
+    id: generateId("Beaver (Animal)"),
+    name: "Beaver (Animal)",
+    images: getImages({
+      name: "beaver",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Beaver",
+    tags: ["animal"],
   },
   {
     id: generateId("Because"),
@@ -204,6 +285,17 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bedroom",
   },
   {
+    id: generateId("Bee (Animal)"),
+    name: "Bee (Animal)",
+    images: getImages({
+      name: "bee",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bee",
+    tags: ["animal"],
+  },
+  {
     id: generateId("Beef"),
     name: "Beef",
     images: getImages({ name: "beef", formatStatic: "png" }),
@@ -242,6 +334,16 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Behave",
   },
   {
+    id: generateId("Behind"),
+    name: "Behind",
+    images: getImages({
+      name: "behind",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Behind",
+  },
+  {
     id: generateId("Beijing (Place)"),
     name: "Beijing (Place)",
     images: getImages({ name: "beijing", formatStatic: "png" }),
@@ -260,6 +362,26 @@ export const letterB: SignProps[] = [
     tags: ["place"],
   },
   {
+    id: generateId("Belief"),
+    name: "Belief",
+    images: getImages({
+      name: "believe",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Belief",
+  },
+  {
+    id: generateId("Believe"),
+    name: "Believe",
+    images: getImages({
+      name: "believe",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Believe",
+  },
+  {
     id: generateId("Bell"),
     name: "Bell",
     images: getImages({
@@ -268,6 +390,26 @@ export const letterB: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bell",
+  },
+  {
+    id: generateId("Belong"),
+    name: "Belong",
+    images: getImages({
+      name: "belong",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Belong",
+  },
+  {
+    id: generateId("Below"),
+    name: "Below",
+    images: getImages({
+      name: "below",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Below",
   },
   {
     id: generateId("Belt"),
@@ -286,6 +428,16 @@ export const letterB: SignProps[] = [
     name: "Berry",
     images: getImages({ name: "berry", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Berry",
+  },
+  {
+    id: generateId("Beside"),
+    name: "Beside",
+    images: getImages({
+      name: "beside",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Beside",
   },
   {
     id: generateId("Best"),
@@ -360,10 +512,30 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bishan%20(Place)",
   },
   {
+    id: generateId("Bite"),
+    name: "Bite",
+    images: getImages({
+      name: "bite",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bite",
+  },
+  {
     id: generateId("Black"),
     name: "Black",
     images: getImages({ name: "black", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Black",
+  },
+  {
+    id: generateId("Blanket"),
+    name: "Blanket",
+    images: getImages({
+      name: "blanket",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Blanket",
   },
   {
     id: generateId("Bleed"),
@@ -400,6 +572,16 @@ export const letterB: SignProps[] = [
     name: "Blizzard",
     images: getImages({ name: "blizzard", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Blizzard",
+  },
+  {
+    id: generateId("Block"),
+    name: "Block",
+    images: getImages({
+      name: "block",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Block",
   },
   {
     id: generateId("Blood"),
@@ -505,6 +687,26 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Both",
   },
   {
+    id: generateId("Bother"),
+    name: "Bother",
+    images: getImages({
+      name: "bother",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bother",
+  },
+  {
+    id: generateId("Bowl"),
+    name: "Bowl",
+    images: getImages({
+      name: "bowl",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bowl",
+  },
+  {
     id: generateId("Box (Noun)"),
     name: "Box (Noun)",
     images: getImages({ name: "box_noun", formatStatic: "jpg" }),
@@ -575,6 +777,16 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Breathe",
   },
   {
+    id: generateId("Bridge"),
+    name: "Bridge",
+    images: getImages({
+      name: "bridge",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bridge",
+  },
+  {
     id: generateId("Bring"),
     name: "Bring",
     images: getImages({ name: "bring", formatStatic: "jpg" }),
@@ -624,6 +836,26 @@ export const letterB: SignProps[] = [
     tags: ["place"],
   },
   {
+    id: generateId("Brush"),
+    name: "Brush",
+    images: getImages({
+      name: "brush",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Brush",
+  },
+  {
+    id: generateId("Bubble"),
+    name: "Bubble",
+    images: getImages({
+      name: "bubble",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bubble",
+  },
+  {
     id: generateId("Buddha"),
     name: "Buddha",
     images: getImages({
@@ -647,6 +879,16 @@ export const letterB: SignProps[] = [
     tags: ["animal"],
   },
   {
+    id: generateId("Build"),
+    name: "Build",
+    images: getImages({
+      name: "build",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Build",
+  },
+  {
     id: generateId("Bukit Batok (Place)"),
     name: "Bukit Batok (Place)",
     images: getImages({ name: "bukit_batok", formatStatic: "jpg" }),
@@ -659,6 +901,17 @@ export const letterB: SignProps[] = [
     images: getImages({ name: "bukit_gombak", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bukit%20Gombak%20(Place)",
     tags: ["place"],
+  },
+  {
+    id: generateId("Bull (Animal)"),
+    name: "Bull (Animal)",
+    images: getImages({
+      name: "bull",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bull",
+    tags: ["animal"],
   },
   {
     id: generateId("Bun"),
@@ -708,6 +961,16 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bus%20stop",
   },
   {
+    id: generateId("Bush"),
+    name: "Bush",
+    images: getImages({
+      name: "bush",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bush",
+  },
+  {
     id: generateId("Business"),
     name: "Business",
     images: getImages({ name: "business", formatStatic: "jpg" }),
@@ -724,6 +987,27 @@ export const letterB: SignProps[] = [
     name: "But",
     images: getImages({ name: "but", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=But",
+  },
+  {
+    id: generateId("Butter"),
+    name: "Butter",
+    images: getImages({
+      name: "butter",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Butter",
+  },
+  {
+    id: generateId("Butterfly (Animal)"),
+    name: "Butterfly (Animal)",
+    images: getImages({
+      name: "butterfly",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Butterfly",
+    tags: ["animal"],
   },
   {
     id: generateId("Buy"),

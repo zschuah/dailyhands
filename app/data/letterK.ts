@@ -105,6 +105,16 @@ export const letterK: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=King",
   },
   {
+    id: generateId("Kiss"),
+    name: "Kiss",
+    images: getImages({
+      name: "kiss",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Kiss",
+  },
+  {
     id: generateId("Kitchen"),
     name: "Kitchen",
     images: getImages({ name: "kitchen", formatStatic: "png" }),

@@ -39,6 +39,16 @@ export const letterH: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Halloween",
   },
   {
+    id: generateId("Hamburger"),
+    name: "Hamburger",
+    images: getImages({
+      name: "hamburger",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Hamburger",
+  },
+  {
     id: generateId("Hand"),
     name: "Hand",
     images: getImages({ name: "hand", formatStatic: "jpg" }),
@@ -247,10 +257,31 @@ export const letterH: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Help%20(Verb)",
   },
   {
+    id: generateId("Hen (Animal)"),
+    name: "Hen (Animal)",
+    images: getImages({
+      name: "hen",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Hen",
+    tags: ["animal"],
+  },
+  {
     id: generateId("Here"),
     name: "Here",
     images: getImages({ name: "here", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Here",
+  },
+  {
+    id: generateId("Hide"),
+    name: "Hide",
+    images: getImages({
+      name: "hide",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Hide",
   },
   {
     id: generateId("High"),
@@ -261,6 +292,16 @@ export const letterH: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=High",
+  },
+  {
+    id: generateId("Hill"),
+    name: "Hill",
+    images: getImages({
+      name: "hill",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Hill",
   },
   {
     id: generateId("Hippopotamus (Animal)"),
@@ -304,6 +345,16 @@ export const letterH: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Hold%20(Verb)",
   },
   {
+    id: generateId("Hole"),
+    name: "Hole",
+    images: getImages({
+      name: "hole",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Hole",
+  },
+  {
     id: generateId("Holiday"),
     name: "Holiday",
     images: getImages({ name: "holiday", formatStatic: "png" }),
@@ -338,10 +389,31 @@ export const letterH: SignProps[] = [
     tags: ["place"],
   },
   {
+    id: generateId("Hop"),
+    name: "Hop",
+    images: getImages({
+      name: "hop",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Hop",
+  },
+  {
     id: generateId("Hope"),
     name: "Hope",
     images: getImages({ name: "hope", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Hope",
+  },
+  {
+    id: generateId("Horse (Animal)"),
+    name: "Horse (Animal)",
+    images: getImages({
+      name: "horse",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Horse",
+    tags: ["animal"],
   },
   {
     id: generateId("Hospital"),

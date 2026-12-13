@@ -179,6 +179,7 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 
 - User exported `phase3-insertions.json` (50 KB). Canonical copy: `sign-images/phase3-insertions.json`; the untouched raw export is preserved as `sign-images/phase3-insertions.raw.json`.
 - **117 cards, 117 reviewed, 117 included.** The user renamed 18 animal words to `X (Animal)`; `Age (verb)` → `Age (Verb)`; 17 cards carry the `animal` tag. One card used "No preference" (`Film`), superseded by its note.
+- **Animal base names drop the parenthetical:** the display name keeps `(Animal)`, the image base is the bare word (`elephant`, not `elephant_animal`). Only `elephant_animal` needed correcting; the other 16 were already bare.
 - Every exported ID matches the Node `generateId` replica; no duplicate names, bases or IDs.
 - **Resolved special cases** (from the cards' notes, encoded as structured fields in the canonical JSON):
   - `At (Preposition)` — include with `not_found` placeholders: `base: "not_found"`, `placeholder: true`, `problemId: true`; add `ATDCW` to `PROBLEM_IDS`.
@@ -186,3 +187,15 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
   - `Film` — reuse Cinema's images: `base: "cinema"` (existing jpg/GIF base), `aliasOf: "Cinema"`, `excludeHardMode: true`, `deferTo: "Movie"`; add `FILVI` to `EXCLUDED_IDS` (`CINTP` is already excluded).
 - **Placeholder assets:** `optimised/not_found.*` are both 404; in the old folder `sign-images/not_found_1.png` is 200 but `sign-images/not_found.gif` is 404. Local copies exist in `260705_meeting` (`not_found.gif` 18,579 B, `not_found_1.png` 39,622 B). Phase 4 must copy both into `phase4-upload/`.
 - **Phase 4 upload count:** 117 entries − 2 aliases (Belief, Film) − 1 placeholder (At) = **114 new sign assets** (114 WebP + 114 stills) + the 2 `not_found` placeholder files = **230 files**.
+
+## Phase 4 execution (2026-12-13)
+
+- **Build:** 114 own entries encoded to WebP q80; 2 aliases (Belief → `believe`, Film → `cinema`); 1 placeholder (At → `not_found`). **230 files** (114 WebP + 114 stills + `not_found.gif` + `not_found_1.png`), **0 empty, 0 errors**. Source **609.36 MB → 199.27 MB**. All 114 carry only `over_budget` (>500 KB) — expected, since every source is 3–11 MB; zero timing/size/loop issues. Widths 363–665 px, so no 720 px retry was needed.
+- **Quality page:** `sign-images/phase4-quality-review.html` — 114 cards (source GIF vs WebP), aliases/placeholder noted.
+- **Animal base rule applied:** `elephant` (not `elephant_animal`); the other 16 were already bare.
+- **Insertion:** 117 entries into 13 letter files; **additions only, 0 deletions** (no existing entry reordered). Data now **902 entries / 900 unique link params**; `npm run typecheck` exits 0.
+- **ID sets:** `PROBLEM_IDS` = `ATDCW`; `EXCLUDED_IDS` gains `BELYV` (Belief → Believe) and `FILVI` (Film → Cinema, Movie).
+- **Samples verified:** At (Preposition) → `not_found` (png/gif); Belief/Believe → `believe` (jpg/webp); Film → `cinema` (jpg/gif); Elephant (Animal) → `elephant`; Ant (Animal) → `ant`; Age (Verb) → `age_verb`.
+- **Pending (user):** upload `phase4-upload/` (230 files) into ImageKit `optimised/`, then HEAD-check `ant.webp`, `ant_1.jpg`, `age_verb.webp`, `believe.webp`, `believe_1.jpg`, `not_found.gif`, `not_found_1.png`. New signs 404 in dev until the upload. Optionally run the bank's "Update Signs" action to re-sync Supabase.
+- **Git:** the user committed Phase 3 at `c4c24d7`; all Phase 4 changes are **uncommitted and unstaged** per instruction. No version bump or README entry until the Vercel push.
+- **Cleanup:** delete `phase3-preview/` only after the upload is verified; it is also the source for any rebuild.

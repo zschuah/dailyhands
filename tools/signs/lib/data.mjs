@@ -12,8 +12,8 @@ import path from "node:path";
  * Actress (Job) both use `actor`. The first entry's stored link is the page we
  * fetch; display names are never used to locate a page.
  */
-export function loadBases(dataDir) {
-  const bases = new Map();
+export function loadEntries(dataDir) {
+  const entries = [];
   const files = fs
     .readdirSync(dataDir)
     .filter((f) => f.endsWith(".ts"))
@@ -33,22 +33,32 @@ export function loadBases(dataDir) {
       if (!name || !images) continue;
 
       const [, base, fmt, animatedFmt = "gif"] = images;
-      if (!bases.has(base)) {
-        bases.set(base, {
-          base,
-          fmt,
-          animatedFmt,
-          names: [],
-          links: [],
-          link,
-          special: null,
-        });
-      }
-      const entry = bases.get(base);
-      entry.names.push(name);
-      entry.links.push(link);
-      if (!entry.link && link) entry.link = link;
+      entries.push({ file, name, base, fmt, animatedFmt, link });
     }
+  }
+
+  return entries;
+}
+
+export function loadBases(dataDir) {
+  const bases = new Map();
+
+  for (const entry of loadEntries(dataDir)) {
+    if (!bases.has(entry.base)) {
+      bases.set(entry.base, {
+        base: entry.base,
+        fmt: entry.fmt,
+        animatedFmt: entry.animatedFmt,
+        names: [],
+        links: [],
+        link: entry.link,
+        special: null,
+      });
+    }
+    const grouped = bases.get(entry.base);
+    grouped.names.push(entry.name);
+    grouped.links.push(entry.link);
+    if (!grouped.link && entry.link) grouped.link = entry.link;
   }
 
   // A shared base generally sources from its first entry's page. The exception

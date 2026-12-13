@@ -146,6 +146,26 @@ export const letterL: SignProps[] = [
     tags: ["place"],
   },
   {
+    id: generateId("Law"),
+    name: "Law",
+    images: getImages({
+      name: "law",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Law",
+  },
+  {
+    id: generateId("Lazy"),
+    name: "Lazy",
+    images: getImages({
+      name: "lazy",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lazy",
+  },
+  {
     id: generateId("Lead (Verb)"),
     name: "Lead (Verb)",
     images: getImages({
@@ -206,6 +226,16 @@ export const letterL: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lemon",
   },
   {
+    id: generateId("Less"),
+    name: "Less",
+    images: getImages({
+      name: "less",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Less",
+  },
+  {
     id: generateId("Letter"),
     name: "Letter",
     images: getImages({
@@ -214,6 +244,16 @@ export const letterL: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Letter",
+  },
+  {
+    id: generateId("Lettuce"),
+    name: "Lettuce",
+    images: getImages({
+      name: "lettuce",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lettuce",
   },
   {
     id: generateId("Library"),
@@ -262,6 +302,16 @@ export const letterL: SignProps[] = [
     name: "Like",
     images: getImages({ name: "like", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Like",
+  },
+  {
+    id: generateId("Lime"),
+    name: "Lime",
+    images: getImages({
+      name: "lime",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lime",
   },
   {
     id: generateId("Lion (Animal)"),
@@ -405,6 +455,16 @@ export const letterL: SignProps[] = [
     name: "Lost",
     images: getImages({ name: "lose", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lost",
+  },
+  {
+    id: generateId("Lot"),
+    name: "Lot",
+    images: getImages({
+      name: "lot",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lot",
   },
   {
     id: generateId("Loud"),

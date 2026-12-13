@@ -39,6 +39,16 @@ export const letterI: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Immediately%20(Adverb)",
   },
   {
+    id: generateId("In"),
+    name: "In",
+    images: getImages({
+      name: "in",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=In",
+  },
+  {
     id: generateId("In-law"),
     name: "In-law",
     images: getImages({ name: "in_law", formatStatic: "png" }),
@@ -122,6 +132,17 @@ export const letterI: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Innocent%20(Noun)",
+  },
+  {
+    id: generateId("Insect (Animal)"),
+    name: "Insect (Animal)",
+    images: getImages({
+      name: "insect",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Insect",
+    tags: ["animal"],
   },
   {
     id: generateId("Inspect"),
