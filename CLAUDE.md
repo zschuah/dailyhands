@@ -43,7 +43,7 @@ The user enters the passphrase on [app/routes/under-construction.tsx](app/routes
 
 ### Sign data pipeline
 
-Signs live in [app/data/letterA.ts](app/data/letterA.ts) … `letterM.ts` (A–M so far, 902 entries). Each entry is built by two helpers in [app/utils/helpers.ts](app/utils/helpers.ts):
+Signs live in [app/data/letterA.ts](app/data/letterA.ts) … `letterM.ts` (A–M so far, 917 entries). Each entry is built by two helpers in [app/utils/helpers.ts](app/utils/helpers.ts):
 
 - `generateId(rootWord)` — deterministic 6-char uppercase ID: first 3 chars of the word plus 3 letters derived from a hash. IDs are derived from the sign name, so **renaming a sign changes its ID**, which is referenced by hard-mode exclusions and by the Supabase `signs` table.
 - `getImages({ name, formatStatic, formatAnimated = "gif" })` — returns `{ imageAnimated: <storage>/<name>.<formatAnimated>, imageStatic: <storage>/<name>_1.<formatStatic> }`.

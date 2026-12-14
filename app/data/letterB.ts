@@ -9,10 +9,11 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Baby",
   },
   {
-    id: generateId("Babysitter"),
-    name: "Babysitter",
+    id: generateId("Babysitter (Job)"),
+    name: "Babysitter (Job)",
     images: getImages({ name: "babysitter", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Babysitter",
+    tags: ["job"],
   },
   {
     id: generateId("Back"),
@@ -510,6 +511,7 @@ export const letterB: SignProps[] = [
     name: "Bishan (Place)",
     images: getImages({ name: "bishan", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bishan%20(Place)",
+    tags: ["place"],
   },
   {
     id: generateId("Bite"),
@@ -620,6 +622,7 @@ export const letterB: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Boat%20Quay%20(place)",
+    tags: ["place"],
   },
   {
     id: generateId("Body"),

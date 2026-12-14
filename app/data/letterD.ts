@@ -168,14 +168,15 @@ export const letterD: SignProps[] = [
     tags: ["country"],
   },
   {
-    id: generateId("Dentist"),
-    name: "Dentist",
+    id: generateId("Dentist (Job)"),
+    name: "Dentist (Job)",
     images: getImages({
       name: "dentist",
       formatStatic: "png",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Dentist",
+    tags: ["job"],
   },
   {
     id: generateId("Depression"),
@@ -390,10 +391,11 @@ export const letterD: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Do%20Not",
   },
   {
-    id: generateId("Doctor"),
-    name: "Doctor",
+    id: generateId("Doctor (Job)"),
+    name: "Doctor (Job)",
     images: getImages({ name: "doctor", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Doctor",
+    tags: ["job"],
   },
   {
     id: generateId("Document (Noun)"),

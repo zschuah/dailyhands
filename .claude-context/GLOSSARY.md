@@ -68,3 +68,22 @@ _Avoid_: archive, history
 The single-batch **Preview** and **Upload set** folders. Emptied when a
 different **Batch** starts.
 _Avoid_: cache, temp
+
+**Tag**:
+The metadata pairing an entry's parenthetical sense label with its `tags`
+array: `(Place)` ↔ `place`, `(Country)` ↔ `country`, `(Animal)` ↔ `animal`,
+`(Numeral)` ↔ `numeral`, `(Month)` ↔ `month`, `(Job)` ↔ `job`, `(Brand)` ↔
+`brand`. A suffix without its tag, or a tag without its suffix, is a bug.
+
+- `place` — a named location: district, estate, city, landmark or venue.
+- `country` — a country.
+- `animal` — an animal.
+- `numeral` — a number word.
+- `month` — a month of the year.
+- `job` — an occupation, readable as "works as a ___". Everyday-sense person
+  nouns (`Buyer`, `Clown`) and roles or titles (`Boss (Noun)`, `King`) are not
+  jobs; `Grocer`, `Hawker` and `Cashier` are occupations deliberately left
+  unlabelled.
+- `brand` — a named company, product or platform.
+
+_Avoid_: tag without suffix, suffix without tag

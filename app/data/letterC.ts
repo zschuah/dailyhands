@@ -172,14 +172,15 @@ export const letterC: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Care%20(Verb)",
   },
   {
-    id: generateId("Caregiver"),
-    name: "Caregiver",
+    id: generateId("Caregiver (Job)"),
+    name: "Caregiver (Job)",
     images: getImages({
       name: "caregiver",
       formatStatic: "png",
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Caregiver",
+    tags: ["job"],
   },
   {
     id: generateId("Carpet"),
@@ -294,10 +295,11 @@ export const letterC: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Change%20(Verb)",
   },
   {
-    id: generateId("Chauffeur"),
-    name: "Chauffeur",
+    id: generateId("Chauffeur (Job)"),
+    name: "Chauffeur (Job)",
     images: getImages({ name: "chauffeur", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Chauffeur",
+    tags: ["job"],
   },
   {
     id: generateId("Cheap (Adj)"),

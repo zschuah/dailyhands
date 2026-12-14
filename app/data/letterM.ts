@@ -44,10 +44,11 @@ export const letterM: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Magic",
   },
   {
-    id: generateId("Maid"),
-    name: "Maid",
+    id: generateId("Maid (Job)"),
+    name: "Maid (Job)",
     images: getImages({ name: "maid", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Maid",
+    tags: ["job"],
   },
   {
     id: generateId("Mail"),

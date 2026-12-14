@@ -151,10 +151,11 @@ export const letterI: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Inspect",
   },
   {
-    id: generateId("Inspector"),
-    name: "Inspector",
+    id: generateId("Inspector (Job)"),
+    name: "Inspector (Job)",
     images: getImages({ name: "inspector", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Inspector",
+    tags: ["job"],
   },
   {
     id: generateId("Instagram (Brand)"),
@@ -170,10 +171,11 @@ export const letterI: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Instalment",
   },
   {
-    id: generateId("Instructor"),
-    name: "Instructor",
+    id: generateId("Instructor (Job)"),
+    name: "Instructor (Job)",
     images: getImages({ name: "instructor", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Instructor",
+    tags: ["job"],
   },
   {
     id: generateId("Insurance"),
@@ -254,10 +256,11 @@ export const letterI: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Interpret",
   },
   {
-    id: generateId("Interpreter"),
-    name: "Interpreter",
+    id: generateId("Interpreter (Job)"),
+    name: "Interpreter (Job)",
     images: getImages({ name: "interpreter", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Interpreter",
+    tags: ["job"],
   },
   {
     id: generateId("Invest"),

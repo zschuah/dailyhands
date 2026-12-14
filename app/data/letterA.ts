@@ -496,6 +496,7 @@ export const letterA: SignProps[] = [
     name: "Assistant (Job)",
     images: getImages({ name: "assistant", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Assistant",
+    tags: ["job"],
   },
   {
     id: generateId("Asthma"),

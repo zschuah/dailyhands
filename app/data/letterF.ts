@@ -287,10 +287,11 @@ export const letterF: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Fire%20(Noun)",
   },
   {
-    id: generateId("Fireman"),
-    name: "Fireman",
+    id: generateId("Fireman (Job)"),
+    name: "Fireman (Job)",
     images: getImages({ name: "fireman", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Fireman",
+    tags: ["job"],
   },
   {
     id: generateId("Fireworks"),

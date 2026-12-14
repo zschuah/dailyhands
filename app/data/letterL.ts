@@ -204,10 +204,11 @@ export const letterL: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Leave%20(v)",
   },
   {
-    id: generateId("Lecturer"),
-    name: "Lecturer",
+    id: generateId("Lecturer (Job)"),
+    name: "Lecturer (Job)",
     images: getImages({ name: "lecturer", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lecturer",
+    tags: ["job"],
   },
   {
     id: generateId("Leg"),
