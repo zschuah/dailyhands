@@ -10,7 +10,11 @@ import NavbarIsland from "~/components/NavbarIsland";
 import { useSSRLocalStorage } from "~/hooks/useSSRLocalStorage";
 import { IS_DEV } from "~/utils/constants";
 import { createMeta } from "~/utils/meta";
-import { AVAILABLE_TAGS, RAW_LIST } from "~/utils/signList";
+import {
+  AVAILABLE_LETTERS,
+  AVAILABLE_TAGS,
+  RAW_LIST,
+} from "~/utils/signList";
 import type { Route } from "./+types/bank";
 
 export function meta({}: Route.MetaArgs) {
@@ -65,14 +69,6 @@ export default function Bank() {
     );
   }, [inputValue]);
 
-  const letters = useMemo(
-    () =>
-      Array.from(
-        new Set(filteredSigns.map((sign) => sign.id[0].toLowerCase())),
-      ).sort(),
-    [filteredSigns],
-  );
-
   const fetcher = useFetcher<{ isSuccess: boolean }>();
   const isUpdating = fetcher.state !== "idle";
   const isSuccess = fetcher.data?.isSuccess;
@@ -103,7 +99,7 @@ export default function Bank() {
   return (
     <div className="bg-zinc-300 min-h-dvh grid place-items-center gap-8 p-8 pb-40">
       <NavbarIsland isScrolled isHidden={isNavHidden} />
-      <LetterScrubber letters={letters} />
+      <LetterScrubber letters={AVAILABLE_LETTERS} />
 
       <h2 className="text-5xl pt-20">Bank</h2>
 
