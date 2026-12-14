@@ -98,20 +98,20 @@ async function main() {
   }
 
   const paths = batchPaths(options.signImages, batchId);
-  const targetsPath = path.join(paths.recordsDir, "targets.json");
+  const remainingWordsPath = path.join(paths.recordsDir, "remaining-words.json");
   const manifestPath = path.join(paths.recordsDir, "preview-manifest.json");
 
-  if (!fs.existsSync(targetsPath)) {
-    throw new Error(`targets not found: ${targetsPath} (run signs:check first)`);
+  if (!fs.existsSync(remainingWordsPath)) {
+    throw new Error(`remaining words not found: ${remainingWordsPath} (run signs:check first)`);
   }
 
-  const payload = JSON.parse(fs.readFileSync(targetsPath, "utf8"));
+  const payload = JSON.parse(fs.readFileSync(remainingWordsPath, "utf8"));
   if (payload.batch && payload.batch !== batchId) {
     throw new Error(
-      `targets belong to ${payload.batch}, not ${batchId}`,
+      `remaining words belong to ${payload.batch}, not ${batchId}`,
     );
   }
-  const targets = payload.targets;
+  const remainingWords = payload.remainingWords;
 
   fs.mkdirSync(paths.recordsDir, { recursive: true });
   const previewDir = claimScratch(options.signImages, "preview", batchId);
@@ -128,13 +128,13 @@ async function main() {
   };
 
   const jobs = [];
-  for (const target of targets) {
-    if (target.empty || target.error) continue;
-    for (const variant of target.variants) {
+  for (const remainingWord of remainingWords) {
+    if (remainingWord.empty || remainingWord.error) continue;
+    for (const variant of remainingWord.variants) {
       const stem = uniqueName(variant.label);
       jobs.push({
-        word: target.word,
-        param: target.param,
+        word: remainingWord.word,
+        param: remainingWord.param,
         label: variant.label,
         stem,
         gifUrl: variant.gif,
@@ -144,7 +144,7 @@ async function main() {
   }
 
   console.log(
-    `Preview ${batchId}: ${jobs.length} variants from ${targets.filter((t) => !t.empty && !t.error).length} words → ${previewDir}`,
+    `Preview ${batchId}: ${jobs.length} variants from ${remainingWords.filter((t) => !t.empty && !t.error).length} words → ${previewDir}`,
   );
 
   const results = new Array(jobs.length);

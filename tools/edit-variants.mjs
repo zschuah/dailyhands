@@ -32,7 +32,7 @@ Usage: node tools/edit-variants.mjs [options]
   --batch ID           Batch record id (default from --letter)
   --sign-images PATH   sign-images folder (default ../sign-images)
 
-Reads <sign-images>/batches/<id>/targets.json and preview-manifest.json, then
+Reads <sign-images>/batches/<id>/remaining-words.json and preview-manifest.json, then
 writes <sign-images>/batches/<id>/editor.html.`);
 }
 
@@ -96,11 +96,11 @@ function main() {
   if (!batchId) throw new Error("pass --letter X or --batch ID");
 
   const paths = batchPaths(options.signImages, batchId);
-  const targetsPath = path.join(paths.recordsDir, "targets.json");
+  const remainingWordsPath = path.join(paths.recordsDir, "remaining-words.json");
   const manifestPath = path.join(paths.recordsDir, "preview-manifest.json");
   const outputPath = path.join(paths.recordsDir, "editor.html");
 
-  for (const file of [targetsPath, manifestPath, HASH_UMD, CLIENT]) {
+  for (const file of [remainingWordsPath, manifestPath, HASH_UMD, CLIENT]) {
     if (!fs.existsSync(file)) {
       throw new Error(
         `missing ${file} — run signs:check and signs:preview first`,
@@ -108,7 +108,7 @@ function main() {
     }
   }
 
-  const targetsPayload = JSON.parse(fs.readFileSync(targetsPath, "utf8"));
+  const remainingWordsPayload = JSON.parse(fs.readFileSync(remainingWordsPath, "utf8"));
   const preview = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   if (preview.batch && preview.batch !== batchId) {
     throw new Error(`previews belong to ${preview.batch}, not ${batchId}`);
@@ -116,17 +116,17 @@ function main() {
   const existing = loadExisting();
 
   const missing = [];
-  for (const target of targetsPayload.targets) {
-    if (target.empty || target.error) continue;
-    for (const variant of target.variants) {
+  for (const remainingWord of remainingWordsPayload.remainingWords) {
+    if (remainingWord.empty || remainingWord.error) continue;
+    for (const variant of remainingWord.variants) {
       const item = preview.variants[variant.label];
       if (!item) {
-        missing.push(`${target.word} / ${variant.label}: no preview entry`);
+        missing.push(`${remainingWord.word} / ${variant.label}: no preview entry`);
         continue;
       }
       const gifPath = path.join(paths.previewDir, item.gifFile);
       if (!fs.existsSync(gifPath)) {
-        missing.push(`${target.word} / ${variant.label}: ${item.gifFile} missing`);
+        missing.push(`${remainingWord.word} / ${variant.label}: ${item.gifFile} missing`);
       }
     }
   }
@@ -139,16 +139,16 @@ function main() {
     return;
   }
 
-  const targets = targetsPayload.targets.map((target) => {
-    const word = target.word.trim();
+  const remainingWords = remainingWordsPayload.remainingWords.map((remainingWord) => {
+    const word = remainingWord.word.trim();
     const name = titleCase(word);
     return {
       word,
-      param: target.param,
-      link: target.link,
-      empty: Boolean(target.empty),
-      error: target.error || "",
-      variants: (target.variants || []).map((variant) => {
+      param: remainingWord.param,
+      link: remainingWord.link,
+      empty: Boolean(remainingWord.empty),
+      error: remainingWord.error || "",
+      variants: (remainingWord.variants || []).map((variant) => {
         const item = preview.variants[variant.label] || {};
         return {
           label: variant.label,
@@ -163,24 +163,24 @@ function main() {
     };
   });
 
-  const addable = targets.filter((target) => !target.empty && !target.error);
-  const empty = targets.filter((target) => target.empty);
+  const addable = remainingWords.filter((remainingWord) => !remainingWord.empty && !remainingWord.error);
+  const empty = remainingWords.filter((remainingWord) => remainingWord.empty);
   const variantCount = addable.reduce(
-    (total, target) => total + target.variants.length,
+    (total, remainingWord) => total + remainingWord.variants.length,
     0,
   );
 
   const payload = {
     batch: batchId,
     previewBase: relativeUrl(paths.recordsDir, paths.previewDir),
-    generatedAt: targetsPayload.generatedAt,
+    generatedAt: remainingWordsPayload.generatedAt,
     summary: {
-      targets: targets.length,
+      remainingWords: remainingWords.length,
       addable: addable.length,
       empty: empty.length,
       variants: variantCount,
     },
-    targets,
+    remainingWords,
     existing,
   };
 
@@ -276,7 +276,7 @@ function main() {
   <div class="topbar">
     <div>
       <h1>${batchId} — review</h1>
-      <p class="sub">Generated ${generated} · ${targets.length} words (${addable.length} addable, ${empty.length} empty) · ${variantCount} variants · state saves to this browser automatically</p>
+      <p class="sub">Generated ${generated} · ${remainingWords.length} words (${addable.length} addable, ${empty.length} empty) · ${variantCount} variants · state saves to this browser automatically</p>
     </div>
     <div class="status" id="status"></div>
   </div>
@@ -308,7 +308,7 @@ function main() {
 
   console.log(`Wrote ${outputPath}`);
   console.log(
-    `  ${batchId} · ${targets.length} cards · ${addable.length} addable · ${empty.length} empty · ${variantCount} variants`,
+    `  ${batchId} · ${remainingWords.length} cards · ${addable.length} addable · ${empty.length} empty · ${variantCount} variants`,
   );
 }
 

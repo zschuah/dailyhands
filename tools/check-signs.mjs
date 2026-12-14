@@ -17,9 +17,7 @@ import {
 } from "./lib/frontier.mjs";
 import { teeConsole } from "./lib/log.mjs";
 import { writeCsv } from "./lib/manifest.mjs";
-import {
-  SITE_WORD_ALIASES,
-} from "./lib/aliases.mjs";
+import { WORD_ALIASES } from "./lib/aliases.mjs";
 import {
   WORD_URL,
   fetchText,
@@ -29,7 +27,7 @@ import {
 
 const DATA_DIR = path.join(REPO_ROOT, "app", "data");
 
-const TARGET_COLUMNS = [
+const REMAINING_WORD_COLUMNS = [
   "word",
   "param",
   "link",
@@ -42,21 +40,21 @@ const TARGET_COLUMNS = [
 ];
 
 function usage() {
-  console.log(`Sign bank — coverage check and batch targets
+  console.log(`Sign bank — coverage check and remaining words
 
 Usage: node tools/check-signs.mjs [options]
 
   --summary            Print coverage and the next batch; write nothing
-  --next               Use the frontier letter as the batch letter
-  --letter X           Batch letter (must be the frontier letter)
+  --next               Use the next letter after the frontier
+  --letter X           Batch letter (must be the next letter)
   --batch ID           Batch record id (default letter<X>, e.g. letterM2)
   --index FILE         Use a saved copy of the index page
   --concurrency N      Parallel word-page workers (default 5)
-  --dry-run            Print the target words without fetching or writing
-  --force              Overwrite an existing targets.json
+  --dry-run            Print the remaining words without fetching or writing
+  --force              Overwrite an existing remaining-words.json
   --sign-images PATH   sign-images folder (default ../sign-images)
 
-Full mode writes <sign-images>/batches/<id>/targets.json and targets.csv.`);
+Full mode writes <sign-images>/batches/<id>/remaining-words.json and remaining-words.csv.`);
 }
 
 function parseArgs(argv) {
@@ -130,7 +128,7 @@ async function main() {
   const state = computeFrontier({
     words,
     covered,
-    aliases: SITE_WORD_ALIASES,
+    wordAliases: WORD_ALIASES,
   });
 
   const frontierLabel = state.frontierWord
@@ -146,33 +144,33 @@ async function main() {
   console.log(`Index:     ${words.length} links · ${state.words.length} unique words`);
   console.log(`Bank:      ${covered.size} unique link params`);
   console.log(`Frontier:  ${frontierLabel}`);
-  console.log(`Gaps:      ${state.gaps.length} inside the covered range`);
-  for (const gap of state.gaps.slice(0, 20)) {
-    console.log(`  gap: ${gap.label}`);
+  console.log(`Missing:   ${state.missing.length} inside the covered range`);
+  for (const missingWord of state.missing.slice(0, 20)) {
+    console.log(`  missing: ${missingWord.label}`);
   }
-  if (state.gaps.length > 20) {
-    console.log(`  …and ${state.gaps.length - 20} more`);
+  if (state.missing.length > 20) {
+    console.log(`  …and ${state.missing.length - 20} more`);
   }
   console.log(`Next:      ${nextLabel}`);
   console.log(
-    `Remaining: ${state.missing.length} word(s)` +
-      (state.missing.length
+    `Remaining: ${state.remaining.length} word(s)` +
+      (state.remaining.length
         ? ` — ${printRemaining(state.remainingByLetter)}`
         : ""),
   );
 
   if (options.summary) {
-    process.exitCode = state.gaps.length ? 1 : 0;
+    process.exitCode = state.missing.length ? 1 : 0;
     return;
   }
 
-  if (state.gaps.length) {
+  if (state.missing.length) {
     throw new Error(
-      `Refusing to start a batch: ${state.gaps.length} gap(s) inside the covered range. Fix the gaps first.`,
+      `Refusing to start a batch: ${state.missing.length} missing word(s) inside the covered range. Fix them first.`,
     );
   }
   if (!state.nextLetter) {
-    console.log("\nNo missing signs: coverage is complete.");
+    console.log("\nNo remaining words: coverage is complete.");
     return;
   }
 
@@ -184,38 +182,38 @@ async function main() {
   }
   if (letter !== state.nextLetter) {
     throw new Error(
-      `Frontier is still ${letterBatchId(state.nextLetter)} (${state.nextBatchWords.length} word(s)); ` +
+      `Next letter is still ${letterBatchId(state.nextLetter)} (${state.nextBatchWords.length} word(s)); ` +
         `letter ${letter.toUpperCase()} cannot start yet.`,
     );
   }
 
   const batchId = resolveBatchId({ batch: options.batch, letter });
   const paths = batchPaths(options.signImages, batchId);
-  const targetsPath = path.join(paths.recordsDir, "targets.json");
-  const csvPath = path.join(paths.recordsDir, "targets.csv");
+  const remainingWordsPath = path.join(paths.recordsDir, "remaining-words.json");
+  const csvPath = path.join(paths.recordsDir, "remaining-words.csv");
 
-  if (fs.existsSync(targetsPath) && !options.force) {
+  if (fs.existsSync(remainingWordsPath) && !options.force) {
     throw new Error(
-      `batch record already exists: ${targetsPath}\n` +
+      `batch record already exists: ${remainingWordsPath}\n` +
         `Use --batch ${batchId}2 for a re-run, or --force to overwrite.`,
     );
   }
 
-  const targets = state.nextBatchWords;
+  const remainingWords = state.nextBatchWords;
   if (options.dryRun) {
-    console.log(`\n[dry-run] ${targets.length} target(s) for ${batchId}:`);
-    for (const target of targets) {
-      console.log(`  ${target.label} (${target.param})`);
+    console.log(`\n[dry-run] ${remainingWords.length} remaining word(s) for ${batchId}:`);
+    for (const remainingWord of remainingWords) {
+      console.log(`  ${remainingWord.label} (${remainingWord.param})`);
     }
     return;
   }
 
-  const isNew = !fs.existsSync(targetsPath);
+  const isNew = !fs.existsSync(remainingWordsPath);
   fs.mkdirSync(paths.recordsDir, { recursive: true });
   if (isNew) resetScratch(options.signImages);
   console.log(`\nLog: ${teeConsole(path.join(paths.recordsDir, "check.log"))}`);
 
-  const results = new Array(targets.length);
+  const results = new Array(remainingWords.length);
   let next = 0;
   let done = 0;
   const startedAt = Date.now();
@@ -223,8 +221,8 @@ async function main() {
   async function worker() {
     while (true) {
       const index = next++;
-      if (index >= targets.length) return;
-      const word = targets[index];
+      if (index >= remainingWords.length) return;
+      const word = remainingWords[index];
       const link = `${WORD_URL}${encodeURIComponent(word.param)}`;
 
       try {
@@ -244,7 +242,7 @@ async function main() {
         const status = page.empty
           ? "EMPTY"
           : `${page.variants.length} variant(s)`;
-        console.log(`[${++done}/${targets.length}] ${word.label}: ${status}`);
+        console.log(`[${++done}/${remainingWords.length}] ${word.label}: ${status}`);
       } catch (error) {
         results[index] = {
           word: word.label,
@@ -255,14 +253,14 @@ async function main() {
           variants: [],
         };
         done++;
-        console.log(`[${done}/${targets.length}] ${word.label}: ERROR ${error.message}`);
+        console.log(`[${done}/${remainingWords.length}] ${word.label}: ERROR ${error.message}`);
       }
     }
   }
 
   await Promise.all(
     Array.from(
-      { length: Math.min(options.concurrency, targets.length) },
+      { length: Math.min(options.concurrency, remainingWords.length) },
       worker,
     ),
   );
@@ -277,47 +275,47 @@ async function main() {
       totalWords: state.words.length,
     },
     letter: letter.toUpperCase(),
-    aliases: [...SITE_WORD_ALIASES],
-    targets: results,
+    wordAliases: [...WORD_ALIASES],
+    remainingWords: results,
   };
-  fs.writeFileSync(targetsPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+  fs.writeFileSync(remainingWordsPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
 
   writeCsv(
     csvPath,
-    results.map((target) => ({
-      word: target.word,
-      param: target.param,
-      link: target.link,
-      variant_count: target.variants.length,
-      variant_labels: target.variants.map((variant) => variant.label).join(" | "),
-      gif_urls: target.variants.map((variant) => variant.gif).join(" | "),
-      step1_urls: target.variants
+    results.map((remainingWord) => ({
+      word: remainingWord.word,
+      param: remainingWord.param,
+      link: remainingWord.link,
+      variant_count: remainingWord.variants.length,
+      variant_labels: remainingWord.variants.map((variant) => variant.label).join(" | "),
+      gif_urls: remainingWord.variants.map((variant) => variant.gif).join(" | "),
+      step1_urls: remainingWord.variants
         .map((variant) => variant.steps[0] || "")
         .join(" | "),
-      status: target.error ? "error" : target.empty ? "empty" : "ok",
-      error: target.error || "",
+      status: remainingWord.error ? "error" : remainingWord.empty ? "empty" : "ok",
+      error: remainingWord.error || "",
     })),
-    TARGET_COLUMNS,
+    REMAINING_WORD_COLUMNS,
   );
 
-  const addable = results.filter((target) => !target.empty && !target.error);
-  const empty = results.filter((target) => target.empty);
-  const errors = results.filter((target) => target.error);
+  const addable = results.filter((remainingWord) => !remainingWord.empty && !remainingWord.error);
+  const empty = results.filter((remainingWord) => remainingWord.empty);
+  const errors = results.filter((remainingWord) => remainingWord.error);
   const variants = addable.reduce(
-    (total, target) => total + target.variants.length,
+    (total, remainingWord) => total + remainingWord.variants.length,
     0,
   );
-  const multi = addable.filter((target) => target.variants.length > 1);
+  const multi = addable.filter((remainingWord) => remainingWord.variants.length > 1);
 
   console.log("\nSummary");
   console.log(`  batch:     ${batchId}`);
-  console.log(`  targets:   ${results.length}`);
+  console.log(`  remaining words: ${results.length}`);
   console.log(`  addable:   ${addable.length}`);
   console.log(`  empty:     ${empty.length}${empty.length ? ` (${empty.map((t) => t.word).join(", ")})` : ""}`);
   console.log(`  errors:    ${errors.length}`);
   console.log(`  variants:  ${variants}`);
   console.log(`  multi:     ${multi.length}`);
-  console.log(`  json:      ${targetsPath}`);
+  console.log(`  json:      ${remainingWordsPath}`);
   console.log(`  csv:       ${csvPath}`);
   const elapsed = ((Date.now() - startedAt) / 1000).toFixed(0);
   console.log(`\nDone in ${elapsed}s.`);

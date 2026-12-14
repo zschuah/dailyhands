@@ -5,39 +5,42 @@ human gates, a few manual release steps.
 
 ## Concepts
 
-- **Coverage** is a contiguous alphabetical prefix of the NTU sign-bank index
-  (`https://blogs.ntu.edu.sg/sgslsignbank/signs-2/`), which lists 1,577 unique
-  words. The eventual goal is full parity.
-- **Frontier** is the last site word with a stored `link` param. It is derived
-  from `app/data` on every run — never keep a range constant in code.
-- **Batch** is one letter-scoped run: `letterM`, then `letterN`, … A re-run uses
-  `letterM2`; a letter-less/mixed insertion uses `manual`.
-- **Site-word alias** — `Feet (body part)` and `Foot (Unit of measurement)` are
-  index words with no link of their own. The bank's `Feet`, `Foot` and
-  `Foot (Unit)` entries all point at `Foot (Body part)`, the same sign. These
-  two are **not gaps**.
-- **Entry alias** — a bank entry that reuses another entry's images (e.g.
-  `Belief` → `Believe`, `Film` → `Cinema`). The data expresses this by storing
-  the target's link, so it needs no special handling.
+- **Coverage** — the site words the bank reaches, from `Able` up to the last
+  covered word. It should always be one contiguous prefix; the index lists
+  1,577 unique words and the goal is full parity.
+- **Frontier** — the last site word the bank reaches. Derived from the stored
+  `link` params in `app/data` on every run — never keep a range constant in
+  code.
+- **Remaining Word** — a site word after the frontier with no bank entry yet;
+  the pool a batch draws from.
+- **Missing Word** — a site word inside coverage with no entry. That is a bug,
+  not planned work; the check should always report zero.
+- **Batch** — one extension run: `letterM`, then `letterN`, … A re-run uses
+  `letterM2`; a batch not scoped to one letter uses `manual`.
+- **Letter batch** — a batch that adds every remaining word of the next letter.
+- **Insertion** — a reviewed remaining word: chosen name, base, tags and
+  variant, ready to become an entry.
+- **Word alias** — several words represented by one sign (`Feet`, `Foot`,
+  `Foot (Unit)`; `Belief`/`Believe`; `Film`/`Cinema`). An index word covered
+  this way with no link of its own counts as covered.
 - **Preview** — every variant's GIF + Step 1 for the current batch.
 - **Upload set** — the encoded/copied files for the current batch.
-- **Record** — the small, durable per-batch files.
 
 ## Workspaces
 
 `sign-images/` is a sibling of this repo. Inside it:
 
 ```
-batches/<batchId>/        records: targets, manifest, insertions, editor, logs
-batches-preview/          scratch: current batch's variant GIFs/stills only
-batches-upload/           scratch: current batch's upload set only
+batches/<batchId>/        records: remaining-words, manifest, insertions, editor, logs
+batches-preview/          single-batch: current batch's variant GIFs/stills only
+batches-upload/           single-batch: current batch's upload set only
 batches/assets/           shared not_found placeholders
 batches/legacy/           Phase 1–4 provenance
 ```
 
-Scratch is single-batch: the next batch's first command empties both folders.
-Records accumulate (they are tiny). A batch is safe to delete once it has been
-uploaded and inserted.
+The preview and upload folders are single-batch: the next batch's first command
+empties both. Records accumulate (they are tiny). A batch is safe to delete once
+it has been uploaded and inserted.
 
 ## Prerequisites
 
@@ -53,15 +56,16 @@ uploaded and inserted.
 npm run signs:check -- --summary
 ```
 
-Fetches only the index and writes nothing. It reports coverage, real gaps, the
-next batch, and remaining words per letter. The `sgsl-check` skill wraps this.
+Fetches only the index and writes nothing. It reports coverage, missing words
+inside it, the next batch, and remaining words per letter. The `sgsl-check`
+skill wraps this.
 
 ## 2. Run a batch
 
-The next batch is the frontier letter. For `letterM`:
+The next batch is the next letter after the frontier. For `letterM`:
 
 ```bash
-npm run signs:check -- --letter M          # 1. targets (fetches each word page)
+npm run signs:check -- --letter M          # 1. remaining words (fetches each word page)
 npm run signs:preview -- --letter M        # 2. download every variant + Step 1
 npm run signs:edit -- --letter M           # 3. build the review editor
 ```
@@ -101,7 +105,7 @@ npm run signs:insert -- --batch manual
 ```
 
 Entries still route to `letter<FirstLetter>.ts` by display name. A payload whose
-site words fall outside the batch letter is refused unless `--allow-gaps`.
+site words fall outside the batch letter is refused unless `--allow-outside-letter`.
 
 ## 3. Manual release
 
@@ -120,13 +124,12 @@ site words fall outside the batch letter is refused unless `--allow-gaps`.
 - `batches-preview/` and `batches-upload/` belong to one batch. Starting the
   next batch clears them; a same-batch re-run reuses them.
 - Keep `batches/<batchId>/` as the record. `manifest.csv` is the durable
-  validation source for `insert-signs`, so insertion works after scratch clears.
+  validation source for `insert-signs`, so insertion works after the preview
+  folder is cleared.
 - Delete a batch folder only after upload + insertion are verified.
 
 ## Troubleshooting
 
-- **`FRORO` in `EXCLUDED_IDS`** is stale: it matches no current entry (`Frozen
-  (Adj)` now has a different ID). Fix it separately.
 - **Page returns HTTP 200 but no GIFs** — a dead site page (e.g. `At
   (preposition)`). The editor presets it to skip; include it with the
   `not_found` placeholder only for parity, and add its ID to `PROBLEM_IDS`.

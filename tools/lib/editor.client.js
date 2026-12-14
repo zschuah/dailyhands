@@ -78,7 +78,7 @@
   });
 
   var TAGS = PAYLOAD.existing.tags;
-  var targets = PAYLOAD.targets
+  var remainingWords = PAYLOAD.remainingWords
     .slice()
     .sort(function (a, b) {
       return a.word
@@ -93,11 +93,11 @@
   var changedAt = null;
   var cardByParam = {};
 
-  function defaultsFor(target) {
+  function defaultsFor(remainingWord) {
     return {
-      include: !target.empty && !target.error,
-      name: target.defaultName,
-      base: target.defaultBase,
+      include: !remainingWord.empty && !remainingWord.error,
+      name: remainingWord.defaultName,
+      base: remainingWord.defaultBase,
       baseTouched: false,
       tags: [],
       note: "",
@@ -115,18 +115,18 @@
     }
     var savedCards = (saved && saved.cards) || {};
 
-    targets.forEach(function (target) {
-      var base = defaultsFor(target);
-      var savedCard = savedCards[target.param];
+    remainingWords.forEach(function (remainingWord) {
+      var base = defaultsFor(remainingWord);
+      var savedCard = savedCards[remainingWord.param];
       if (savedCard) {
         Object.keys(base).forEach(function (key) {
           if (savedCard[key] !== undefined) base[key] = savedCard[key];
         });
         if (!Array.isArray(base.tags)) base.tags = [];
-        if (typeof base.name !== "string") base.name = target.defaultName;
-        if (typeof base.base !== "string") base.base = target.defaultBase;
+        if (typeof base.name !== "string") base.name = remainingWord.defaultName;
+        if (typeof base.base !== "string") base.base = remainingWord.defaultBase;
       }
-      cards[target.param] = base;
+      cards[remainingWord.param] = base;
     });
 
     if (saved) {
@@ -160,8 +160,8 @@
   // --- Validation ---------------------------------------------------------
 
   function validate() {
-    var included = targets.filter(function (target) {
-      return cards[target.param].include && !target.empty && !target.error;
+    var included = remainingWords.filter(function (remainingWord) {
+      return cards[remainingWord.param].include && !remainingWord.empty && !remainingWord.error;
     });
 
     var nameCount = new Map();
@@ -169,8 +169,8 @@
     var idCount = new Map();
     var answerCount = new Map();
 
-    included.forEach(function (target) {
-      var card = cards[target.param];
+    included.forEach(function (remainingWord) {
+      var card = cards[remainingWord.param];
       var name = card.name.trim();
       var nameKey = name.toLowerCase();
       nameCount.set(nameKey, (nameCount.get(nameKey) || 0) + 1);
@@ -184,8 +184,8 @@
     var errors = new Map();
     var warnings = new Map();
 
-    included.forEach(function (target) {
-      var card = cards[target.param];
+    included.forEach(function (remainingWord) {
+      var card = cards[remainingWord.param];
       var name = card.name.trim();
       var nameKey = name.toLowerCase();
       var listErrors = [];
@@ -230,8 +230,8 @@
         listWarnings.push('Answer "' + answer + '" is shared with another new card.');
       }
 
-      errors.set(target.param, listErrors);
-      warnings.set(target.param, listWarnings);
+      errors.set(remainingWord.param, listErrors);
+      warnings.set(remainingWord.param, listWarnings);
     });
 
     return { errors: errors, warnings: warnings };
@@ -243,20 +243,20 @@
   var statusEl = document.getElementById("status");
   var problemsEl = document.getElementById("problems");
 
-  function previewHtml(target) {
-    if (target.empty) {
+  function previewHtml(remainingWord) {
+    if (remainingWord.empty) {
       return '<div class="empty-note">The site page for this word is empty — there is no sign to add.</div>';
     }
-    if (target.error) {
+    if (remainingWord.error) {
       return (
         '<div class="empty-note error">Fetch failed: ' +
-        escapeHtml(target.error) +
+        escapeHtml(remainingWord.error) +
         "</div>"
       );
     }
     return (
       '<div class="previews">' +
-      target.variants
+      remainingWord.variants
         .map(function (variant) {
           var stillPane = variant.stillFile
             ? '<div class="pane"><img class="still" loading="lazy" decoding="async" src="' +
@@ -288,20 +288,20 @@
     );
   }
 
-  function variantsHtml(target) {
-    if (target.empty || target.error) return "";
-    var card = cards[target.param];
+  function variantsHtml(remainingWord) {
+    if (remainingWord.empty || remainingWord.error) return "";
+    var card = cards[remainingWord.param];
 
-    if (target.variants.length === 1) {
+    if (remainingWord.variants.length === 1) {
       return (
         '<p class="single-variant">Only variant: <strong>' +
-        escapeHtml(target.variants[0].label) +
+        escapeHtml(remainingWord.variants[0].label) +
         "</strong></p>"
       );
     }
 
-    var group = "choice-" + target.param.replace(/[^A-Za-z0-9]+/g, "_");
-    var options = target.variants
+    var group = "choice-" + remainingWord.param.replace(/[^A-Za-z0-9]+/g, "_");
+    var options = remainingWord.variants
       .map(function (variant) {
         return (
           '<label><input type="radio" name="' +
@@ -330,8 +330,8 @@
     );
   }
 
-  function tagsHtml(target) {
-    var card = cards[target.param];
+  function tagsHtml(remainingWord) {
+    var card = cards[remainingWord.param];
     var chips = TAGS.map(function (tag) {
       return (
         '<button type="button" class="chip' +
@@ -352,32 +352,32 @@
     );
   }
 
-  function buildCard(target, letter) {
-    var card = cards[target.param];
+  function buildCard(remainingWord, letter) {
+    var card = cards[remainingWord.param];
     var article = document.createElement("article");
     article.className = "card";
-    article.dataset.param = target.param;
+    article.dataset.param = remainingWord.param;
     article.dataset.letter = letter;
 
-    var badge = target.empty
+    var badge = remainingWord.empty
       ? '<span class="badge warn">site page empty</span>'
-      : target.error
+      : remainingWord.error
         ? '<span class="badge error">fetch failed</span>'
         : '<span class="badge">' +
-          target.variants.length +
+          remainingWord.variants.length +
           " variant" +
-          (target.variants.length === 1 ? "" : "s") +
+          (remainingWord.variants.length === 1 ? "" : "s") +
           "</span>";
 
     article.innerHTML =
       "<header><h3>" +
-      escapeHtml(target.word) +
+      escapeHtml(remainingWord.word) +
       "</h3>" +
       badge +
       '<a href="' +
-      escapeHtml(target.link) +
-      '" target="_blank" rel="noreferrer">site ↗</a></header>' +
-      previewHtml(target) +
+      escapeHtml(remainingWord.link) +
+      '" remainingWord="_blank" rel="noreferrer">site ↗</a></header>' +
+      previewHtml(remainingWord) +
       '<div class="fields">' +
       '<label class="chk"><input type="checkbox" data-field="include"' +
       (card.include ? " checked" : "") +
@@ -393,8 +393,8 @@
       '"></label>' +
       '<button type="button" data-action="reset-base" title="Derive the base from the name">Reset</button>' +
       "</div>" +
-      variantsHtml(target) +
-      tagsHtml(target) +
+      variantsHtml(remainingWord) +
+      tagsHtml(remainingWord) +
       '<label class="note-field">Note <textarea data-field="note" rows="2" placeholder="Optional — I read every note">' +
       escapeHtml(card.note) +
       "</textarea></label>" +
@@ -403,17 +403,17 @@
       "> Reviewed</label>" +
       '<div class="issues" data-issues></div>';
 
-    cardByParam[target.param] = article;
+    cardByParam[remainingWord.param] = article;
     return article;
   }
 
   function buildSections() {
     var sections = {};
-    targets.forEach(function (target) {
-      var first = target.word.charAt(0);
+    remainingWords.forEach(function (remainingWord) {
+      var first = remainingWord.word.charAt(0);
       var letter = /[a-z]/i.test(first) ? first.toUpperCase() : "#";
       if (!sections[letter]) sections[letter] = [];
-      sections[letter].push(target);
+      sections[letter].push(remainingWord);
     });
 
     Object.keys(sections)
@@ -433,8 +433,8 @@
 
         var grid = document.createElement("div");
         grid.className = "grid";
-        sections[letter].forEach(function (target) {
-          grid.appendChild(buildCard(target, letter));
+        sections[letter].forEach(function (remainingWord) {
+          grid.appendChild(buildCard(remainingWord, letter));
         });
 
         section.appendChild(header);
@@ -470,12 +470,12 @@
   function refresh() {
     var result = validate();
 
-    targets.forEach(function (target) {
-      var card = cardByParam[target.param];
+    remainingWords.forEach(function (remainingWord) {
+      var card = cardByParam[remainingWord.param];
       if (!card) return;
-      var state = cards[target.param];
-      var listErrors = result.errors.get(target.param) || [];
-      var listWarnings = result.warnings.get(target.param) || [];
+      var state = cards[remainingWord.param];
+      var listErrors = result.errors.get(remainingWord.param) || [];
+      var listWarnings = result.warnings.get(remainingWord.param) || [];
       var issues = card.querySelector("[data-issues]");
 
       issues.innerHTML =
@@ -504,8 +504,8 @@
     var included = 0;
     var errors = 0;
 
-    targets.forEach(function (target) {
-      var state = cards[target.param];
+    remainingWords.forEach(function (remainingWord) {
+      var state = cards[remainingWord.param];
       if (state.reviewed) reviewed++;
       if (state.include) included++;
     });
@@ -527,7 +527,7 @@
       "Reviewed <strong>" +
       reviewed +
       "/" +
-      targets.length +
+      remainingWords.length +
       "</strong> · Included <strong>" +
       included +
       "</strong>" +
@@ -643,26 +643,26 @@
     var result = validate();
     var problems = [];
 
-    targets.forEach(function (target) {
-      var state = cards[target.param];
+    remainingWords.forEach(function (remainingWord) {
+      var state = cards[remainingWord.param];
       if (!state.reviewed) {
-        problems.push(target.word + " — not marked reviewed.");
+        problems.push(remainingWord.word + " — not marked reviewed.");
       }
       if (!state.include) return;
 
-      if (target.empty) {
-        problems.push(target.word + " — cannot include: site page is empty.");
+      if (remainingWord.empty) {
+        problems.push(remainingWord.word + " — cannot include: site page is empty.");
         return;
       }
-      if (target.error) {
-        problems.push(target.word + " — cannot include: page fetch failed.");
+      if (remainingWord.error) {
+        problems.push(remainingWord.word + " — cannot include: page fetch failed.");
         return;
       }
-      if (target.variants.length > 1 && !state.choice) {
-        problems.push(target.word + " — choose a variant or No preference.");
+      if (remainingWord.variants.length > 1 && !state.choice) {
+        problems.push(remainingWord.word + " — choose a variant or No preference.");
       }
-      (result.errors.get(target.param) || []).forEach(function (text) {
-        problems.push(target.word + " — " + text);
+      (result.errors.get(remainingWord.param) || []).forEach(function (text) {
+        problems.push(remainingWord.word + " — " + text);
       });
     });
 
@@ -677,23 +677,23 @@
       batch: PAYLOAD.batch,
       generatedAt: PAYLOAD.generatedAt,
       exportedAt: exported,
-      targetsSource: "sign-images/batches/" + PAYLOAD.batch + "/targets.json",
-      cards: targets.map(function (target) {
-        var state = cards[target.param];
+      remainingWordsSource: "sign-images/batches/" + PAYLOAD.batch + "/remaining-words.json",
+      cards: remainingWords.map(function (remainingWord) {
+        var state = cards[remainingWord.param];
         var variant = "";
         var variantAuto = false;
-        if (target.variants.length === 1) {
-          variant = target.variants[0].label;
+        if (remainingWord.variants.length === 1) {
+          variant = remainingWord.variants[0].label;
         } else if (state.choice === "__auto__") {
           variantAuto = true;
         } else if (state.choice) {
           variant = state.choice;
         }
         return {
-          word: target.word,
-          param: target.param,
-          link: target.link,
-          empty: !!target.empty,
+          word: remainingWord.word,
+          param: remainingWord.param,
+          link: remainingWord.link,
+          empty: !!remainingWord.empty,
           include: !!state.include,
           name: state.name.trim(),
           base: state.base,
@@ -703,7 +703,7 @@
           variantAuto: variantAuto,
           note: state.note,
           reviewed: !!state.reviewed,
-          variants: target.variants.map(function (item) {
+          variants: remainingWord.variants.map(function (item) {
             return item.label;
           }),
         };
@@ -825,7 +825,7 @@
   // triggering a download. Not used by the UI.
   window.__batchDebug = {
     cards: cards,
-    targets: targets,
+    remainingWords: remainingWords,
     validate: validate,
     collectProblems: collectProblems,
     buildExport: buildExport,

@@ -1,6 +1,6 @@
 ---
 name: sgsl-check
-description: Quick check for missing SgSL signs in the DailyHands bank. Use when asked whether the sign bank is missing words, how far coverage reaches, or what the next letter batch is.
+description: Quick check for remaining SgSL signs in the DailyHands bank. Use when asked whether the bank has words left to add, how far coverage reaches, or what the next letter batch is.
 ---
 
 Run this from the repo root:
@@ -12,8 +12,9 @@ npm run signs:check -- --summary
 Report, in a few lines:
 
 - how many unique site words exist and how many have stored link params
-- gaps inside the covered range — should be **0**; the two Foot alias words are not gaps
-- the next batch id and its word count (e.g. `letterM`, 15 words)
+- missing words inside coverage — should be **0**; the Foot **word aliases** count
+  as covered
+- the next batch id and its **remaining-word count** (e.g. `letterN`, 42 words)
 - remaining words per letter
 
 Rules:

@@ -27,7 +27,7 @@ Usage: node tools/insert-signs.mjs --batch ID [options]
   --letter X           Shorthand for --batch letterX
   --insertions FILE    Override <records>/insertions.json
   --sign-images PATH   sign-images folder (default ../sign-images)
-  --allow-gaps         Permit entries outside the batch letter
+  --allow-outside-letter Permit entries outside the batch letter
   --dry-run            Print the insertion plan without writing
 
 Requires <records>/manifest.csv for own cards (run signs:build first). Creates
@@ -40,7 +40,7 @@ function parseArgs(argv) {
     letter: null,
     insertionsPath: null,
     signImages: DEFAULT_SIGN_IMAGES,
-    allowGaps: false,
+    allowOutsideLetter: false,
     dryRun: false,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -57,8 +57,8 @@ function parseArgs(argv) {
       case "--sign-images":
         options.signImages = path.resolve(argv[++i]);
         break;
-      case "--allow-gaps":
-        options.allowGaps = true;
+      case "--allow-outside-letter":
+        options.allowOutsideLetter = true;
         break;
       case "--dry-run":
         options.dryRun = true;
@@ -137,9 +137,9 @@ function parseFile(filePath) {
 function insertInto(blocks, entry) {
   const newBlock = renderEntry(entry);
   const index = blocks.findIndex((block) => compareNames(block.name, entry.name) > 0);
-  const target = index === -1 ? blocks.length : index;
-  blocks.splice(target, 0, { name: entry.name, text: newBlock, inserted: true });
-  return target;
+  const position = index === -1 ? blocks.length : index;
+  blocks.splice(position, 0, { name: entry.name, text: newBlock, inserted: true });
+  return position;
 }
 
 function ensureExport(file) {
@@ -217,7 +217,7 @@ function main() {
   }
 
   const letterMatch = batchId.match(/^letter([a-z])/i);
-  if (letterMatch && !options.allowGaps) {
+  if (letterMatch && !options.allowOutsideLetter) {
     const letter = letterMatch[1].toLowerCase();
     const outside = entries.filter(
       (entry) =>
@@ -228,7 +228,7 @@ function main() {
         `Cannot insert — ${outside.length} entr${outside.length === 1 ? "y is" : "ies are"} outside ${batchId}:`,
       );
       for (const entry of outside) console.error(`  ${entry.name}`);
-      console.error("Pass --allow-gaps only if this is deliberate.");
+      console.error("Pass --allow-outside-letter only if this is deliberate.");
       process.exitCode = 1;
       return;
     }

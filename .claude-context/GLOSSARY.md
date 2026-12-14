@@ -6,68 +6,65 @@ process for extending it.
 ## Language
 
 **Coverage**:
-The contiguous alphabetical prefix of site words that have a bank entry, from
-`Able` through the current **Frontier**.
-_Avoid_: range, progress, count
+The NTU site words the bank reaches, counted from `Able` up to the last covered
+word; expected to be one contiguous prefix. Counted in site words by stored
+`link`, not in bank entries: several entries may share one word.
+_Avoid_: progress, count
 
 **Frontier**:
-The last site word in **Coverage** order that has a stored link. Derived from
-`app/data` on every run; never stored as a constant.
-_Avoid_: range end, current letter
+The last site word the bank reaches; where the covered prefix ends.
+_Avoid_: range end
+
+**Remaining Word**:
+An NTU site word after the **Frontier** that the bank has no entry for yet; the
+pool a **Batch** draws from. Counted by word: one word may offer several
+**Variants**.
+_Avoid_: target, pending word
 
 **Batch**:
-One letter-scoped extension run, from targets through data insertion, identified
+One extension run, from its remaining words through data insertion, identified
 by a **Batch id**.
-_Avoid_: phase, run, job
+_Avoid_: phase, job
 
 **Batch id**:
 The label of a **Batch**: `letterM`, `letterN`, `letterM2` for a re-run, or
-`manual` for a letter-less insertion.
+`manual` for a batch with no single letter.
 _Avoid_: folder name, session
 
 **Letter batch**:
-A **Batch** whose targets are exactly the uncovered site words of the **Frontier**
-letter. Its entries all share that letter's first site word.
+A **Batch** that adds every remaining word of one letter — the letter of the
+first **Remaining Word** after the **Frontier**.
 _Avoid_: alphabet, letter file
 
-**Target**:
-One site word in a **Batch**, together with its **Variants**.
-_Avoid_: missing sign, gap
+**Missing Word**:
+A site word inside **Coverage** with no bank entry; a mistake, not planned work.
+Expected to be none.
+_Avoid_: gap, hole
+
+**Insertion**:
+A reviewed **Remaining Word**: chosen name, image base and tags, plus one chosen
+**Variant**, ready to become a bank entry.
+_Avoid_: card, target
 
 **Variant**:
 One recording of a site word. A word may have several; the chosen **Variant**
 supplies the GIF and Step 1 still.
-_Avoid_: option, version
+_Avoid_: option, version, sign alias
 
-**Site-word alias**:
-An index word deliberately covered without a link of its own
-(`Feet (body part)`, `Foot (Unit of measurement)`). Not a gap.
-_Avoid_: duplicate, missing
-
-**Entry alias**:
-A bank entry that reuses another entry's images by storing the target's link
-(e.g. `Belief` → `Believe`). Not a **Site-word alias**.
-_Avoid_: shared image, duplicate
+**Word alias**:
+Two or more words the bank represents with one sign: `Feet`, `Foot` and
+`Foot (Unit)` share the same sign, `Belief` shares `Believe`'s, and `Film`
+shares `Cinema`'s. An index word covered this way with no link of its own counts
+as covered, not missing.
+_Avoid_: duplicate, site-word alias, entry alias
 
 **Preview**:
-The current **Batch**'s downloaded **Variant** GIFs and Step 1 stills, held in
-`sign-images/batches-preview/`.
+The current **Batch**'s downloaded **Variant** GIFs and Step 1 stills.
 _Avoid_: assets, images
 
 **Upload set**:
-The current **Batch**'s files ready for ImageKit, held in
-`sign-images/batches-upload/`.
+The current **Batch**'s files ready for ImageKit.
 _Avoid_: optimised, output
-
-**Record**:
-The durable, small per-**Batch** files (`targets`, `manifest`, `insertions`,
-editor and quality pages, logs) under `sign-images/batches/<batchId>/`.
-_Avoid_: archive, history
-
-**Scratch**:
-The single-batch **Preview** and **Upload set** folders. Emptied when a
-different **Batch** starts.
-_Avoid_: cache, temp
 
 **Tag**:
 The metadata pairing an entry's parenthetical sense label with its `tags`

@@ -41,8 +41,8 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 
 - All **785** stored links resolve to current site words. No dead links in the bank.
 - Review items: `Date` family confirmed (`Date (Time)` ↔ `Date (time)`, pixel 0; `Date (Verb)` shares `Date (Love)`'s sign); `Foot` family sharing one sign confirmed **deliberate** (the `P1100418` clip and `FOOT_a` depict the same sign; `FOOT_a` chosen for quality).
-- Unlinked site words: **119**. Of these, 2 are deliberate aliases (`Feet (body part)` and `Foot (Unit of measurement)` are covered by the bank's `Feet`/`Foot`/`Foot (Unit)` entries, which point at `Foot (Body part)`). **117 genuine gaps** remain for Phase 3.
-- Genuine gaps include `Age (verb)`, the whole 2026 upload batch (`About`, `Ache`, `Bacon`, `Bee`, `Camel`, `Giraffe`, `Horse`, `Kiss`, `Mail`, `Mirror`, …). Full list regenerable from the index + links.
+- Unlinked site words: **119**. Of these, 2 are word aliases (`Feet (body part)` and `Foot (Unit of measurement)` are covered by the bank's `Feet`/`Foot`/`Foot (Unit)` entries, which point at `Foot (Body part)`). **117 remaining words** for Phase 3.
+- Remaining words include `Age (verb)`, the whole 2026 upload batch (`About`, `Ache`, `Bacon`, `Bee`, `Camel`, `Giraffe`, `Horse`, `Kiss`, `Mail`, `Mirror`, …). Full list regenerable from the index + links.
 
 ## Phase 1 — decisions
 
@@ -79,11 +79,11 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 
 ## Phase 3 — review editor (2026-12-13)
 
-**Scope split (user decision):** Phase 3 delivers **only** the target list, the preview assets and the review editor, then stops. Everything after the exported JSON — building the upload set, quality review, data insertion, upload and verification — is **Phase 4**, parked until later.
+**Scope split (user decision):** Phase 3 delivers **only** the remaining-word list, the preview assets and the review editor, then stops. Everything after the exported JSON — building the upload set, quality review, data insertion, upload and verification — is **Phase 4**, parked until later.
 
 ### Scope and facts
 
-- **117 genuine gaps → 117 entries.** Of the 119 unlinked site words, 2 are the deliberate Foot aliases (no action). `At (preposition)` is a **dead site page** — empty at every spelling (`At`, `At (preposition)`, `At (Preposition)`), no GIFs — but the user chose to keep it for parity using the `not_found` placeholder and mark it a problem ID. Final expected bank size: **785 + 117 = 902 entries**.
+- **117 remaining words → 117 entries.** Of the 119 unlinked site words, 2 are the deliberate Foot word aliases (no action). `At (preposition)` is a **dead site page** — empty at every spelling (`At`, `At (preposition)`, `At (Preposition)`), no GIFs — but the user chose to keep it for parity using the `not_found` placeholder and mark it a problem ID. Final expected bank size: **785 + 117 = 902 entries**.
 - **Variant breakdown:** 78 words have exactly one variant; 38 have 2–4 (29×2, 8×3, 1×4 — `FILM` has four). 164 variants in total, every one with at least one Step 1.
 - **Sense-labelled variants** where the pick changes meaning: `AGE (verb)` (single variant), `BRUSH_a (v)` / `BRUSH_c (n)`, `COOL_a (adj)` / `COOL_b (verb)`, `HIDE_a (verb)` / `HIDE_b (verb)`.
 - **Every new GIF is > 2 MiB:** 164/164, range 2.96–11.13 MiB, median 5.24 MiB, 98 over 5 MiB, 9 over 8 MiB (`BLOCK_a` largest at 11.13 MiB); 898.8 MiB of source GIFs across all variants. Under the Phase 2b rule **all 116 new signs ship as WebP q80** (720 px width override where it beats the GIF). There is no GIF half this time.
@@ -168,10 +168,10 @@ Refresh the SgSL sign assets for DailyHands from `blogs.ntu.edu.sg/sgslsignbank`
 
 ## Phase 3 execution (2026-12-13)
 
-- **Scope**: targets + previews + the review editor only; the post-export pipeline is Phase 4.
+- **Scope**: remaining words + previews + the review editor only; the post-export pipeline is Phase 4.
 - **Tools added**: `tools/signs/phase3-gaps.mjs`, `phase3-preview.mjs`, `phase3-editor.mjs`; helpers `lib/ids.mjs` (verified replica of `generateId`) and `lib/log.mjs` (console tee to a file). Scripts: `signs:phase3`, `signs:phase3:targets`, `signs:phase3:preview`, `signs:phase3:editor`.
-- **Parser fix**: `tools/signs/lib/data.mjs` now tolerates the trailing comma Prettier adds to multi-line `getImages` calls. Before the fix the sweep thought 247 existing entries were missing (364 "gaps", 536 covered params); after it, all 785 entries / 736 bases / 783 params parse correctly.
-- **Gap sweep**: 117 targets / 116 addable / 1 empty (`At (preposition)`) / 164 variants / 38 multi-variant / 0 errors, 59 s. Artifacts `sign-images/phase3-targets.json` + `.csv`; live log `sign-images/phase3-gaps.log`.
+- **Parser fix**: `tools/signs/lib/data.mjs` now tolerates the trailing comma Prettier adds to multi-line `getImages` calls. Before the fix the sweep thought 247 existing entries were absent (364 apparent remaining words, 536 covered params); after it, all 785 entries / 736 bases / 783 params parse correctly.
+- **Sweep**: 117 remaining words / 116 addable / 1 empty (`At (preposition)`) / 164 variants / 38 multi-variant / 0 errors, 59 s. Artifacts `sign-images/phase3-targets.json` + `.csv`; live log `sign-images/phase3-gaps.log`.
 - **IDs**: the replica resolves 31 of 32 `EXCLUDED_IDS`; `FRORO` appeared stale at the time (see Risks; resolved 2026-12-13).
 - **Previews**: **164/164** variant GIFs + Step 1s downloaded in 53 s (901.51 MB, 329 files, 0 errors); manifest at `phase3-preview/manifest.json`; live log `sign-images/phase3-preview.log`. GIFs verified animated (120–156 frames, 20 ms, looping).
 - **Editor**: `sign-images/phase3-review.html` — 117 cards, 164 animated previews **plus each variant's Step 1 still** (328 images total, labelled GIF / Step 1), editable name/base/tags/note, variant radios, live ID and collision warnings, `localStorage` autosave, section "Looks good", filters, export + copy JSON. Verified in Chrome from `file://`: 117 cards / 164 images; defaults correct (`Age (Verb)` → `age_verb` / `AGESJ`, warning for `Age (Noun)`); rename to `Able` triggers both the duplicate-name and `ABLYM` ID errors; export blocked with exactly the 38 missing variant choices, then clean; state survives reload.
@@ -214,8 +214,8 @@ for the decision and [GLOSSARY.md](GLOSSARY.md) for the vocabulary.
   `signs:insert` (runbook: `tools/workflows/sign-bank.md`).
 - Workspaces: `sign-images/batches/<batchId>/` records;
   `sign-images/batches-preview/` and `sign-images/batches-upload/` single-batch
-  scratch; shared placeholders in `sign-images/batches/assets/`.
+  preview and upload folders; shared placeholders in `sign-images/batches/assets/`.
 - Phase 1–4 records were moved to `sign-images/batches/legacy/`; the three
-  review pages and the regenerable targets/supabase file list were deleted.
+  review pages and the regenerable remaining-word/supabase file list were deleted.
 - `sgsl-check` skill wraps `signs:check --summary` for a read-only coverage check.
 - Scope was tooling only: no batch was run, and the app data was not modified.

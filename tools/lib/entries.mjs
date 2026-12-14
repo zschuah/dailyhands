@@ -16,7 +16,7 @@ import { generateId } from "./ids.mjs";
  *  - build (`previewVariants`): verify each own card's chosen variant against
  *    the downloaded previews, optionally checking the files exist.
  *  - insert (`buildRows`): verify against the durable `manifest.csv` written by
- *    the build, so insertion still works after the preview scratch is cleared.
+ *    the build, so insertion still works after the preview folder is cleared.
  */
 export function resolveEntries({
   cards,
@@ -78,27 +78,27 @@ export function resolveEntries({
         }
       }
     } else if (card.aliasOf) {
-      const targetCard = byName.get(card.aliasOf);
-      if (targetCard) {
-        const target = resolveCard(targetCard, [...stack, card.word]);
-        if (!target) return null;
+      const aliasCard = byName.get(card.aliasOf);
+      if (aliasCard) {
+        const alias = resolveCard(aliasCard, [...stack, card.word]);
+        if (!alias) return null;
         resolvedEntry = {
           kind: "alias",
-          base: target.base,
-          formatStatic: target.formatStatic,
-          formatAnimated: target.formatAnimated,
+          base: alias.base,
+          formatStatic: alias.formatStatic,
+          formatAnimated: alias.formatAnimated,
         };
       } else {
-        const target = existingByName.get(card.aliasOf);
-        if (!target) {
-          problems.push(`${card.name}: alias target "${card.aliasOf}" not found`);
+        const alias = existingByName.get(card.aliasOf);
+        if (!alias) {
+          problems.push(`${card.name}: alias card "${card.aliasOf}" not found`);
           return null;
         }
         resolvedEntry = {
           kind: "alias",
-          base: target.base,
-          formatStatic: target.fmt,
-          formatAnimated: target.animatedFmt,
+          base: alias.base,
+          formatStatic: alias.fmt,
+          formatAnimated: alias.animatedFmt,
         };
       }
     } else {

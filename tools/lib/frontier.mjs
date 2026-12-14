@@ -7,7 +7,7 @@ import {
   normaliseParam,
   parseIndex,
 } from "./site.mjs";
-import { SITE_WORD_ALIASES } from "./aliases.mjs";
+import { WORD_ALIASES } from "./aliases.mjs";
 
 /**
  * Every `frm-word` param stored in app/data, normalised.
@@ -40,19 +40,19 @@ export async function fetchIndex({ indexPath } = {}) {
 /**
  * Work out how far the bank's contiguous coverage reaches.
  *
- * - `frontierIndex` is the last site word with a stored link (or a known
+ * - `frontierIndex` is the last site word with a stored link (or a known word
  *   alias). Everything at or before it is the "covered range".
- * - `gaps` are uncovered words inside that range: a real bug, not a planned
- *   batch. They can only appear if a later word was inserted before its
+ * - `missing` are uncovered words inside that range: a real bug, not planned
+ *   work. They can only appear if a later word was inserted before its
  *   predecessors.
  * - `nextWord` / `nextLetter` / `nextBatchWords` are the immediate frontier
- *   chunk: every uncovered word of the next letter, in site order.
- * - `remainingByLetter` counts every uncovered word after the frontier.
+ *   chunk: every remaining word of the next letter, in site order.
+ * - `remainingByLetter` counts every remaining word after the frontier.
  */
 export function computeFrontier({
   words,
   covered,
-  aliases = SITE_WORD_ALIASES,
+  wordAliases = WORD_ALIASES,
 }) {
   const unique = [];
   const seen = new Set();
@@ -64,30 +64,30 @@ export function computeFrontier({
   }
 
   const isCovered = (word) =>
-    covered.has(word.key) || aliases.has(word.key);
+    covered.has(word.key) || wordAliases.has(word.key);
 
   let frontierIndex = -1;
   for (let index = 0; index < unique.length; index++) {
     if (isCovered(unique[index])) frontierIndex = index;
   }
 
-  const gaps = [];
+  const missing = [];
   for (let index = 0; index <= frontierIndex; index++) {
-    if (!isCovered(unique[index])) gaps.push(unique[index]);
+    if (!isCovered(unique[index])) missing.push(unique[index]);
   }
 
-  const missing = unique
+  const remaining = unique
     .slice(frontierIndex + 1)
     .filter((word) => !isCovered(word));
 
-  const nextWord = missing[0] || null;
+  const nextWord = remaining[0] || null;
   const nextLetter = nextWord ? nextWord.key.charAt(0) : null;
   const nextBatchWords = nextWord
-    ? missing.filter((word) => word.key.charAt(0) === nextLetter)
+    ? remaining.filter((word) => word.key.charAt(0) === nextLetter)
     : [];
 
   const remainingByLetter = {};
-  for (const word of missing) {
+  for (const word of remaining) {
     const letter = word.key.charAt(0);
     remainingByLetter[letter] = (remainingByLetter[letter] || 0) + 1;
   }
@@ -96,8 +96,8 @@ export function computeFrontier({
     words: unique,
     frontierIndex,
     frontierWord: frontierIndex >= 0 ? unique[frontierIndex] : null,
-    gaps,
     missing,
+    remaining,
     nextWord,
     nextLetter,
     nextBatchWords,
