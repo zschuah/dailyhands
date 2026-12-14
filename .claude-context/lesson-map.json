@@ -1,0 +1,6421 @@
+[
+  {
+    "name": "Able",
+    "id": "Able",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "About",
+    "id": "About",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Above",
+    "id": "Above",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Abuse",
+    "id": "Abuse",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Account (Noun)",
+    "id": "Account (Noun)",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Ache",
+    "id": "Ache",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Across",
+    "id": "Across",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Act (Verb)",
+    "id": "Act (Verb)",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Activity",
+    "id": "Activity",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Actor (Job)",
+    "id": "Actor (Job)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Actress (Job)",
+    "id": "Actress (Job)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Add (Math)",
+    "id": "Add (Math)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Address",
+    "id": "Address",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Administrator (Job)",
+    "id": "Administrator (Job)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Adopted (Adj)",
+    "id": "Adopted (Adj)",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Afraid",
+    "id": "Afraid",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Africa (Place)",
+    "id": "Africa (Place)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "After",
+    "id": "After",
+    "lesson": "L1L5",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Afternoon",
+    "id": "Afternoon",
+    "lesson": "L1L5",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Again",
+    "id": "Again",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Age (Noun)",
+    "id": "Age (Noun)",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Age (Verb)",
+    "id": "Age (Verb)",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Ago",
+    "id": "Ago",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Ahead",
+    "id": "Ahead",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Air",
+    "id": "Air",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Air-conditioner",
+    "id": "Air-conditioner",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Airport",
+    "id": "Airport",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Alcohol",
+    "id": "Alcohol",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "All",
+    "id": "All",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Allergy (Food)",
+    "id": "Allergy (Food)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Allergy (Medical)",
+    "id": "Allergy (Medical)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Alligator (Animal)",
+    "id": "Alligator (Animal)",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Already",
+    "id": "Already",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Alright",
+    "id": "Alright",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Always",
+    "id": "Always",
+    "lesson": "L1L7",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "America (Country)",
+    "id": "America (Country)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Analyse",
+    "id": "Analyse",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Ancient",
+    "id": "Ancient",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Ang Mo Kio (Place)",
+    "id": "Ang Mo Kio (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Angel",
+    "id": "Angel",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Angry",
+    "id": "Angry",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Animal",
+    "id": "Animal",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Anniversary",
+    "id": "Anniversary",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Another",
+    "id": "Another",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Answer",
+    "id": "Answer",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Ant (Animal)",
+    "id": "Ant (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Any",
+    "id": "Any",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Apartment",
+    "id": "Apartment",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Ape (Animal)",
+    "id": "Ape (Animal)",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Apple",
+    "id": "Apple",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Appointment",
+    "id": "Appointment",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Apricot",
+    "id": "Apricot",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "April (Month)",
+    "id": "April (Month)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "April Fools' Day",
+    "id": "April Fools' Day",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Area",
+    "id": "Area",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Argue",
+    "id": "Argue",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Around",
+    "id": "Around",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Arrive",
+    "id": "Arrive",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Art",
+    "id": "Art",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Asia (Place)",
+    "id": "Asia (Place)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Ask",
+    "id": "Ask",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Assistant (Job)",
+    "id": "Assistant (Job)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Asthma",
+    "id": "Asthma",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "At (Preposition)",
+    "id": "At (Preposition)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "At sign (Symbol)",
+    "id": "At sign (Symbol)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "August (Month)",
+    "id": "August (Month)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Aunt",
+    "id": "Aunt",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Australia (Country)",
+    "id": "Australia (Country)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Austria (Country)",
+    "id": "Austria (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Autumn",
+    "id": "Autumn",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Awake",
+    "id": "Awake",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Away",
+    "id": "Away",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
+    "name": "Baby",
+    "id": "Baby",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Babysitter (Job)",
+    "id": "Babysitter (Job)",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Back",
+    "id": "Back",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Backpack",
+    "id": "Backpack",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bacon",
+    "id": "Bacon",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bacteria",
+    "id": "Bacteria",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bad",
+    "id": "Bad",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bag",
+    "id": "Bag",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bake",
+    "id": "Bake",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bald",
+    "id": "Bald",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Ball",
+    "id": "Ball",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Balloon",
+    "id": "Balloon",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Banana",
+    "id": "Banana",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bandage",
+    "id": "Bandage",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bandana",
+    "id": "Bandana",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bangkok (Place)",
+    "id": "Bangkok (Place)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bangladesh (Country)",
+    "id": "Bangladesh (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bank (Noun)",
+    "id": "Bank (Noun)",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bar",
+    "id": "Bar",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Barefoot",
+    "id": "Barefoot",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bargain",
+    "id": "Bargain",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Barn",
+    "id": "Barn",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Basement",
+    "id": "Basement",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Basketball",
+    "id": "Basketball",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bath",
+    "id": "Bath",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bathroom",
+    "id": "Bathroom",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Beach",
+    "id": "Beach",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bear (Animal)",
+    "id": "Bear (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Beautiful",
+    "id": "Beautiful",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Beaver (Animal)",
+    "id": "Beaver (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Because",
+    "id": "Because",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Become",
+    "id": "Become",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bed",
+    "id": "Bed",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bedok (Place)",
+    "id": "Bedok (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bedok Reservoir (Place)",
+    "id": "Bedok Reservoir (Place)",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bedroom",
+    "id": "Bedroom",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bee (Animal)",
+    "id": "Bee (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Beef",
+    "id": "Beef",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Beer",
+    "id": "Beer",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Before",
+    "id": "Before",
+    "lesson": "L1L5",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Begin",
+    "id": "Begin",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Behave",
+    "id": "Behave",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Behind",
+    "id": "Behind",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Beijing (Place)",
+    "id": "Beijing (Place)",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Belgium (Country)",
+    "id": "Belgium (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Belief",
+    "id": "Belief",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Believe",
+    "id": "Believe",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bell",
+    "id": "Bell",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Belong",
+    "id": "Belong",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Below",
+    "id": "Below",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Belt",
+    "id": "Belt",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Benefit",
+    "id": "Benefit",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Berry",
+    "id": "Berry",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Beside",
+    "id": "Beside",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Best",
+    "id": "Best",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Better",
+    "id": "Better",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bicycle",
+    "id": "Bicycle",
+    "lesson": "L1L10",
+    "via": "alias",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Big",
+    "id": "Big",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bill",
+    "id": "Bill",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Billion (Numeral)",
+    "id": "Billion (Numeral)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bird (Animal)",
+    "id": "Bird (Animal)",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Birth",
+    "id": "Birth",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Birthday",
+    "id": "Birthday",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Biscuit",
+    "id": "Biscuit",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bishan (Place)",
+    "id": "Bishan (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bite",
+    "id": "Bite",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Black",
+    "id": "Black",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Blanket",
+    "id": "Blanket",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bleed",
+    "id": "Bleed",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bless",
+    "id": "Bless",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Blind",
+    "id": "Blind",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Blizzard",
+    "id": "Blizzard",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Block",
+    "id": "Block",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Blood",
+    "id": "Blood",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Blood Pressure",
+    "id": "Blood Pressure",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Blue",
+    "id": "Blue",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Boat",
+    "id": "Boat",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Boat Quay (Place)",
+    "id": "Boat Quay (Place)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Body",
+    "id": "Body",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bone",
+    "id": "Bone",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bonus",
+    "id": "Bonus",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Book (Noun)",
+    "id": "Book (Noun)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Book (Verb)",
+    "id": "Book (Verb)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Boon Lay (Place)",
+    "id": "Boon Lay (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Boots",
+    "id": "Boots",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Borrow",
+    "id": "Borrow",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Boss (Noun)",
+    "id": "Boss (Noun)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Both",
+    "id": "Both",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bother",
+    "id": "Bother",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bowl",
+    "id": "Bowl",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Box (Noun)",
+    "id": "Box (Noun)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Boy",
+    "id": "Boy",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Boyfriend",
+    "id": "Boyfriend",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bracket (Symbol)",
+    "id": "Bracket (Symbol)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Braddell (Place)",
+    "id": "Braddell (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Brain",
+    "id": "Brain",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Brazil (Country)",
+    "id": "Brazil (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bread",
+    "id": "Bread",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Breakfast",
+    "id": "Breakfast",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Breathe",
+    "id": "Breathe",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bridge",
+    "id": "Bridge",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bring",
+    "id": "Bring",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "British",
+    "id": "British",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Broom",
+    "id": "Broom",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Brother",
+    "id": "Brother",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Brown",
+    "id": "Brown",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Brunei (Country)",
+    "id": "Brunei (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Brush",
+    "id": "Brush",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bubble",
+    "id": "Bubble",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Buddha",
+    "id": "Buddha",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Budget",
+    "id": "Budget",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bug (Animal)",
+    "id": "Bug (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Build",
+    "id": "Build",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bukit Batok (Place)",
+    "id": "Bukit Batok (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bukit Gombak (Place)",
+    "id": "Bukit Gombak (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bull (Animal)",
+    "id": "Bull (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bun",
+    "id": "Bun",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bungalow",
+    "id": "Bungalow",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Buona Vista (Place)",
+    "id": "Buona Vista (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Burger",
+    "id": "Burger",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bury",
+    "id": "Bury",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bus",
+    "id": "Bus",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bus stop",
+    "id": "Bus stop",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Bush",
+    "id": "Bush",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Business",
+    "id": "Business",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Busy",
+    "id": "Busy",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "But",
+    "id": "But",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Butter",
+    "id": "Butter",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Butterfly (Animal)",
+    "id": "Butterfly (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Buy",
+    "id": "Buy",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Buyer",
+    "id": "Buyer",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Cafe",
+    "id": "Cafe",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cage",
+    "id": "Cage",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cake",
+    "id": "Cake",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Calm (Adj)",
+    "id": "Calm (Adj)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Calm (Noun)",
+    "id": "Calm (Noun)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cambodia (Country)",
+    "id": "Cambodia (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Camel (Animal)",
+    "id": "Camel (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Camera",
+    "id": "Camera",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Camp",
+    "id": "Camp",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Can",
+    "id": "Can",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Canada (Country)",
+    "id": "Canada (Country)",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cancel",
+    "id": "Cancel",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cancer",
+    "id": "Cancer",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Candle",
+    "id": "Candle",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Candy",
+    "id": "Candy",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cannot",
+    "id": "Cannot",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cantonese",
+    "id": "Cantonese",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cap",
+    "id": "Cap",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Car",
+    "id": "Car",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Care (Noun)",
+    "id": "Care (Noun)",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Care (Verb)",
+    "id": "Care (Verb)",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Caregiver (Job)",
+    "id": "Caregiver (Job)",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Carpet",
+    "id": "Carpet",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Carry",
+    "id": "Carry",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cash",
+    "id": "Cash",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cashier",
+    "id": "Cashier",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Casino",
+    "id": "Casino",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cat (Animal)",
+    "id": "Cat (Animal)",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Catch (Noun)",
+    "id": "Catch (Noun)",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Catch (Verb)",
+    "id": "Catch (Verb)",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Caterpillar (Animal)",
+    "id": "Caterpillar (Animal)",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Ceiling",
+    "id": "Ceiling",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Celebrate",
+    "id": "Celebrate",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cent",
+    "id": "Cent",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chair",
+    "id": "Chair",
+    "lesson": "L1L7",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Change (Noun)",
+    "id": "Change (Noun)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Change (Verb)",
+    "id": "Change (Verb)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chauffeur (Job)",
+    "id": "Chauffeur (Job)",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cheap (Adj)",
+    "id": "Cheap (Adj)",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cheap (Adv)",
+    "id": "Cheap (Adv)",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cheese",
+    "id": "Cheese",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cheque",
+    "id": "Cheque",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cherry",
+    "id": "Cherry",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chest",
+    "id": "Chest",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chew",
+    "id": "Chew",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chick (Animal)",
+    "id": "Chick (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chicken (Animal)",
+    "id": "Chicken (Animal)",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chickenpox",
+    "id": "Chickenpox",
+    "lesson": "L3L1",
+    "via": "variant",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Child",
+    "id": "Child",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Childcare",
+    "id": "Childcare",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Children",
+    "id": "Children",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "China (Country)",
+    "id": "China (Country)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chinese",
+    "id": "Chinese",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chinese Garden (Place)",
+    "id": "Chinese Garden (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Choa Chu Kang (Place)",
+    "id": "Choa Chu Kang (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chocolate",
+    "id": "Chocolate",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Choose",
+    "id": "Choose",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chopsticks",
+    "id": "Chopsticks",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Christian",
+    "id": "Christian",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Christmas",
+    "id": "Christmas",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Church",
+    "id": "Church",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cinema",
+    "id": "Cinema",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "City",
+    "id": "City",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "City Hall (Place)",
+    "id": "City Hall (Place)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Class",
+    "id": "Class",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Classroom",
+    "id": "Classroom",
+    "lesson": "L1L7",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Clean (Adj)",
+    "id": "Clean (Adj)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Clean (Verb)",
+    "id": "Clean (Verb)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cleaner (Job)",
+    "id": "Cleaner (Job)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Clear (Adj)",
+    "id": "Clear (Adj)",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Clementi (Place)",
+    "id": "Clementi (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Clever",
+    "id": "Clever",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Client",
+    "id": "Client",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Climb",
+    "id": "Climb",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Clinic",
+    "id": "Clinic",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Clock",
+    "id": "Clock",
+    "lesson": "L1L5",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Close (Adj)",
+    "id": "Close (Adj)",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Closet",
+    "id": "Closet",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Clothes",
+    "id": "Clothes",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cloud",
+    "id": "Cloud",
+    "lesson": "L3L9",
+    "via": "variant",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cloudy",
+    "id": "Cloudy",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Clown",
+    "id": "Clown",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Coat",
+    "id": "Coat",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cochlear Implant",
+    "id": "Cochlear Implant",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Coffee",
+    "id": "Coffee",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Coin",
+    "id": "Coin",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Coke (Drink)",
+    "id": "Coke (Drink)",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cold",
+    "id": "Cold",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "College",
+    "id": "College",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Colour",
+    "id": "Colour",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Comb (Noun)",
+    "id": "Comb (Noun)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Comb (Verb)",
+    "id": "Comb (Verb)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Come",
+    "id": "Come",
+    "lesson": "L1L7",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Commonwealth (Place)",
+    "id": "Commonwealth (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Community",
+    "id": "Community",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Competition",
+    "id": "Competition",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Computer",
+    "id": "Computer",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Condo",
+    "id": "Condo",
+    "lesson": "L2L4",
+    "via": "alias",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Condominium",
+    "id": "Condominium",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Consent Form",
+    "id": "Consent Form",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Contribute",
+    "id": "Contribute",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cook (Verb)",
+    "id": "Cook (Verb)",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cookie",
+    "id": "Cookie",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cool",
+    "id": "Cool",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Corn",
+    "id": "Corn",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Correct",
+    "id": "Correct",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cost",
+    "id": "Cost",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Couch",
+    "id": "Couch",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cough",
+    "id": "Cough",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cough Mixture",
+    "id": "Cough Mixture",
+    "lesson": "L3L2",
+    "via": "alias",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cough Syrup",
+    "id": "Cough Syrup",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Count",
+    "id": "Count",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Counter",
+    "id": "Counter",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Country",
+    "id": "Country",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Couple",
+    "id": "Couple",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Courage",
+    "id": "Courage",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Courtship",
+    "id": "Courtship",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cousin (Male)",
+    "id": "Cousin (Male)",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Covid 19",
+    "id": "Covid 19",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cow",
+    "id": "Cow",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Craft (Noun)",
+    "id": "Craft (Noun)",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Craft (Verb)",
+    "id": "Craft (Verb)",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cramp",
+    "id": "Cramp",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Crawl",
+    "id": "Crawl",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Crayon",
+    "id": "Crayon",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Crazy",
+    "id": "Crazy",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cream",
+    "id": "Cream",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Credit Card",
+    "id": "Credit Card",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Crocodile (Animal)",
+    "id": "Crocodile (Animal)",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Crowd",
+    "id": "Crowd",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cry",
+    "id": "Cry",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cucumber",
+    "id": "Cucumber",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Culture",
+    "id": "Culture",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cup",
+    "id": "Cup",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cupboard",
+    "id": "Cupboard",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Curtain",
+    "id": "Curtain",
+    "lesson": "L2L4",
+    "via": "variant",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Customer",
+    "id": "Customer",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cute",
+    "id": "Cute",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Cycle (Verb)",
+    "id": "Cycle (Verb)",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Daily",
+    "id": "Daily",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dance",
+    "id": "Dance",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dark",
+    "id": "Dark",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Date (Love)",
+    "id": "Date (Love)",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Date (Fruit)",
+    "id": "Date (Fruit)",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Date (Time)",
+    "id": "Date (Time)",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Date (Verb)",
+    "id": "Date (Verb)",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Daughter",
+    "id": "Daughter",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Day",
+    "id": "Day",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Deaf",
+    "id": "Deaf",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Deafblind",
+    "id": "Deafblind",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dear (Adj)",
+    "id": "Dear (Adj)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Death",
+    "id": "Death",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "December (Month)",
+    "id": "December (Month)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Decide",
+    "id": "Decide",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Decrease",
+    "id": "Decrease",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Deduct",
+    "id": "Deduct",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Deepavali",
+    "id": "Deepavali",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Deer (Animal)",
+    "id": "Deer (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Defecate",
+    "id": "Defecate",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Degree Celsius",
+    "id": "Degree Celsius",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Delicious",
+    "id": "Delicious",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Denmark (Country)",
+    "id": "Denmark (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dentist (Job)",
+    "id": "Dentist (Job)",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Depression",
+    "id": "Depression",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Desk",
+    "id": "Desk",
+    "lesson": "L1L7",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dessert",
+    "id": "Dessert",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dhoby Ghaut (Place)",
+    "id": "Dhoby Ghaut (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Diabetes",
+    "id": "Diabetes",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dialect",
+    "id": "Dialect",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Die",
+    "id": "Die",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Diet",
+    "id": "Diet",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Different",
+    "id": "Different",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dig",
+    "id": "Dig",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Digital Camera",
+    "id": "Digital Camera",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dim Sum",
+    "id": "Dim Sum",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dine",
+    "id": "Dine",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dining Room",
+    "id": "Dining Room",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dinner",
+    "id": "Dinner",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Director (Job)",
+    "id": "Director (Job)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dirty",
+    "id": "Dirty",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Discipline",
+    "id": "Discipline",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Disco",
+    "id": "Disco",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Discount",
+    "id": "Discount",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Discuss",
+    "id": "Discuss",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dislike",
+    "id": "Dislike",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dissolve",
+    "id": "Dissolve",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Distant",
+    "id": "Distant",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Divide (Math)",
+    "id": "Divide (Math)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Divorced",
+    "id": "Divorced",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dizzy",
+    "id": "Dizzy",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Do",
+    "id": "Do",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Do Not",
+    "id": "Do Not",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Doctor (Job)",
+    "id": "Doctor (Job)",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Document (Noun)",
+    "id": "Document (Noun)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dog (Animal)",
+    "id": "Dog (Animal)",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Doll",
+    "id": "Doll",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dollar",
+    "id": "Dollar",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dolphin (Animal)",
+    "id": "Dolphin (Animal)",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Donor",
+    "id": "Donor",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Door",
+    "id": "Door",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Doughnut",
+    "id": "Doughnut",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dragon Boat Festival",
+    "id": "Dragon Boat Festival",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Drama",
+    "id": "Drama",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Draw (Verb)",
+    "id": "Draw (Verb)",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Drawer",
+    "id": "Drawer",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dream",
+    "id": "Dream",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dress",
+    "id": "Dress",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Drink",
+    "id": "Drink",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Drive",
+    "id": "Drive",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Driver (Job)",
+    "id": "Driver (Job)",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Drought",
+    "id": "Drought",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Drowsy",
+    "id": "Drowsy",
+    "lesson": "L3L2",
+    "via": "variant",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Drug",
+    "id": "Drug",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Drum",
+    "id": "Drum",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Drunk",
+    "id": "Drunk",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dry",
+    "id": "Dry",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dubai (Place)",
+    "id": "Dubai (Place)",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Duck (Animal)",
+    "id": "Duck (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Duckling (Animal)",
+    "id": "Duckling (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dumb",
+    "id": "Dumb",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dumpling",
+    "id": "Dumpling",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Durian",
+    "id": "Durian",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "During",
+    "id": "During",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Dust",
+    "id": "Dust",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterD.ts"
+  },
+  {
+    "name": "Each",
+    "id": "Each",
+    "lesson": "L1L5",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Eagle (Animal)",
+    "id": "Eagle (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Ear",
+    "id": "Ear",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Early",
+    "id": "Early",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Earth",
+    "id": "Earth",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "East",
+    "id": "East",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "East Coast (Place)",
+    "id": "East Coast (Place)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Easter",
+    "id": "Easter",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Easy",
+    "id": "Easy",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Eat",
+    "id": "Eat",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Economy",
+    "id": "Economy",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Egg",
+    "id": "Egg",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Egypt (Country)",
+    "id": "Egypt (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Eight (Numeral)",
+    "id": "Eight (Numeral)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Eighteen (Numeral)",
+    "id": "Eighteen (Numeral)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Eldest",
+    "id": "Eldest",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Electric",
+    "id": "Electric",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Elephant (Animal)",
+    "id": "Elephant (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Eleven (Numeral)",
+    "id": "Eleven (Numeral)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Email",
+    "id": "Email",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Emergency",
+    "id": "Emergency",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Empty",
+    "id": "Empty",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "End",
+    "id": "End",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Endurance",
+    "id": "Endurance",
+    "lesson": "L3L6",
+    "via": "alias",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Endure",
+    "id": "Endure",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Engaged",
+    "id": "Engaged",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "England (Country)",
+    "id": "England (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Enjoy",
+    "id": "Enjoy",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Enough",
+    "id": "Enough",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Enter",
+    "id": "Enter",
+    "lesson": "L1L7",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Entertainment",
+    "id": "Entertainment",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Equal (Math)",
+    "id": "Equal (Math)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Escape",
+    "id": "Escape",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Esplanade (Place)",
+    "id": "Esplanade (Place)",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Eunos (Place)",
+    "id": "Eunos (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Eurasian",
+    "id": "Eurasian",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Europe (Place)",
+    "id": "Europe (Place)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Evening",
+    "id": "Evening",
+    "lesson": "L1L5",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Event",
+    "id": "Event",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Ever",
+    "id": "Ever",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Every",
+    "id": "Every",
+    "lesson": "L1L5",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Exam",
+    "id": "Exam",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Exchange (Noun)",
+    "id": "Exchange (Noun)",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Exchange (Verb)",
+    "id": "Exchange (Verb)",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Excited",
+    "id": "Excited",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Executive (Job)",
+    "id": "Executive (Job)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Exit",
+    "id": "Exit",
+    "lesson": "L1L7",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Expensive",
+    "id": "Expensive",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Explain",
+    "id": "Explain",
+    "lesson": "L1L7",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Explode",
+    "id": "Explode",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Explosion",
+    "id": "Explosion",
+    "lesson": "L3L7",
+    "via": "alias",
+    "file": "letterE.ts"
+  },
+  {
+    "name": "Face (Noun)",
+    "id": "Face (Noun)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Facebook (Brand)",
+    "id": "Facebook (Brand)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fail",
+    "id": "Fail",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Faith",
+    "id": "Faith",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fall (Season)",
+    "id": "Fall (Season)",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fall (Verb)",
+    "id": "Fall (Verb)",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Family",
+    "id": "Family",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fan",
+    "id": "Fan",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Far",
+    "id": "Far",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Farm",
+    "id": "Farm",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fashion",
+    "id": "Fashion",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fast (Adj)",
+    "id": "Fast (Adj)",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fast (Verb)",
+    "id": "Fast (Verb)",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fasting",
+    "id": "Fasting",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fat",
+    "id": "Fat",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fat (Adj)",
+    "id": "Fat (Adj)",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Father",
+    "id": "Father",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Favourite",
+    "id": "Favourite",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fax",
+    "id": "Fax",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Feather",
+    "id": "Feather",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "February (Month)",
+    "id": "February (Month)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fee",
+    "id": "Fee",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Feed (Verb)",
+    "id": "Feed (Verb)",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Feel",
+    "id": "Feel",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Feet",
+    "id": "Feet",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fence",
+    "id": "Fence",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fever",
+    "id": "Fever",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Few",
+    "id": "Few",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fifteen (Numeral)",
+    "id": "Fifteen (Numeral)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "File",
+    "id": "File",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fill",
+    "id": "Fill",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Film",
+    "id": "Film",
+    "lesson": "L2L7",
+    "via": "alias",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Finance",
+    "id": "Finance",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Financial",
+    "id": "Financial",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Find",
+    "id": "Find",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fine (Adj)",
+    "id": "Fine (Adj)",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Finish",
+    "id": "Finish",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Finland (Country)",
+    "id": "Finland (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fire",
+    "id": "Fire",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fire (Noun)",
+    "id": "Fire (Noun)",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fireman (Job)",
+    "id": "Fireman (Job)",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fireworks",
+    "id": "Fireworks",
+    "lesson": "L3L7",
+    "via": "variant",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fish (Animal)",
+    "id": "Fish (Animal)",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Five (Numeral)",
+    "id": "Five (Numeral)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fix",
+    "id": "Fix",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Flag",
+    "id": "Flag",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Flat (Residence)",
+    "id": "Flat (Residence)",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Flight",
+    "id": "Flight",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Float",
+    "id": "Float",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Flood",
+    "id": "Flood",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Floor (Level of building)",
+    "id": "Floor (Level of building)",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Floor (Room)",
+    "id": "Floor (Room)",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Flower",
+    "id": "Flower",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Flu",
+    "id": "Flu",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fly",
+    "id": "Fly",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fly a kite",
+    "id": "Fly a kite",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fog",
+    "id": "Fog",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Follow",
+    "id": "Follow",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Food",
+    "id": "Food",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fool (Noun)",
+    "id": "Fool (Noun)",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fool (Verb)",
+    "id": "Fool (Verb)",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Foot",
+    "id": "Foot",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Foot (Unit)",
+    "id": "Foot (Unit)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "For",
+    "id": "For",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Forest",
+    "id": "Forest",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Forget",
+    "id": "Forget",
+    "lesson": "L1L7",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fork",
+    "id": "Fork",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fortune",
+    "id": "Fortune",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Four (Numeral)",
+    "id": "Four (Numeral)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fourteen (Numeral)",
+    "id": "Fourteen (Numeral)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fox (Animal)",
+    "id": "Fox (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "France (Country)",
+    "id": "France (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Free (Adj)",
+    "id": "Free (Adj)",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Free (Verb)",
+    "id": "Free (Verb)",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Freeze",
+    "id": "Freeze",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Freezing (Adj)",
+    "id": "Freezing (Adj)",
+    "lesson": "L3L9",
+    "via": "alias",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "French Fries",
+    "id": "French Fries",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Frequently",
+    "id": "Frequently",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Friday",
+    "id": "Friday",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fried Carrot Cake",
+    "id": "Fried Carrot Cake",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Friend",
+    "id": "Friend",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Frog (Animal)",
+    "id": "Frog (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "From",
+    "id": "From",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Front",
+    "id": "Front",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Frozen (Adj)",
+    "id": "Frozen (Adj)",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fruit",
+    "id": "Fruit",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Full",
+    "id": "Full",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Full Stop (Symbol)",
+    "id": "Full Stop (Symbol)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fund",
+    "id": "Fund",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Funny",
+    "id": "Funny",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Fur",
+    "id": "Fur",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Future",
+    "id": "Future",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterF.ts"
+  },
+  {
+    "name": "Gamble",
+    "id": "Gamble",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Game",
+    "id": "Game",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Garage",
+    "id": "Garage",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Garden",
+    "id": "Garden",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Gas",
+    "id": "Gas",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Gate",
+    "id": "Gate",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Generation",
+    "id": "Generation",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Germany (Country)",
+    "id": "Germany (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Ghost",
+    "id": "Ghost",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Giddy",
+    "id": "Giddy",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Gift (Noun)",
+    "id": "Gift (Noun)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Giraffe (Animal)",
+    "id": "Giraffe (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Girl",
+    "id": "Girl",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Girlfriend",
+    "id": "Girlfriend",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Give",
+    "id": "Give",
+    "lesson": "L1L7",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Glass",
+    "id": "Glass",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Gloves",
+    "id": "Gloves",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Glow stick",
+    "id": "Glow stick",
+    "lesson": "L3L8",
+    "via": "variant",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Go",
+    "id": "Go",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "God",
+    "id": "God",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Gold",
+    "id": "Gold",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Gong Xi Fa Cai",
+    "id": "Gong Xi Fa Cai",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Good",
+    "id": "Good",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Goose (Animal)",
+    "id": "Goose (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Goosebumps",
+    "id": "Goosebumps",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Gorilla (Animal)",
+    "id": "Gorilla (Animal)",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Government",
+    "id": "Government",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Grab (Brand)",
+    "id": "Grab (Brand)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Grandfather",
+    "id": "Grandfather",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Grandmother",
+    "id": "Grandmother",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Grapes",
+    "id": "Grapes",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Grass",
+    "id": "Grass",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Grave",
+    "id": "Grave",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Great",
+    "id": "Great",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Greece (Country)",
+    "id": "Greece (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Green",
+    "id": "Green",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Grey",
+    "id": "Grey",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Grocer",
+    "id": "Grocer",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Group",
+    "id": "Group",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Grow",
+    "id": "Grow",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Guess",
+    "id": "Guess",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Gum (Food)",
+    "id": "Gum (Food)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterG.ts"
+  },
+  {
+    "name": "Hailstone",
+    "id": "Hailstone",
+    "lesson": "L3L9",
+    "via": "variant",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hair",
+    "id": "Hair",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hakka",
+    "id": "Hakka",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Halloween",
+    "id": "Halloween",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hamburger",
+    "id": "Hamburger",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hand",
+    "id": "Hand",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hang",
+    "id": "Hang",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Happen",
+    "id": "Happen",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Happy",
+    "id": "Happy",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hard of hearing",
+    "id": "Hard of hearing",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hare (Animal)",
+    "id": "Hare (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hari Raya Haji",
+    "id": "Hari Raya Haji",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hari Raya Puasa",
+    "id": "Hari Raya Puasa",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Harvest",
+    "id": "Harvest",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hashtag (Symbol)",
+    "id": "Hashtag (Symbol)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hat",
+    "id": "Hat",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hate",
+    "id": "Hate",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Have",
+    "id": "Have",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Haw Par Villa (Place)",
+    "id": "Haw Par Villa (Place)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hawker",
+    "id": "Hawker",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Haze",
+    "id": "Haze",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "He",
+    "id": "He",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Headache",
+    "id": "Headache",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Health",
+    "id": "Health",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hear",
+    "id": "Hear",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hearing (Person)",
+    "id": "Hearing (Person)",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hearing Aid",
+    "id": "Hearing Aid",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Heart",
+    "id": "Heart",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Heat",
+    "id": "Heat",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Heatwave",
+    "id": "Heatwave",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Heavy",
+    "id": "Heavy",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Help",
+    "id": "Help",
+    "lesson": "L1L7",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hen (Animal)",
+    "id": "Hen (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Here",
+    "id": "Here",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hide",
+    "id": "Hide",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "High",
+    "id": "High",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hill",
+    "id": "Hill",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hippopotamus (Animal)",
+    "id": "Hippopotamus (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "History",
+    "id": "History",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hokkien",
+    "id": "Hokkien",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hold",
+    "id": "Hold",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hole",
+    "id": "Hole",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Holiday",
+    "id": "Holiday",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Holland (Country)",
+    "id": "Holland (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Home",
+    "id": "Home",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hong Kong (Place)",
+    "id": "Hong Kong (Place)",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hop",
+    "id": "Hop",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hope",
+    "id": "Hope",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Horse (Animal)",
+    "id": "Horse (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hospital",
+    "id": "Hospital",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hot",
+    "id": "Hot",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hotel",
+    "id": "Hotel",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "House",
+    "id": "House",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Housework",
+    "id": "Housework",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "How",
+    "id": "How",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "How much",
+    "id": "How much",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hundred (Numeral)",
+    "id": "Hundred (Numeral)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hungary (Country)",
+    "id": "Hungary (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hungry",
+    "id": "Hungry",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hunt",
+    "id": "Hunt",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hurricane",
+    "id": "Hurricane",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hurry",
+    "id": "Hurry",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hurt",
+    "id": "Hurt",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Husband",
+    "id": "Husband",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Hyphen (Symbol)",
+    "id": "Hyphen (Symbol)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterH.ts"
+  },
+  {
+    "name": "Ice",
+    "id": "Ice",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Ice cream",
+    "id": "Ice cream",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Idea",
+    "id": "Idea",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "If",
+    "id": "If",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Immediate (Adj)",
+    "id": "Immediate (Adj)",
+    "lesson": "L1L4",
+    "via": "alias",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Immediately (Adv)",
+    "id": "Immediately (Adv)",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "In",
+    "id": "In",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "In-law",
+    "id": "In-law",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Incense",
+    "id": "Incense",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Income",
+    "id": "Income",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Increase",
+    "id": "Increase",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Indian",
+    "id": "Indian",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Indonesia (Country)",
+    "id": "Indonesia (Country)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Infection",
+    "id": "Infection",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Injection",
+    "id": "Injection",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Innocent (Adj)",
+    "id": "Innocent (Adj)",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Innocent (Noun)",
+    "id": "Innocent (Noun)",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Insect (Animal)",
+    "id": "Insect (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Inspect",
+    "id": "Inspect",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Inspector (Job)",
+    "id": "Inspector (Job)",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Instagram (Brand)",
+    "id": "Instagram (Brand)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Instalment",
+    "id": "Instalment",
+    "lesson": "L1L8",
+    "via": "variant",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Instructor (Job)",
+    "id": "Instructor (Job)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Insurance",
+    "id": "Insurance",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Intelligent",
+    "id": "Intelligent",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Interact",
+    "id": "Interact",
+    "lesson": "L2L2",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Interest (Bank)",
+    "id": "Interest (Bank)",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Interest (Passion)",
+    "id": "Interest (Passion)",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Interesting",
+    "id": "Interesting",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "International",
+    "id": "International",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "International Week of Deaf People",
+    "id": "International Week of Deaf People",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "International Week of the Deaf",
+    "id": "International Week of the Deaf",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Internet",
+    "id": "Internet",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Interpret",
+    "id": "Interpret",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Interpreter (Job)",
+    "id": "Interpreter (Job)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Invest",
+    "id": "Invest",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Investment",
+    "id": "Investment",
+    "lesson": "L2L5",
+    "via": "alias",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Invite",
+    "id": "Invite",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "ION (Place)",
+    "id": "ION (Place)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Ipoh (Place)",
+    "id": "Ipoh (Place)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Ireland (Country)",
+    "id": "Ireland (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Italy (Country)",
+    "id": "Italy (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Itchy",
+    "id": "Itchy",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Item",
+    "id": "Item",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterI.ts"
+  },
+  {
+    "name": "Jacket",
+    "id": "Jacket",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "January (Month)",
+    "id": "January (Month)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Japan (Country)",
+    "id": "Japan (Country)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Jealous",
+    "id": "Jealous",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Jeans",
+    "id": "Jeans",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Jelly",
+    "id": "Jelly",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Job",
+    "id": "Job",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Jog (Noun)",
+    "id": "Jog (Noun)",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Jog (Verb)",
+    "id": "Jog (Verb)",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Join",
+    "id": "Join",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Joint (Noun)",
+    "id": "Joint (Noun)",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Joo Koon (Place)",
+    "id": "Joo Koon (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Juice",
+    "id": "Juice",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "July (Month)",
+    "id": "July (Month)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Jump",
+    "id": "Jump",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "June (Month)",
+    "id": "June (Month)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Jungle",
+    "id": "Jungle",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Jurong East (Place)",
+    "id": "Jurong East (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Just",
+    "id": "Just",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterJ.ts"
+  },
+  {
+    "name": "Kallang (Place)",
+    "id": "Kallang (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Kallang River (Place)",
+    "id": "Kallang River (Place)",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Kangaroo (Animal)",
+    "id": "Kangaroo (Animal)",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Karaoke",
+    "id": "Karaoke",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Key (Noun)",
+    "id": "Key (Noun)",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Key (Verb)",
+    "id": "Key (Verb)",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Khatib (Place)",
+    "id": "Khatib (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Kid (Noun)",
+    "id": "Kid (Noun)",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Kid (Verb)",
+    "id": "Kid (Verb)",
+    "lesson": "L2L8",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Kidney",
+    "id": "Kidney",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Kill",
+    "id": "Kill",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Kind",
+    "id": "Kind",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "King",
+    "id": "King",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Kiss",
+    "id": "Kiss",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Kitchen",
+    "id": "Kitchen",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Kitten (Animal)",
+    "id": "Kitten (Animal)",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Knife",
+    "id": "Knife",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Know",
+    "id": "Know",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Kranji (Place)",
+    "id": "Kranji (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Kuala Lumpur (Place)",
+    "id": "Kuala Lumpur (Place)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterK.ts"
+  },
+  {
+    "name": "Labour Day",
+    "id": "Labour Day",
+    "lesson": "L3L7",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lakeside (Place)",
+    "id": "Lakeside (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lamb (Animal)",
+    "id": "Lamb (Animal)",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lamp",
+    "id": "Lamp",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Landslide",
+    "id": "Landslide",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Language",
+    "id": "Language",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lantern Festival",
+    "id": "Lantern Festival",
+    "lesson": "L3L5",
+    "via": "alias",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Laos (Country)",
+    "id": "Laos (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Large",
+    "id": "Large",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Large Intestine",
+    "id": "Large Intestine",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Last",
+    "id": "Last",
+    "lesson": "L1L5",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Late",
+    "id": "Late",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Later",
+    "id": "Later",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lau Pa Sat (Place)",
+    "id": "Lau Pa Sat (Place)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Laugh",
+    "id": "Laugh",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Laughter",
+    "id": "Laughter",
+    "lesson": "L3L8",
+    "via": "alias",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lavender (Place)",
+    "id": "Lavender (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Law",
+    "id": "Law",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lazy",
+    "id": "Lazy",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lead (Verb)",
+    "id": "Lead (Verb)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Leaf",
+    "id": "Leaf",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Learn",
+    "id": "Learn",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Least",
+    "id": "Least",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Leave (Verb)",
+    "id": "Leave (Verb)",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lecturer (Job)",
+    "id": "Lecturer (Job)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Leg",
+    "id": "Leg",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lemon",
+    "id": "Lemon",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Less",
+    "id": "Less",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Letter",
+    "id": "Letter",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lettuce",
+    "id": "Lettuce",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Library",
+    "id": "Library",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lie",
+    "id": "Lie",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Light (Colour)",
+    "id": "Light (Colour)",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Light (Noun)",
+    "id": "Light (Noun)",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Light (Object)",
+    "id": "Light (Object)",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lighting equipment",
+    "id": "Lighting equipment",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lightning",
+    "id": "Lightning",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Like",
+    "id": "Like",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lime",
+    "id": "Lime",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lion (Animal)",
+    "id": "Lion (Animal)",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lion Dance",
+    "id": "Lion Dance",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Listen",
+    "id": "Listen",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Little",
+    "id": "Little",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Little India (Place)",
+    "id": "Little India (Place)",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Live",
+    "id": "Live",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Liver",
+    "id": "Liver",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Living room",
+    "id": "Living room",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "London (Place)",
+    "id": "London (Place)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Long",
+    "id": "Long",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Long ago",
+    "id": "Long ago",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Long sleeves",
+    "id": "Long sleeves",
+    "lesson": "L2L3",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Long time ago",
+    "id": "Long time ago",
+    "lesson": "L3L6",
+    "via": "alias",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Look",
+    "id": "Look",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lord",
+    "id": "Lord",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lose (Verb)",
+    "id": "Lose (Verb)",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Loss (Noun)",
+    "id": "Loss (Noun)",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lost",
+    "id": "Lost",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lot",
+    "id": "Lot",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Loud",
+    "id": "Loud",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Love",
+    "id": "Love",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lovely",
+    "id": "Lovely",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Low",
+    "id": "Low",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lucky",
+    "id": "Lucky",
+    "lesson": "L2L5",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lunch",
+    "id": "Lunch",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Lungs",
+    "id": "Lungs",
+    "lesson": "L3L1",
+    "via": "variant",
+    "file": "letterL.ts"
+  },
+  {
+    "name": "Macau (Place)",
+    "id": "Macau (Place)",
+    "lesson": "L3L9",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mad",
+    "id": "Mad",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Magazine",
+    "id": "Magazine",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Magic",
+    "id": "Magic",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Maid (Job)",
+    "id": "Maid (Job)",
+    "lesson": "L2L10",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mail",
+    "id": "Mail",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Make",
+    "id": "Make",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Malay",
+    "id": "Malay",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Malaysia (Country)",
+    "id": "Malaysia (Country)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mammal",
+    "id": "Mammal",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Man",
+    "id": "Man",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Manage",
+    "id": "Manage",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Manager (Job)",
+    "id": "Manager (Job)",
+    "lesson": "L2L9",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mandarin",
+    "id": "Mandarin",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mango",
+    "id": "Mango",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mangosteen",
+    "id": "Mangosteen",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Many",
+    "id": "Many",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Map",
+    "id": "Map",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "March (Month)",
+    "id": "March (Month)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "March (Noun)",
+    "id": "March (Noun)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "March (Verb)",
+    "id": "March (Verb)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Marina Barrage (Place)",
+    "id": "Marina Barrage (Place)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Marina Bay (Place)",
+    "id": "Marina Bay (Place)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Marina South Pier (Place)",
+    "id": "Marina South Pier (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Market",
+    "id": "Market",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Married (Adj)",
+    "id": "Married (Adj)",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Marry",
+    "id": "Marry",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Marsiling (Place)",
+    "id": "Marsiling (Place)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mask",
+    "id": "Mask",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mat",
+    "id": "Mat",
+    "lesson": "L2L4",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "May (Month)",
+    "id": "May (Month)",
+    "lesson": "L1L11",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Maybe",
+    "id": "Maybe",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mayonnaise",
+    "id": "Mayonnaise",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Marina Bay Sands (Place)",
+    "id": "Marina Bay Sands (Place)",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mcdonald's (Brand)",
+    "id": "Mcdonald's (Brand)",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mean (Verb)",
+    "id": "Mean (Verb)",
+    "lesson": "L1L7",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Meaning (Noun)",
+    "id": "Meaning (Noun)",
+    "lesson": "L1L7",
+    "via": "alias",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Measure",
+    "id": "Measure",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Meat",
+    "id": "Meat",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Medical Certificate",
+    "id": "Medical Certificate",
+    "lesson": "L3L2",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Medicine",
+    "id": "Medicine",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Meet",
+    "id": "Meet",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Meeting (Noun)",
+    "id": "Meeting (Noun)",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Melt",
+    "id": "Melt",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Merlion (Place)",
+    "id": "Merlion (Place)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mexico (Country)",
+    "id": "Mexico (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Microphone",
+    "id": "Microphone",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mid-Autumn Festival",
+    "id": "Mid-Autumn Festival",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Middle",
+    "id": "Middle",
+    "lesson": "L2L1",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Midnight",
+    "id": "Midnight",
+    "lesson": "L1L5",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mile (Unit)",
+    "id": "Mile (Unit)",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Milk (Noun)",
+    "id": "Milk (Noun)",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Milk (Verb)",
+    "id": "Milk (Verb)",
+    "lesson": "L1L4",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Million (Numeral)",
+    "id": "Million (Numeral)",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Minus sign (Math)",
+    "id": "Minus sign (Math)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Minute (Time)",
+    "id": "Minute (Time)",
+    "lesson": "L3L4",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mirror",
+    "id": "Mirror",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mix",
+    "id": "Mix",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Moment",
+    "id": "Moment",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Monday",
+    "id": "Monday",
+    "lesson": "L1L3",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Money",
+    "id": "Money",
+    "lesson": "L1L8",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mongolia (Country)",
+    "id": "Mongolia (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Monkey (Animal)",
+    "id": "Monkey (Animal)",
+    "lesson": "L3L3",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Month",
+    "id": "Month",
+    "lesson": "L1L5",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Moon",
+    "id": "Moon",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mooncake",
+    "id": "Mooncake",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "More",
+    "id": "More",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Morning",
+    "id": "Morning",
+    "lesson": "L1L5",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mosque",
+    "id": "Mosque",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Most",
+    "id": "Most",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mother",
+    "id": "Mother",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Motorbike",
+    "id": "Motorbike",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Motorcycle",
+    "id": "Motorcycle",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mountain",
+    "id": "Mountain",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mouse (Animal)",
+    "id": "Mouse (Animal)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Move",
+    "id": "Move",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Movie",
+    "id": "Movie",
+    "lesson": "L2L7",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "MRT",
+    "id": "MRT",
+    "lesson": "L1L6",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Much",
+    "id": "Much",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Multilingual",
+    "id": "Multilingual",
+    "lesson": "L3L6",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Multiply (Math)",
+    "id": "Multiply (Math)",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mumps",
+    "id": "Mumps",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mural",
+    "id": "Mural",
+    "lesson": "L3L8",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Muscle",
+    "id": "Muscle",
+    "lesson": "L3L1",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Museum",
+    "id": "Museum",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mushroom",
+    "id": "Mushroom",
+    "lesson": "L2L6",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Muslim",
+    "id": "Muslim",
+    "lesson": "L3L5",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Must",
+    "id": "Must",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mustard",
+    "id": "Mustard",
+    "lesson": "L2L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Mutton",
+    "id": "Mutton",
+    "lesson": "L1L9",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "My",
+    "id": "My",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterM.ts"
+  },
+  {
+    "name": "Myanmar (Country)",
+    "id": "Myanmar (Country)",
+    "lesson": "L3L10",
+    "via": "exact",
+    "file": "letterM.ts"
+  }
+]

@@ -84,3 +84,49 @@ array: `(Place)` ↔ `place`, `(Country)` ↔ `country`, `(Animal)` ↔ `animal`
 - `brand` — a named company, product or platform.
 
 _Avoid_: tag without suffix, suffix without tag
+
+## Learning and unlocking
+
+**Bank entry**:
+One labelled row in the Bank: a word, its chosen sign recording, and any
+sense labels. Lesson labels, locking and learned state attach to a Bank entry
+— not to the recording — even when two entries share one sign.
+_Avoid_: card, tile, sign row
+
+**Lesson label**:
+The `L{level}L{lesson}` marker of a word's place in the class curriculum, e.g.
+`L1L3` for Level 1 Lesson 3. Where the class glossary lists a word more than
+once, the earliest lesson applies. A word absent from the class glossary is
+placed at a chosen level with lesson `99` (`L1L99`, `L2L99`, `L3L99`), which
+sorts after that level's lessons and before the next level.
+_Avoid_: tag, level tag, priority
+
+**Class glossary**:
+The ordered list of words taught in the physical classes (`glossary.csv`),
+grouped by level and lesson; the source of lesson labels.
+
+**Extra word**:
+A bank entry whose word is not in the class glossary; labelled `LxL99`.
+_Avoid_: untagged word, unmatched word
+
+**Starter set**:
+The bank entries every user has unlocked from the start: those labelled
+`L1L3` through `L1L5`. Derived from the lesson labels, not stored per user.
+_Avoid_: initial 50, default signs
+
+**Learned sign**:
+A bank entry the user has ticked in Learn. Stored as the user's progress;
+combined with the starter set to give the unlocked set.
+_Avoid_: unlocked
+
+**Unlocked**:
+A bank entry in the starter set or the user's learned signs. Every other
+entry is **Locked**. An entry sharing a recording with an unlocked entry is
+still locked or unlocked on its own.
+_Avoid_: available, open
+
+**Learn session**:
+A run of five locked entries drawn at random from the earliest lesson that
+still has locked entries (topped up from later lessons if needed). Ticking an
+entry unlocks it; crossing leaves it locked.
+_Avoid_: lesson, round
