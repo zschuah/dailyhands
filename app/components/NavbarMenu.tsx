@@ -6,7 +6,7 @@ import {
   PiHandWavingFill,
   PiSkullFill,
 } from "react-icons/pi";
-import { Link, useLocation } from "react-router";
+import { NavLink } from "react-router";
 import { twMerge } from "tailwind-merge";
 import { useAppContext } from "~/context/AppContext";
 
@@ -17,7 +17,6 @@ const ScrollLock = () => {
 
 const NavbarMenu = () => {
   const { setScore, isMenuOpen, setIsMenuOpen } = useAppContext();
-  const { pathname } = useLocation();
 
   const firstItemRef = useRef<HTMLAnchorElement>(null);
 
@@ -93,37 +92,37 @@ const NavbarMenu = () => {
       >
         <ul className="menu menu-lg w-full bg-transparent p-0">
           <li>
-            <Link
+            <NavLink
               ref={firstItemRef}
               to="/"
               onClick={() => setIsMenuOpen(false)}
-              className={pathname === "/" ? "menu-active" : ""}
+              className={({ isActive }) => (isActive ? "menu-active" : "")}
             >
               <PiHandWavingFill className="text-2xl" />
               <span>Home</span>
-            </Link>
+            </NavLink>
           </li>
 
           <li>
-            <Link
+            <NavLink
               to="/bank"
               onClick={() => setIsMenuOpen(false)}
-              className={pathname === "/bank" ? "menu-active" : ""}
+              className={({ isActive }) => (isActive ? "menu-active" : "")}
             >
               <PiBankFill className="text-2xl" />
               <span>Bank</span>
-            </Link>
+            </NavLink>
           </li>
 
           <li>
-            <Link
+            <NavLink
               to="/hard-mode"
               onClick={() => setIsMenuOpen(false)}
-              className={pathname === "/hard-mode" ? "menu-active" : ""}
+              className={({ isActive }) => (isActive ? "menu-active" : "")}
             >
               <PiSkullFill className="text-2xl" />
               <span>Hard Mode</span>
-            </Link>
+            </NavLink>
           </li>
         </ul>
 
