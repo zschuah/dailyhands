@@ -406,11 +406,7 @@ export const letterA: SignProps[] = [
   {
     id: generateId("Appoint"),
     name: "Appoint",
-    images: getImages({
-      name: "appoint",
-      formatStatic: "jpg",
-      formatAnimated: "webp",
-    }),
+    images: getImages({ name: "appointment", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Appoint",
   },
   {
