@@ -226,8 +226,10 @@ Moon, Mountain, Mouse (Animal)
 
 ## Technical notes for the plan
 
-- `lesson` becomes a required field on `SignProps`; every entry in
-  `app/data/letter*.ts` gets it. Bump `VERSION_NUMBER` and the README changelog
+- `lesson` becomes a required top-level field on `SignProps`, typed plain
+  `string` (not a literal union), holding the `LxLx` label such as `"L1L3"`.
+  It is not inside `tags`, which stays sense-label metadata only. Every entry
+  in `app/data/letter*.ts` gets it. Bump `VERSION_NUMBER` and the README changelog
   with the user-facing Phase 2 release, per convention.
 - **Supabase sync**: the dev-only Bank "Update Signs" action posts the whole
   `RAW_LIST` to the `signs` table. A new `lesson` property would fail unless
