@@ -751,6 +751,26 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Brain",
   },
   {
+    id: generateId("Branch (Noun)"),
+    name: "Branch (Noun)",
+    images: getImages({
+      name: "branch",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Branch%20(Noun)",
+  },
+  {
+    id: generateId("Branch (Verb)"),
+    name: "Branch (Verb)",
+    images: getImages({
+      name: "branch_verb",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Branch%20(Verb)",
+  },
+  {
     id: generateId("Brazil (Country)"),
     name: "Brazil (Country)",
     images: getImages({

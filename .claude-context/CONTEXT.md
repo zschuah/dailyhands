@@ -13,7 +13,7 @@ signs.
 
 Delivered in four phases:
 
-- **Phase 1 — tagging only**: add lesson labels to all 917 entries (data, type,
+- **Phase 1 — tagging only**: add lesson labels to all 922 entries (data, type,
   batch tooling, validation). No user-facing change.
 - **Phase 2 — homepage Terrain**: a Hairline isometric Terrain on the homepage,
   one pillar per lesson (32 pillars, including `L1L99`, `L2L99`, `L3L99` as a
@@ -81,7 +81,7 @@ metadata (`place`, `animal`, …).
      entries).
   3. **Same-recording alias** of a tagged entry → inherits that entry's lesson
      (13 further entries; `Cloud` already falls under rule 2).
-  4. **Everything else** → manually assigned L1/L2/L3 as `LxL99` (319 entries).
+  4. **Everything else** → manually assigned L1/L2/L3 as `LxL99` (324 entries).
 - `LxL99` sorts **after that level's 11 lessons, before the next level**
   (L1L3…L1L11 → L1L99 → L2L1… → L3L99). This means the curriculum has
   off-curriculum bands of 165 / 81 / 73 signs after Levels 1, 2 and 3.
@@ -92,18 +92,20 @@ metadata (`place`, `animal`, …).
 
 #### Current totals (verified)
 
-- 917 entries total, 0 missing a lesson.
-- 576 exact CSV matches + 9 spelling/plural variants + 13 aliases + 319 manual
-  = 917.
+- 922 entries total, 0 missing a lesson. (5 signs added 2026-12-16: `Appoint`
+  → L1L99; `Branch (Noun)`, `Branch (Verb)`, `Chase (Noun)`, `Chase (Verb)` →
+  L3L99.)
+- 576 exact CSV matches + 9 spelling/plural variants + 13 aliases + 324 manual
+  = 922.
 - Per lesson: L1L3 21, L1L4 19, L1L5 11, L1L6 16, L1L7 13, L1L8 17, L1L9 24,
-  L1L10 22, L1L11 32, L1L99 165; L2L1 24, L2L2 18, L2L3 13, L2L4 22, L2L5 29,
+  L1L10 22, L1L11 32, L1L99 166; L2L1 24, L2L2 18, L2L3 13, L2L4 22, L2L5 29,
   L2L6 18, L2L7 18, L2L8 18, L2L9 21, L2L10 20, L2L99 81; L3L1 21, L3L2 27,
   L3L3 26, L3L4 24, L3L5 14, L3L6 25, L3L7 22, L3L8 18, L3L9 21, L3L10 24,
-  L3L99 73.
+  L3L99 77.
 - Starter set (L1L3–L1L5): **51 entries**.
-- Learnable pool for the Bank counter: **916** (917 minus `At (Preposition)`,
+- Learnable pool for the Bank counter: **921** (922 minus `At (Preposition)`,
   a `PROBLEM_IDS` entry with placeholder images that can never be learned).
-- The full generated mapping (all 917 entries with `lesson` and how it was
+- The full generated mapping (all 922 entries with `lesson` and how it was
   derived: exact / variant / alias / manual) is in
   `.claude-context/lesson-map.json`.
 
@@ -141,11 +143,11 @@ Same-recording aliases (13, plus `Cloud` already above):
 | Long time ago | Ancient / Long ago | L3L6 |
 | Meaning (Noun) | Mean (Verb) | L1L7 |
 
-#### Manual assignments (319)
+#### Manual assignments (324)
 
-**L1L99 (165):**
+**L1L99 (166):**
 Able, About, Above, Ache, Across, Address, Afraid, Again, Ago, Ahead, All,
-Already, Alright, Angry, Another, Answer, Any, Area, Around, Ask,
+Already, Alright, Angry, Another, Answer, Any, Appoint, Area, Around, Ask,
 At (Preposition), Awake, Away, Back, Bad, Bake, Ball, Balloon, Banana,
 Beautiful, Because, Become, Begin, Behind, Belong, Below, Beside, Best, Better,
 Billion (Numeral), Bite, Boat, Body, Both, Bother, Bowl, Box (Noun), Bring,
@@ -175,12 +177,14 @@ Jealous, Jeans, Jelly, Job, Kill, Language, Lettuce, Lime, Magazine, Map,
 Mayonnaise, Measure, Microphone, Minus sign (Math), Mirror, Multiply (Math),
 Museum, Mustard
 
-**L3L99 (73):**
+**L3L99 (77):**
 Allergy (Food), Allergy (Medical), Ang Mo Kio (Place), Angel, Ant (Animal),
 April Fools' Day, Bear (Animal), Beaver (Animal), Bedok (Place), Bee (Animal),
-Bishan (Place), Boon Lay (Place), Braddell (Place), Bug (Animal),
+Bishan (Place), Boon Lay (Place), Braddell (Place), Branch (Noun),
+Branch (Verb), Bug (Animal),
 Bukit Batok (Place), Bukit Gombak (Place), Bull (Animal), Buona Vista (Place),
-Bush, Butterfly (Animal), Camel (Animal), Chick (Animal), Chinese Garden (Place),
+Bush, Butterfly (Animal), Camel (Animal), Chase (Noun), Chase (Verb),
+Chick (Animal), Chinese Garden (Place),
 Choa Chu Kang (Place), Clementi (Place), Cochlear Implant, Commonwealth (Place),
 Covid 19, Deafblind, Deer (Animal), Defecate, Degree Celsius,
 Dhoby Ghaut (Place), Drug, Duck (Animal), Duckling (Animal), Eagle (Animal),
@@ -195,7 +199,7 @@ Moon, Mountain, Mouse (Animal)
 
 ### Unlock model (Phase 4)
 
-- Unlocking is **per Bank entry** (917 independent units). Two entries sharing
+- Unlocking is **per Bank entry** (922 independent units). Two entries sharing
   an animation are independent; no family grouping and no session dedupe.
 - **Starter set is derived**, not stored: entries labelled L1L3, L1L4 or L1L5
   (51 today). It grows automatically as new L1L3–L1L5 entries enter the bank.
@@ -245,8 +249,8 @@ Moon, Mountain, Mouse (Animal)
   selected lesson, the session is just those. For a lesson whose entries are
   all already unlocked (starter L1L3–L1L5, finished lessons), Learn runs a
   **re-learn**: 5 random entries from that lesson; Tick/Cross changes nothing.
-  All 916 learnable entries unlocked → completion state ("You've unlocked
-  every learnable sign — 916 of 916") with a button back to the Bank; no
+  All 921 learnable entries unlocked → completion state ("You've unlocked
+  every learnable sign — 921 of 921") with a button back to the Bank; no
   Tick/Cross UI.
 - **Crossed signs** stay locked and remain eligible in later random draws (not
   guaranteed a slot); they never repeat within one session.
@@ -269,7 +273,7 @@ Moon, Mountain, Mouse (Animal)
   it.
 - Search and the letter scrubber still include locked signs.
 - Add an unlocked counter near the Bank header in addition to the existing
-  coverage progress: **X of 916 unlocked** (learnable pool; excludes the
+  coverage progress: **X of 921 unlocked** (learnable pool; excludes the
   problem ID so it can reach completion).
 
 ### Reset
@@ -310,5 +314,5 @@ Moon, Mountain, Mouse (Animal)
 
 - Supabase `signs` table schema was not inspected; choose strip vs. column at
   plan time.
-- No review editor for the 319 manual assignments: the agreed mapping is in
+- No review editor for the 324 manual assignments: the agreed mapping is in
   this doc and `lesson-map.json`; Phase 1 applies it directly.

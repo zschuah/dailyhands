@@ -7,22 +7,39 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(HERE, "../..");
 export const DEFAULT_SIGN_IMAGES = path.resolve(REPO_ROOT, "..", "sign-images");
 
-/** `m` → `letterM`; the only batch-id shape for letter work. */
-export function batchIdFromLetter(letter) {
+/** Local date as `YYMMDD`, e.g. 261216. */
+export function dateStamp(date = new Date()) {
+  const yy = String(date.getFullYear()).slice(-2);
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  const dd = String(date.getDate()).padStart(2, "0");
+  return `${yy}${mm}${dd}`;
+}
+
+/**
+ * Batch ids are stored with a `YYMMDD-` date prefix, e.g. `261216-letterM` or
+ * `261216-manual`. An id that already starts with the prefix is kept as is.
+ */
+export function withDateBatchId(id, date = new Date()) {
+  return /^\d{6}-/.test(id) ? id : `${dateStamp(date)}-${id}`;
+}
+
+/** `m` → `261216-letterM`; the only batch-id shape for letter work. */
+export function batchIdFromLetter(letter, date = new Date()) {
   const value = String(letter ?? "").trim();
   if (!/^[a-z]$/i.test(value)) {
     throw new Error(`--letter must be a single letter, got "${letter}"`);
   }
-  return `letter${value.toUpperCase()}`;
+  return withDateBatchId(`letter${value.toUpperCase()}`, date);
 }
 
 /**
- * `--batch` is an explicit label (e.g. `letterM2`, `manual`); `--letter` is
- * shorthand for the standard id. A batch id is never guessed from file
- * contents.
+ * `--batch` is an explicit label (e.g. `letterM2`, `manual`, or the full dated
+ * id `261216-letterM`); `--letter` is shorthand for the standard id. Both get
+ * today's `YYMMDD-` prefix unless the id already carries one. A batch id is
+ * never guessed from file contents.
  */
 export function resolveBatchId({ batch, letter }) {
-  if (batch) return batch;
+  if (batch) return withDateBatchId(batch);
   if (letter) return batchIdFromLetter(letter);
   return null;
 }

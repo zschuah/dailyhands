@@ -404,6 +404,16 @@ export const letterA: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Apple",
   },
   {
+    id: generateId("Appoint"),
+    name: "Appoint",
+    images: getImages({
+      name: "appoint",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Appoint",
+  },
+  {
     id: generateId("Appointment"),
     name: "Appointment",
     images: getImages({ name: "appointment", formatStatic: "png" }),

@@ -216,7 +216,7 @@ function main() {
     return;
   }
 
-  const letterMatch = batchId.match(/^letter([a-z])/i);
+  const letterMatch = batchId.match(/^(?:\d{6}-)?letter([a-z])/i);
   if (letterMatch && !options.allowOutsideLetter) {
     const letter = letterMatch[1].toLowerCase();
     const outside = entries.filter(

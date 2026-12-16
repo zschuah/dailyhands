@@ -1,5 +1,6 @@
 import fs from "node:fs";
 
+import { batchIdFromLetter } from "./batch.mjs";
 import { loadEntries } from "./data.mjs";
 import {
   INDEX_URL,
@@ -105,6 +106,6 @@ export function computeFrontier({
   };
 }
 
-/** Human-readable letter label for a frontier letter (`m` → `letterM`). */
-export const letterBatchId = (letter) =>
-  `letter${String(letter).toUpperCase()}`;
+/** Batch id for a frontier letter (`m` → `261216-letterM`, dated today). */
+export const letterBatchId = (letter, date = new Date()) =>
+  batchIdFromLetter(letter, date);

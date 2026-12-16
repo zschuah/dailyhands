@@ -27,8 +27,9 @@ by a **Batch id**.
 _Avoid_: phase, job
 
 **Batch id**:
-The label of a **Batch**: `letterM`, `letterN`, `letterM2` for a re-run, or
-`manual` for a batch with no single letter.
+The label of a **Batch**, prefixed with the date it was started as `YYMMDD-`:
+`261216-letterM`, `261216-letterM2` for a re-run, or `261216-manual` for a
+batch with no single letter.
 _Avoid_: folder name, session
 
 **Letter batch**:

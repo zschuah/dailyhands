@@ -7,7 +7,7 @@ human gates, a few manual release steps.
 
 - **Coverage** — the site words the bank reaches, from `Able` up to the last
   covered word. It should always be one contiguous prefix; the index lists
-  1,577 unique words and the goal is full parity.
+  1,582 unique words and the goal is full parity.
 - **Frontier** — the last site word the bank reaches. Derived from the stored
   `link` params in `app/data` on every run — never keep a range constant in
   code.
@@ -15,8 +15,11 @@ human gates, a few manual release steps.
   the pool a batch draws from.
 - **Missing Word** — a site word inside coverage with no entry. That is a bug,
   not planned work; the check should always report zero.
-- **Batch** — one extension run: `letterM`, then `letterN`, … A re-run uses
-  `letterM2`; a batch not scoped to one letter uses `manual`.
+- **Batch** — one extension run: `letterM`, then `letterN`, … Each batch record
+  is stored with the date it started as a `YYMMDD-` prefix: `261216-letterM`,
+  `261216-letterN`, `261216-manual`. A re-run uses `261216-letterM2`; a batch
+  not scoped to one letter uses `<YYMMDD>-manual`. `--letter` and bare
+  `--batch` shorthands get today's prefix automatically.
 - **Letter batch** — a batch that adds every remaining word of the next letter.
 - **Insertion** — a reviewed remaining word: chosen name, base, tags and
   variant, ready to become an entry.
@@ -62,7 +65,8 @@ skill wraps this.
 
 ## 2. Run a batch
 
-The next batch is the next letter after the frontier. For `letterM`:
+The next batch is the next letter after the frontier. For `letterM` on 16 Dec
+2026 (batch id `261216-letterM`):
 
 ```bash
 npm run signs:check -- --letter M          # 1. remaining words (fetches each word page)
@@ -71,19 +75,19 @@ npm run signs:edit -- --letter M           # 3. build the review editor
 ```
 
 **Human gate — variant/naming review.** Open
-`sign-images/batches/letterM/editor.html` in Chrome. Mark every card reviewed,
-choose a variant where there is more than one, set names/base/tags, then
-**Export**. The browser saves `letterM-insertions.json` to **Downloads**; move
-it to `sign-images/batches/letterM/insertions.json`.
+`sign-images/batches/261216-letterM/editor.html` in Chrome. Mark every card
+reviewed, choose a variant where there is more than one, set names/base/tags,
+then **Export**. The browser saves `261216-letterM-insertions.json` to
+**Downloads**; move it to `sign-images/batches/261216-letterM/insertions.json`.
 
 ```bash
 npm run signs:build -- --letter M          # 4. upload set + quality page
 ```
 
 **Human gate — quality review.** Open
-`sign-images/batches/letterM/quality-review.html`. Compare source GIF vs output
-for every flagged/largest card. Per-base quality/width overrides go in
-`sign-images/batches/letterM/overrides.json`, then re-run build.
+`sign-images/batches/261216-letterM/quality-review.html`. Compare source GIF vs
+output for every flagged/largest card. Per-base quality/width overrides go in
+`sign-images/batches/261216-letterM/overrides.json`, then re-run build.
 
 ```bash
 npm run signs:insert -- --letter M         # 5. write app/data/letterM.ts
@@ -97,11 +101,12 @@ It prints the `PROBLEM_IDS` / `EXCLUDED_IDS` lines to add to
 
 ### A letter-less insertion
 
-Put the reviewed JSON in `sign-images/batches/manual/insertions.json` (with the
-build manifest beside it) and run:
+Put the reviewed JSON in `sign-images/batches/<YYMMDD>-manual/insertions.json`
+(with the build manifest beside it; pass the full dated id to address an older
+batch) and run:
 
 ```bash
-npm run signs:insert -- --batch manual
+npm run signs:insert -- --batch manual     # today's date prefix is added
 ```
 
 Entries still route to `letter<FirstLetter>.ts` by display name. A payload whose

@@ -10,11 +10,7 @@ import NavbarIsland from "~/components/NavbarIsland";
 import { useSSRLocalStorage } from "~/hooks/useSSRLocalStorage";
 import { IS_DEV } from "~/utils/constants";
 import { createMeta } from "~/utils/meta";
-import {
-  AVAILABLE_LETTERS,
-  AVAILABLE_TAGS,
-  RAW_LIST,
-} from "~/utils/signList";
+import { AVAILABLE_LETTERS, AVAILABLE_TAGS, RAW_LIST } from "~/utils/signList";
 import type { Route } from "./+types/bank";
 
 export function meta({}: Route.MetaArgs) {
@@ -55,7 +51,7 @@ export default function Bank() {
 
   const BANK_LIST = RAW_LIST;
   const CURRENT_SIGNS = BANK_LIST.length;
-  const TOTAL_SIGNS = 1578;
+  const TOTAL_SIGNS = 1583;
   const PERCENT_TEXT = `(${Math.round((CURRENT_SIGNS / TOTAL_SIGNS) * 100)}%)`;
 
   const [inputValue, setInputValue] = useState("");

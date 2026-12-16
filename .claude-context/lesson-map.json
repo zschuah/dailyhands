@@ -350,6 +350,13 @@
     "file": "letterA.ts"
   },
   {
+    "name": "Appoint",
+    "id": "Appoint",
+    "lesson": "L1L99",
+    "via": "manual",
+    "file": "letterA.ts"
+  },
+  {
     "name": "Appointment",
     "id": "Appointment",
     "lesson": "L1L10",
@@ -1176,6 +1183,20 @@
     "file": "letterB.ts"
   },
   {
+    "name": "Branch (Noun)",
+    "id": "Branch (Noun)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
+    "name": "Branch (Verb)",
+    "id": "Branch (Verb)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterB.ts"
+  },
+  {
     "name": "Brazil (Country)",
     "id": "Brazil (Country)",
     "lesson": "L3L10",
@@ -1677,6 +1698,20 @@
     "id": "Change (Verb)",
     "lesson": "L3L4",
     "via": "exact",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chase (Noun)",
+    "id": "Chase (Noun)",
+    "lesson": "L3L99",
+    "via": "manual",
+    "file": "letterC.ts"
+  },
+  {
+    "name": "Chase (Verb)",
+    "id": "Chase (Verb)",
+    "lesson": "L3L99",
+    "via": "manual",
     "file": "letterC.ts"
   },
   {
@@ -2415,15 +2450,15 @@
     "file": "letterD.ts"
   },
   {
-    "name": "Date (Love)",
-    "id": "Date (Love)",
+    "name": "Date (Fruit)",
+    "id": "Date (Fruit)",
     "lesson": "L2L1",
     "via": "exact",
     "file": "letterD.ts"
   },
   {
-    "name": "Date (Fruit)",
-    "id": "Date (Fruit)",
+    "name": "Date (Love)",
+    "id": "Date (Love)",
     "lesson": "L2L1",
     "via": "exact",
     "file": "letterD.ts"
@@ -5936,6 +5971,13 @@
     "file": "letterM.ts"
   },
   {
+    "name": "Marina Bay Sands (Place)",
+    "id": "Marina Bay Sands (Place)",
+    "lesson": "L1L10",
+    "via": "exact",
+    "file": "letterM.ts"
+  },
+  {
     "name": "Marina South Pier (Place)",
     "id": "Marina South Pier (Place)",
     "lesson": "L3L99",
@@ -6003,13 +6045,6 @@
     "id": "Mayonnaise",
     "lesson": "L2L99",
     "via": "manual",
-    "file": "letterM.ts"
-  },
-  {
-    "name": "Marina Bay Sands (Place)",
-    "id": "Marina Bay Sands (Place)",
-    "lesson": "L1L10",
-    "via": "exact",
     "file": "letterM.ts"
   },
   {

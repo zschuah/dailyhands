@@ -17,9 +17,12 @@ const PROBLEM_IDS = new Set<string>([
 const EXCLUDED_IDS = new Set([
   "ABLEAA", // Able            Can
   "ACTYZH", // Actress         Actor
+  "APPTYX", // Appoint         Appointment
   "ATQENB", // At sign         Asia
   "BELEXR", // Belief          Believe
+  "BRAOPG", // Branch (Verb)   Branch (Noun)
   "BUSCRE", // Business        Busy
+  "CHAEOL", // Chase (Noun)    Chase (Verb)
   "CINSPH", // Cinema          Movie
   "CLOLBI", // Cloudy          Cloud
   "CONLLO", // Condominium     Condo

@@ -295,6 +295,26 @@ export const letterC: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Change%20(Verb)",
   },
   {
+    id: generateId("Chase (Noun)"),
+    name: "Chase (Noun)",
+    images: getImages({
+      name: "chase_noun",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Chase%20(Noun)",
+  },
+  {
+    id: generateId("Chase (Verb)"),
+    name: "Chase (Verb)",
+    images: getImages({
+      name: "chase",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Chase%20(Verb)",
+  },
+  {
     id: generateId("Chauffeur (Job)"),
     name: "Chauffeur (Job)",
     images: getImages({ name: "chauffeur", formatStatic: "png" }),
