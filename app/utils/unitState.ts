@@ -165,3 +165,31 @@ export function getUnitStates(
     };
   });
 }
+
+/**
+ * Draw the words for a Unit's Learn session (and Belt preview): up to 5
+ * distinct learnable entries, alphabetically sorted. In-progress Units draw
+ * from their locked entries; when none are locked (completed Unit, re-learn)
+ * draw from all learnable entries. `learnedIds` is empty in Phase 3 and filled
+ * by Phase 4.
+ */
+export function pickSessionEntries(
+  unit: UnitState,
+  learnedIds: ReadonlySet<string> = new Set(),
+  random: () => number = Math.random,
+): SignProps[] {
+  const learnable = unit.entries.filter((sign) => LEARNABLE_IDS.has(sign.id));
+  const locked = learnable.filter(
+    (sign) =>
+      !(STARTER_UNITS.has(unit.unit) || learnedIds.has(sign.id)),
+  );
+  const pool = locked.length > 0 ? locked : learnable;
+  const copy = pool.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy
+    .slice(0, Math.min(5, copy.length))
+    .sort((a, b) => compareNames(a.name, b.name));
+}

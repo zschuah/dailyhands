@@ -46,7 +46,7 @@ const falloff = (u) =>
       : u <= 1 ? 0.3125 - ((u - 0.417) / 0.583) * 0.2185
         : 0.094;
 
-function mount({ stage, svg, read, pillars = DEFAULT_PILLARS, onSelect, frame }, value) {
+function mount({ stage, svg, read, pillars = DEFAULT_PILLARS, onSelect, frame, selected }, value) {
   const bag = disposer();
   const C = Cam(45, 0.5, 2.75);
   fit(C, [[-MARGIN, -MARGIN, -PB], [EXT + MARGIN, DEPTH + MARGIN, -PB],
@@ -77,6 +77,10 @@ function mount({ stage, svg, read, pillars = DEFAULT_PILLARS, onSelect, frame },
   const byCell = new Map(cols.map((c) => [`${c.p.col},${c.p.row}`, c]));
   const currentCol = cols.find((c) => c.p.current) ?? null;
   let selectedCol = currentCol;
+  if (selected) {
+    const match = cols.find((c) => c.p.label === selected);
+    if (match) selectedCol = match;
+  }
   if (onSelect && selectedCol) onSelect(selectedCol.p.label);
 
   // The 3 × 3 mark rides the hovered pillar, or the selected one, painted

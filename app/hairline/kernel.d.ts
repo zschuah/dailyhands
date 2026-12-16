@@ -39,7 +39,12 @@ export interface HLKernel {
   fit: (C: Camera, points: [number, number, number][], cx: number, cy: number) => void;
   flatDot: (parent: Element, C: Camera, r: number, cls: string) => SVGElement;
   hull: (points: Pt[]) => Pt[];
+  open: (points: Pt[]) => string;
   place: (el: Element, point: Pt) => void;
+  poly: (points: Pt[]) => string;
+  rad: (deg: number) => number;
+  rrect: (u0: number, v0: number, u1: number, v1: number, r: number, n?: number) => Ring;
+  seg: (a: Pt, b: Pt) => string;
   inject: (root: Document | DocumentFragment | ShadowRoot) => void;
   mk: (tag: string, attrs: Record<string, string | number> | null, parent?: Element) => SVGElement;
   pointer: (stage: Element, handlers: PointerHandlers) => () => void;

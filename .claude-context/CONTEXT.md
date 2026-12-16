@@ -84,28 +84,46 @@ Delivered in four phases:
     does not jump). All 36 Units remain selectable, including locked ones. The
     figure still writes hovered Unit label / `rest` to `read.textContent`
     internally for the standalone Hairline bench.
-- **Phase 3 — Belt**: *(to revisit: clicking a pillar now selects its Unit and
-  the footer button shows its label; later phases adopt Units where
-  user-facing)* the original plan had clicking a pillar make the Terrain
-  disappear and a Hairline Belt appear showing that lesson's words; a Learn
-  button below it (disabled for locked lessons). Clicking a locked pillar
-  still previews its Belt.
-  - **Placement**: the Terrain replaces the "Welcome! Welcome!" wave card in
-    the homepage hero section; CardTrio stays in the section below.
-  - **Belt contents**: every Bank entry of the selected lesson, verbatim names
-    (including parentheticals), ordered alphabetically by name and looping
-    continuously. An envelope drops onto a tray for each word; the tray stack
-    is capped at 5 and the oldest slides out of view as a new one lands.
-  - **Word display**: no text inside the SVG (Hairline rule 10). An HTML label
-    above the tray shows the word of the envelope that just landed: it fades
-    in as the envelope drops and drifts up and fades out again. Hovering slows
-    the belt (as in the stock belt figure).
-  - **Returning**: a "Back" / "All lessons" HTML button above the Belt (plus
-    Escape) swaps the Belt back to the Terrain.
-  - **Learn button**: every unlocked pillar (starter Units 1–2 / L1L3–L1L4,
-    plus the current Unit) has an enabled Learn button. Pressing
-    it goes to `/learn` with the selected lesson as the session scope. Locked
-    pillars show their Belt with the Learn button disabled.
+- **Phase 3 — Belt**: clicking `Learn Unit N` in the Terrain footer opens the
+  **Belt** for the selected available Unit (pillars still only select; locked
+  Units have a disabled footer button and cannot open a Belt).
+  - **Placement**: inside the same white Terrain card (`w-[min(88vw,520px)]`),
+    same 8/5 stage frame (`viewBox="0 35 400 250"`, inline `aspectRatio: 8 / 5`);
+    the Terrain footer is hidden while the Belt shows. Header above stage:
+    centred `Unit N` heading. Below stage: a centred row with `Back` button on
+    the left in `btn btn-secondary` and `Start` button on the right in
+    `btn btn-primary` (Start enabled placeholder; Phase 4 wires it to `/learn`
+    with this Unit as session scope). `Back` or Escape returns to Terrain with
+    the selected Unit preserved (Terrain remount restores it).
+  - **Belt contents & motion** (modeled on Hairline’s `resend-belt`): a rounded
+    block sits on the left with a raised envelope-stamp relief (bright at
+    rest); a slot at its front feeds a belt with moving slats toward an open
+    tray (near walls/lip drawn over the contents) on the right. Opening the
+    Belt draws the Learn-session subset via `pickSessionEntries`: up to 5
+    distinct learnable entries (`SIGN_LIST`, excludes `PROBLEM_IDS`) — locked
+    entries of an in-progress Unit, or all learnable entries for re-learn on a
+    completed Unit, fewer if fewer eligible — sorted alphabetically by
+    verbatim display name (parentheticals included) and stored so Phase 4’s
+    `Start` reuses the same subset/order; `Back` → reopen draws a new subset.
+    Those envelopes are sent one pass in that order as blank envelopes with
+    flap seam. **Auto-start**:
+    opening the Belt starts the belt immediately without pointer input;
+    envelopes emerge from under the block, ride to the end and hop over the
+    tray rim into a jittered/settling pile (newest on top, max 5; on the 6th
+    arrival the oldest is removed). After the last envelope lands the figure
+    settles and stops; no auto-replay; reopening starts from the first word.
+    Pointer hover only switches the bright highlight between the block stamp
+    and the newest riding envelope; it does not pause or run the belt. No
+    word-count read-out; plays normally under reduced motion. Speed slider
+    range 30/45/60 (default 45).
+  - **Word display**: no text inside the SVG (Hairline rule 10). A
+    pointer-events-none HTML overlay inside the Belt stage above the tray
+    shows the just-landed word verbatim; it fades in on landing, holds, drifts
+    up and fades out; long words wrap within a max width.
+  - **Figure**: `app/hairline/belt.js` (Hairline ES module beside `terrain.js`,
+    typed by `belt.d.ts`), validated standalone via `/hairline-create`; app
+    crop window `y 35–285` respected so nothing clips. Terrain figure accepts
+    an initial `selected` label on remount.
 - **Phase 4 — locking and Learn**: starter set, learned storage, Learn route,
   Bank lock treatment, filtered game pools, reset control.
 
@@ -279,9 +297,9 @@ Moon, Mountain, Mouse (Animal)
 
 ### Learn mode
 
-- `/learn` is reachable only via a selected pillar's Belt: the lesson is
-  passed in React Router location state (`navigate("/learn", { state: { lesson
-  } })`), so the URL stays plain `/learn` with no query or path param. Refresh
+- `/learn` is reachable only via a selected Unit's Belt (`Start`): the Unit
+  and its pre-drawn ≤5-word session subset are passed in React Router location
+  state, so the URL stays plain `/learn` with no query or path param. Refresh
   or hand-typed `/learn` has no state and redirects home (ticks already saved
   are unaffected). NavbarMenu gains no Learn item (Home already lands on the
   Terrain).
@@ -299,21 +317,21 @@ Moon, Mountain, Mouse (Animal)
   batched at session end. Because the hook loads `localStorage` ~10 ms after
   mount, `/learn` waits for the learned set to be ready before drawing the
   queue.
-- **Session**: 5 distinct locked entries chosen at random from the selected
-  lesson only. No top-up from following lessons — if fewer than 5 remain in the
-  selected lesson, the session is just those. For a lesson whose entries are
-  all already unlocked (starter Units 1–2 / L1L3–L1L4, completed Units), Learn runs a
-  **re-learn**: 5 random entries from that lesson; Tick/Cross changes nothing.
-  All 921 learnable entries unlocked → completion state ("You've unlocked
-  every learnable sign — 921 of 921") with a button back to the Bank; no
-  Tick/Cross UI.
+- **Session**: the ≤5-word subset drawn when the selected Unit’s Belt opened
+  (see Phase 3): 5 random locked learnable entries of that Unit, or all of
+  them if 1–4 remain; no top-up from another Unit. For a completed Unit,
+  **re-learn**: 5 random learnable entries from it (fewer if fewer exist);
+  Tick/Cross changes nothing. `Start` launches `/learn` with that same subset
+  in its alphabetical order. All 921 learnable entries unlocked → completion
+  state ("You've unlocked every learnable sign — 921 of 921") with a button
+  back to the Bank; no Tick/Cross UI.
 - **Crossed signs** stay locked and remain eligible in later random draws (not
   guaranteed a slot); they never repeat within one session.
 - After 5 entries: learning sessions show a summary ("X learned, Y to revisit")
   with **Learn 5 more**; re-learn sessions show a neutral summary ("Practice
   complete") with **Practise 5 more**. Pressing the 5-more button always
-  checks the selected lesson first: if it still has locked entries, draw 5
-  random from them; otherwise move on to the earliest lesson that still has
+  checks the selected Unit first: if it still has locked entries, draw up to 5
+  random from them; otherwise move on to the earliest Unit that still has
   locked entries (the current learning frontier).
 - **No score change** in Learn.
 

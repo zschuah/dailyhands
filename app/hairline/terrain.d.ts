@@ -31,6 +31,7 @@ export type TerrainFigure = {
       read: TerrainRead;
       pillars?: PillarSpec[];
       frame?: { top: number; height: number };
+      selected?: string;
       onSelect?: (lesson: string) => void;
     },
     value: number,

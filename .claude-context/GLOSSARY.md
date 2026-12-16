@@ -131,6 +131,13 @@ _Avoid_: finished lesson, done
 The earliest Unit in Terrain order that still has locked entries.
 _Avoid_: active lesson, next lesson
 
+**Belt**:
+The one-pass word-preview view for a Unit: a block sends the Unit’s learnable
+words one at a time as blank envelopes along a belt into a tray of five, runs
+once automatically on opening, then rests until the viewer goes back to the
+Terrain.
+_Avoid_: lesson belt, filmstrip
+
 **Starter set**:
 The bank entries every user has unlocked from the start: those labelled
 `L1L3` and `L1L4` (Units 1–2). Derived from the lesson labels, not stored per
@@ -149,7 +156,8 @@ still locked or unlocked on its own.
 _Avoid_: available, open
 
 **Learn session**:
-A run of five locked entries drawn at random from the earliest lesson that
-still has locked entries (topped up from later lessons if needed). Ticking an
-entry unlocks it; crossing leaves it locked.
+A run of up to five words drawn when a Unit’s Belt opens: five random locked
+learnable entries of that Unit (or all of them if fewer remain), or five
+random learnable entries for re-learn on a completed Unit. The Belt previews
+the same subset; ticking an entry unlocks it and crossing leaves it locked.
 _Avoid_: lesson, round
