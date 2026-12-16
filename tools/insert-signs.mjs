@@ -6,6 +6,7 @@ import {
   DEFAULT_SIGN_IMAGES,
   REPO_ROOT,
   batchPaths,
+  clearDir,
   resolveBatchId,
 } from "./lib/batch.mjs";
 import { loadEntries } from "./lib/data.mjs";
@@ -169,6 +170,62 @@ function ensureExport(file) {
   return true;
 }
 
+/**
+ * Replace `batches-preview/` with the chosen own entries' source GIF and Step 1
+ * still, renamed to lowercase base names (`<base>.gif`, `<base>_1.<ext>`), so
+ * the folder is ready to move into the raw archive. Aliases and unchosen
+ * variants are dropped. Skips quietly if the preview folder is already gone.
+ */
+function stageRawPreviewFiles({ entries, paths, log = console.log }) {
+  const own = entries.filter((entry) => entry.kind === "own");
+  if (!own.length || !fs.existsSync(paths.previewDir)) return;
+
+  const previewManifestPath = path.join(paths.recordsDir, "preview-manifest.json");
+  const previewManifest = fs.existsSync(previewManifestPath)
+    ? JSON.parse(fs.readFileSync(previewManifestPath, "utf8"))
+    : { variants: {} };
+
+  const files = [];
+  for (const entry of own) {
+    const preview = previewManifest.variants?.[entry.variant] || {};
+    const gifFile = preview.gifFile || entry.gifFile;
+    const gifStem = path.basename(gifFile, path.extname(gifFile));
+    const stillExt = preview.stillExt || entry.formatStatic;
+    const stillFile = preview.stillFile || `${gifStem}_1.${stillExt}`;
+    const gifSrc = path.join(paths.previewDir, gifFile);
+    const stillSrc = path.join(paths.previewDir, stillFile);
+    if (!fs.existsSync(gifSrc) || !fs.existsSync(stillSrc)) {
+      log(
+        `Raw preview: skipped (source missing for ${entry.name}: ${gifFile} / ${stillFile})`,
+      );
+      return;
+    }
+    files.push({
+      gifSrc,
+      gifName: `${entry.base}.gif`,
+      stillSrc,
+      stillName: `${entry.base}_1.${stillExt}`,
+    });
+  }
+
+  const tempDir = path.join(path.dirname(paths.previewDir), ".preview-tidy-tmp");
+  fs.rmSync(tempDir, { recursive: true, force: true });
+  fs.mkdirSync(tempDir, { recursive: true });
+  for (const file of files) {
+    fs.copyFileSync(file.gifSrc, path.join(tempDir, file.gifName));
+    fs.copyFileSync(file.stillSrc, path.join(tempDir, file.stillName));
+  }
+  const removed = clearDir(paths.previewDir);
+  for (const name of fs.readdirSync(tempDir)) {
+    fs.copyFileSync(path.join(tempDir, name), path.join(paths.previewDir, name));
+  }
+  fs.rmSync(tempDir, { recursive: true, force: true });
+  log(
+    `Raw preview: ${files.length} own entr${files.length === 1 ? "y" : "ies"} staged as ` +
+      `${files.map((file) => file.gifName).join(", ")} (removed ${removed} other file(s))`,
+  );
+}
+
 function main() {
   const options = parseArgs(process.argv.slice(2));
   const batchId = resolveBatchId(options);
@@ -290,6 +347,7 @@ function main() {
   }
 
   if (!options.dryRun) {
+    stageRawPreviewFiles({ entries, paths });
     const after = loadEntries(DATA_DIR);
     const params = new Set();
     for (const entry of after) {

@@ -33,7 +33,7 @@ Usage: node tools/edit-variants.mjs [options]
   --sign-images PATH   sign-images folder (default ../sign-images)
 
 Reads <sign-images>/batches/<id>/remaining-words.json and preview-manifest.json, then
-writes <sign-images>/batches/<id>/editor.html.`);
+writes <sign-images>/editor.html.`);
 }
 
 function parseArgs(argv) {
@@ -98,7 +98,8 @@ function main() {
   const paths = batchPaths(options.signImages, batchId);
   const remainingWordsPath = path.join(paths.recordsDir, "remaining-words.json");
   const manifestPath = path.join(paths.recordsDir, "preview-manifest.json");
-  const outputPath = path.join(paths.recordsDir, "editor.html");
+  const outputDir = path.dirname(paths.previewDir);
+  const outputPath = path.join(outputDir, "editor.html");
 
   for (const file of [remainingWordsPath, manifestPath, HASH_UMD, CLIENT]) {
     if (!fs.existsSync(file)) {
@@ -172,7 +173,7 @@ function main() {
 
   const payload = {
     batch: batchId,
-    previewBase: relativeUrl(paths.recordsDir, paths.previewDir),
+    previewBase: relativeUrl(outputDir, paths.previewDir),
     generatedAt: remainingWordsPayload.generatedAt,
     summary: {
       remainingWords: remainingWords.length,

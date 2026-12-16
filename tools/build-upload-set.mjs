@@ -9,7 +9,6 @@ import {
   REPO_ROOT,
   batchPaths,
   claimScratch,
-  relativeUrl,
   resolveBatchId,
 } from "./lib/batch.mjs";
 import { loadEntries } from "./lib/data.mjs";
@@ -66,7 +65,7 @@ const FLAG_COLUMNS = [
 ];
 
 function usage() {
-  console.log(`Sign bank — build the upload set and quality page
+  console.log(`Sign bank — build the upload set
 
 Usage: node tools/build-upload-set.mjs [options]
 
@@ -79,8 +78,8 @@ Usage: node tools/build-upload-set.mjs [options]
   --force              Re-encode even when an output already exists
 
 Reads <records>/insertions.json and preview-manifest.json. Writes
-<sign-images>/batches-upload/ plus manifest.csv, flags.csv and
-quality-review.html in the batch record.`);
+<sign-images>/batches-upload/ plus manifest.csv and flags.csv in the batch
+record.`);
 }
 
 function parseArgs(argv) {
@@ -278,149 +277,6 @@ async function buildOwn(entry, context) {
   };
 }
 
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function qualityPage({ batchId, rows, previewBase, uploadBase }) {
-  const own = rows.filter((row) => row.kind === "own");
-  const flagged = own
-    .filter((row) => row.status === "flagged" || row.status === "error")
-    .sort((a, b) => Number(b.output_bytes || 0) - Number(a.output_bytes || 0));
-  const largest = own
-    .filter((row) => !flagged.includes(row))
-    .sort((a, b) => Number(b.output_bytes || 0) - Number(a.output_bytes || 0))
-    .slice(0, 20);
-  const aliases = rows.filter((row) => row.kind === "alias");
-  const placeholders = rows.filter((row) => row.kind === "placeholder");
-
-  const totalGif = own.reduce((total, row) => total + Number(row.gif_bytes || 0), 0);
-  const totalOutput = own.reduce(
-    (total, row) => total + Number(row.output_bytes || 0),
-    0,
-  );
-  const generated = new Date().toISOString();
-
-  const card = (row) => {
-    const name = escapeHtml(row.name);
-    const base = escapeHtml(row.base);
-    const isGif = row.output_format === "gif";
-    const outputLabel = isGif ? "GIF (copy)" : "WebP";
-    const outputFile = `${base}.${row.output_format}`;
-    const flags = row.flags
-      ? `<span class="badge ${row.status === "error" ? "error" : ""}">${escapeHtml(row.flags)}</span>`
-      : "";
-    const meta = isGif
-      ? `GIF · ${formatBytes(row.output_bytes)}`
-      : `WebP · ${formatBytes(row.output_bytes)} · ratio ${escapeHtml(row.ratio || "-")} · q${escapeHtml(row.quality || "-")}`;
-    return `<article class="card">
-    <header>
-      <h3>${name}</h3>
-      <p class="meta">${base} · ${escapeHtml(row.variant || "-")} · width ${escapeHtml(row.width || "-")}</p>
-      ${flags}
-    </header>
-    <div class="compare">
-      <figure>
-        <img loading="lazy" decoding="async" alt="GIF ${name}"
-          src="${previewBase}/${escapeHtml(row.gif_file)}" data-src="${previewBase}/${escapeHtml(row.gif_file)}" />
-        <figcaption>GIF · ${formatBytes(row.gif_bytes)}</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" decoding="async" alt="${outputLabel} ${name}"
-          src="${uploadBase}/${outputFile}" data-src="${uploadBase}/${outputFile}" />
-        <figcaption>${meta}</figcaption>
-      </figure>
-    </div>
-    <p class="metrics">frames ${escapeHtml(row.src_pages || "-")} → ${escapeHtml(row.out_pages || "-")}
-      · ${escapeHtml(row.src_duration_ms || "-")} ms → ${escapeHtml(row.out_duration_ms || "-")} ms</p>
-    <button type="button" class="replay">Replay</button>
-  </article>`;
-  };
-
-  const aliasList = aliases
-    .map(
-      (row) =>
-        `<li><strong>${escapeHtml(row.name)}</strong> reuses <code>${escapeHtml(row.base)}</code> (${escapeHtml(row.alias_of)}) — no new assets</li>`,
-    )
-    .join("");
-  const placeholderList = placeholders
-    .map(
-      (row) =>
-        `<li><strong>${escapeHtml(row.name)}</strong> uses <code>not_found.gif</code> + <code>not_found_1.png</code> (uploaded with this set)</li>`,
-    )
-    .join("");
-
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${escapeHtml(batchId)} — quality review</title>
-<style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
-  body { margin: 0; padding: 24px; font: 14px/1.5 system-ui, "Segoe UI", sans-serif; background: #f6f6f4; color: #1b1b1a; }
-  h1 { margin: 0 0 4px; font-size: 22px; }
-  h2 { margin: 32px 0 12px; font-size: 18px; }
-  h3 { margin: 0; font-size: 15px; }
-  p { margin: 0; }
-  code { background: #f0f0ee; padding: 1px 5px; border-radius: 4px; }
-  .summary { color: #555; }
-  .summary strong { color: #1b1b1a; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
-  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px; }
-  .card header { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
-  .meta { color: #666; font-size: 12px; }
-  .badge { display: inline-block; width: fit-content; padding: 1px 8px; border-radius: 999px; background: #fff1d6; border: 1px solid #e8c37a; font-size: 12px; }
-  .badge.error { background: #ffe3e3; border-color: #e89090; }
-  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  figure { margin: 0; display: flex; flex-direction: column; gap: 4px; }
-  figure img { width: 100%; max-height: 240px; object-fit: contain; background: #f0f0ee; border-radius: 6px; }
-  figcaption { color: #555; font-size: 12px; font-variant-numeric: tabular-nums; }
-  .metrics { margin-top: 8px; color: #666; font-size: 12px; font-variant-numeric: tabular-nums; }
-  .replay { margin-top: 8px; padding: 4px 10px; border-radius: 6px; border: 1px solid #bbb; background: #fafafa; cursor: pointer; }
-  .replay:hover { background: #eee; }
-  .empty { color: #666; }
-  ul { margin: 0; padding-left: 20px; }
-  li { margin: 2px 0; }
-</style>
-</head>
-<body>
-  <h1>${escapeHtml(batchId)} — quality review</h1>
-  <p class="summary">Generated ${escapeHtml(generated)} · <strong>${own.length}</strong> asset entries
-    · source GIF ${formatBytes(totalGif)} → output ${formatBytes(totalOutput)}
-    · flags <strong>${flagged.length}</strong>
-    · <a href="manifest.csv">manifest.csv</a> · <a href="flags.csv">flags.csv</a></p>
-
-  <h2>Aliases and placeholder</h2>
-  <ul>${aliasList}${placeholderList}</ul>
-
-  <h2>Needs review (${flagged.length})</h2>
-  ${flagged.length ? `<div class="grid">${flagged.map(card).join("\n")}</div>` : '<p class="empty">No flagged rows.</p>'}
-
-  ${largest.length ? `<h2>Largest outputs (top ${largest.length})</h2><div class="grid">${largest.map(card).join("\n")}</div>` : ""}
-
-  <script>
-    document.querySelectorAll(".replay").forEach((button) => {
-      button.addEventListener("click", () => {
-        const card = button.closest(".card");
-        card.querySelectorAll("img[data-src]").forEach((img) => {
-          const src = img.dataset.src;
-          img.src = "";
-          setTimeout(() => { img.src = src; }, 40);
-        });
-      });
-    });
-  </script>
-</body>
-</html>
-`;
-}
-
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   const batchId = resolveBatchId(options);
@@ -573,18 +429,6 @@ async function main() {
   );
   writeCsv(flagsCsv, flagged, FLAG_COLUMNS);
 
-  const qualityPath = path.join(paths.recordsDir, "quality-review.html");
-  fs.writeFileSync(
-    qualityPath,
-    qualityPage({
-      batchId,
-      rows,
-      previewBase: relativeUrl(paths.recordsDir, paths.previewDir),
-      uploadBase: relativeUrl(paths.recordsDir, uploadDir),
-    }),
-    "utf8",
-  );
-
   const files = fs.readdirSync(uploadDir);
   const empty = files.filter(
     (file) => fs.statSync(path.join(uploadDir, file)).size === 0,
@@ -601,7 +445,6 @@ async function main() {
   console.log(`  gif total: ${formatBytes(totalGif)} → ${formatBytes(totalOutput)}`);
   console.log(`  manifest:  ${manifestCsv}`);
   console.log(`  flags:     ${flagsCsv}`);
-  console.log(`  quality:   ${qualityPath}`);
 
   process.exitCode = errors ? 1 : 0;
 }
