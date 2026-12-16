@@ -11,6 +11,7 @@ import {
 } from "./lib/batch.mjs";
 import { loadEntries } from "./lib/data.mjs";
 import { resolveEntries } from "./lib/entries.mjs";
+import { isValidLesson, normaliseLesson } from "./lib/lessons.mjs";
 import { teeConsole } from "./lib/log.mjs";
 import { readCsv } from "./lib/manifest.mjs";
 
@@ -83,6 +84,7 @@ function renderEntry(entry) {
   const lines = ["  {"];
   lines.push(`    id: generateId(${JSON.stringify(entry.name)}),`);
   lines.push(`    name: ${JSON.stringify(entry.name)},`);
+  lines.push(`    lesson: ${JSON.stringify(entry.lesson)},`);
 
   const properties = [
     `name: ${JSON.stringify(entry.base)}`,
@@ -269,6 +271,24 @@ function main() {
   if (problems.length) {
     console.error(`Cannot insert — ${problems.length} problem(s):`);
     for (const problem of problems) console.error(`  ${problem}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const lessonProblems = [];
+  for (const entry of entries) {
+    const lesson = normaliseLesson(entry.lesson);
+    if (!isValidLesson(lesson)) {
+      lessonProblems.push(
+        `${entry.name}: ${entry.lesson ? `invalid lesson "${entry.lesson}"` : "missing lesson"} (expected L1L3–L1L11, L2L1–L2L10, L3L1–L3L10, or LxL99)`,
+      );
+    } else {
+      entry.lesson = lesson;
+    }
+  }
+  if (lessonProblems.length) {
+    console.error(`Cannot insert — ${lessonProblems.length} lesson problem(s):`);
+    for (const problem of lessonProblems) console.error(`  ${problem}`);
     process.exitCode = 1;
     return;
   }

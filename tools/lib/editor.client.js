@@ -78,6 +78,14 @@
   });
 
   var TAGS = PAYLOAD.existing.tags;
+  var LESSONS = PAYLOAD.lessons || [];
+  var LESSON_SET = new Set(LESSONS);
+
+  function normaliseLesson(value) {
+    return String(value == null ? "" : value)
+      .trim()
+      .toUpperCase();
+  }
   var remainingWords = PAYLOAD.remainingWords
     .slice()
     .sort(function (a, b) {
@@ -99,6 +107,7 @@
       name: remainingWord.defaultName,
       base: remainingWord.defaultBase,
       baseTouched: false,
+      lesson: remainingWord.defaultLesson || "",
       tags: [],
       note: "",
       choice: "",
@@ -125,6 +134,9 @@
         if (!Array.isArray(base.tags)) base.tags = [];
         if (typeof base.name !== "string") base.name = remainingWord.defaultName;
         if (typeof base.base !== "string") base.base = remainingWord.defaultBase;
+        if (typeof base.lesson !== "string") {
+          base.lesson = remainingWord.defaultLesson || "";
+        }
       }
       cards[remainingWord.param] = base;
     });
@@ -197,6 +209,19 @@
         listErrors.push("Name duplicates an existing entry.");
       } else if ((nameCount.get(nameKey) || 0) > 1) {
         listErrors.push("Name is used by another card.");
+      }
+
+      var lesson = normaliseLesson(card.lesson);
+      if (!lesson) {
+        listErrors.push("Lesson is required (e.g. L1L3, or L1L99/L2L99/L3L99 for extra words).");
+      } else if (!LESSON_SET.has(lesson)) {
+        listErrors.push(
+          'Lesson "' +
+            card.lesson.trim() +
+            '" is not a valid lesson. Use one of: ' +
+            LESSONS.join(", ") +
+            ".",
+        );
       }
 
       if (!/^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(card.base)) {
@@ -392,6 +417,9 @@
       escapeHtml(card.base) +
       '"></label>' +
       '<button type="button" data-action="reset-base" title="Derive the base from the name">Reset</button>' +
+      '<label class="lesson-field">Lesson <input type="text" data-field="lesson" list="lesson-options" value="' +
+      escapeHtml(card.lesson) +
+      '" placeholder="L1L3" autocomplete="off"></label>' +
       "</div>" +
       variantsHtml(remainingWord) +
       tagsHtml(remainingWord) +
@@ -556,6 +584,8 @@
     } else if (field === "base") {
       card.base = event.target.value;
       card.baseTouched = true;
+    } else if (field === "lesson") {
+      card.lesson = event.target.value;
     } else if (field === "tags") {
       card.tags = parseTags(event.target.value);
       syncTags(article, card);
@@ -574,7 +604,15 @@
     var card = cards[article.dataset.param];
     var field = event.target.dataset.field;
 
-    if (field === "include") {
+    if (field === "lesson") {
+      var normalised = normaliseLesson(event.target.value);
+      if (normalised !== event.target.value) {
+        event.target.value = normalised;
+        card.lesson = normalised;
+        touch();
+      }
+      return;
+    } else if (field === "include") {
       card.include = event.target.checked;
     } else if (field === "reviewed") {
       card.reviewed = event.target.checked;
@@ -698,6 +736,7 @@
           name: state.name.trim(),
           base: state.base,
           id: generateId(state.name.trim()),
+          lesson: normaliseLesson(state.lesson),
           tags: state.tags.slice(),
           variant: variant,
           variantAuto: variantAuto,
@@ -816,6 +855,15 @@
   }
 
   // --- Boot ---------------------------------------------------------------
+
+  var datalist = document.createElement("datalist");
+  datalist.id = "lesson-options";
+  LESSONS.forEach(function (lesson) {
+    var option = document.createElement("option");
+    option.value = lesson;
+    datalist.appendChild(option);
+  });
+  document.body.appendChild(datalist);
 
   loadState();
   buildSections();

@@ -5,42 +5,49 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Ice"),
     name: "Ice",
+    lesson: "L3L9",
     images: getImages({ name: "ice", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Ice",
   },
   {
     id: generateId("Ice cream"),
     name: "Ice cream",
+    lesson: "L1L99",
     images: getImages({ name: "ice_cream", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Ice%20cream",
   },
   {
     id: generateId("Idea"),
     name: "Idea",
+    lesson: "L2L99",
     images: getImages({ name: "idea", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Idea",
   },
   {
     id: generateId("If"),
     name: "If",
+    lesson: "L1L99",
     images: getImages({ name: "if", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=If",
   },
   {
     id: generateId("Immediate (Adj)"),
     name: "Immediate (Adj)",
+    lesson: "L1L4",
     images: getImages({ name: "immediate", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Immediate%20(Adjective)",
   },
   {
     id: generateId("Immediately (Adv)"),
     name: "Immediately (Adv)",
+    lesson: "L1L4",
     images: getImages({ name: "immediate", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Immediately%20(Adverb)",
   },
   {
     id: generateId("In"),
     name: "In",
+    lesson: "L1L99",
     images: getImages({
       name: "in",
       formatStatic: "jpg",
@@ -51,12 +58,14 @@ export const letterI: SignProps[] = [
   {
     id: generateId("In-law"),
     name: "In-law",
+    lesson: "L2L1",
     images: getImages({ name: "in_law", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=In-law",
   },
   {
     id: generateId("Incense"),
     name: "Incense",
+    lesson: "L3L8",
     images: getImages({
       name: "incense",
       formatStatic: "png",
@@ -67,18 +76,21 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Income"),
     name: "Income",
+    lesson: "L2L5",
     images: getImages({ name: "income", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Income",
   },
   {
     id: generateId("Increase"),
     name: "Increase",
+    lesson: "L2L5",
     images: getImages({ name: "increase", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Increase",
   },
   {
     id: generateId("Indian"),
     name: "Indian",
+    lesson: "L3L4",
     images: getImages({
       name: "indian",
       formatStatic: "png",
@@ -89,6 +101,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Indonesia (Country)"),
     name: "Indonesia (Country)",
+    lesson: "L1L11",
     images: getImages({ name: "indonesia", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Indonesia%20(Place)",
     tags: ["country"],
@@ -96,6 +109,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Infection"),
     name: "Infection",
+    lesson: "L3L2",
     images: getImages({
       name: "infection",
       formatStatic: "png",
@@ -106,6 +120,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Injection"),
     name: "Injection",
+    lesson: "L3L2",
     images: getImages({
       name: "injection",
       formatStatic: "png",
@@ -116,6 +131,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Innocent (Adj)"),
     name: "Innocent (Adj)",
+    lesson: "L3L6",
     images: getImages({
       name: "innocent",
       formatStatic: "png",
@@ -126,6 +142,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Innocent (Noun)"),
     name: "Innocent (Noun)",
+    lesson: "L3L6",
     images: getImages({
       name: "innocent",
       formatStatic: "png",
@@ -136,6 +153,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Insect (Animal)"),
     name: "Insect (Animal)",
+    lesson: "L3L99",
     images: getImages({
       name: "insect",
       formatStatic: "jpg",
@@ -147,12 +165,14 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Inspect"),
     name: "Inspect",
+    lesson: "L2L10",
     images: getImages({ name: "inspect", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Inspect",
   },
   {
     id: generateId("Inspector (Job)"),
     name: "Inspector (Job)",
+    lesson: "L2L10",
     images: getImages({ name: "inspector", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Inspector",
     tags: ["job"],
@@ -160,6 +180,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Instagram (Brand)"),
     name: "Instagram (Brand)",
+    lesson: "L2L99",
     images: getImages({ name: "instagram", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Instagram%20(Brand)",
     tags: ["brand"],
@@ -167,12 +188,14 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Instalment"),
     name: "Instalment",
+    lesson: "L1L8",
     images: getImages({ name: "instalment", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Instalment",
   },
   {
     id: generateId("Instructor (Job)"),
     name: "Instructor (Job)",
+    lesson: "L2L9",
     images: getImages({ name: "instructor", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Instructor",
     tags: ["job"],
@@ -180,42 +203,49 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Insurance"),
     name: "Insurance",
+    lesson: "L2L5",
     images: getImages({ name: "insurance", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Insurance",
   },
   {
     id: generateId("Intelligent"),
     name: "Intelligent",
+    lesson: "L2L99",
     images: getImages({ name: "intelligent", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Intelligent",
   },
   {
     id: generateId("Interact"),
     name: "Interact",
+    lesson: "L2L2",
     images: getImages({ name: "interact", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Interact",
   },
   {
     id: generateId("Interest (Bank)"),
     name: "Interest (Bank)",
+    lesson: "L1L8",
     images: getImages({ name: "interest_bank", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Interest%20(Noun)%20(Bank)",
   },
   {
     id: generateId("Interest (Passion)"),
     name: "Interest (Passion)",
+    lesson: "L1L8",
     images: getImages({ name: "interest_passion", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Interest%20(Passion)",
   },
   {
     id: generateId("Interesting"),
     name: "Interesting",
+    lesson: "L1L8",
     images: getImages({ name: "interesting", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Interesting",
   },
   {
     id: generateId("International"),
     name: "International",
+    lesson: "L3L6",
     images: getImages({
       name: "international",
       formatStatic: "png",
@@ -226,6 +256,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("International Week of Deaf People"),
     name: "International Week of Deaf People",
+    lesson: "L3L99",
     images: getImages({
       name: "iwdp",
       formatStatic: "png",
@@ -236,6 +267,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("International Week of the Deaf"),
     name: "International Week of the Deaf",
+    lesson: "L3L6",
     images: getImages({
       name: "iwd",
       formatStatic: "png",
@@ -246,18 +278,21 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Internet"),
     name: "Internet",
+    lesson: "L2L99",
     images: getImages({ name: "internet", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Internet",
   },
   {
     id: generateId("Interpret"),
     name: "Interpret",
+    lesson: "L2L99",
     images: getImages({ name: "interpret", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Interpret",
   },
   {
     id: generateId("Interpreter (Job)"),
     name: "Interpreter (Job)",
+    lesson: "L2L99",
     images: getImages({ name: "interpreter", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Interpreter",
     tags: ["job"],
@@ -265,18 +300,21 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Invest"),
     name: "Invest",
+    lesson: "L2L5",
     images: getImages({ name: "invest", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Invest",
   },
   {
     id: generateId("Investment"),
     name: "Investment",
+    lesson: "L2L5",
     images: getImages({ name: "invest", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Investment",
   },
   {
     id: generateId("Invite"),
     name: "Invite",
+    lesson: "L3L3",
     images: getImages({
       name: "invite",
       formatStatic: "png",
@@ -287,6 +325,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("ION (Place)"),
     name: "ION (Place)",
+    lesson: "L3L4",
     images: getImages({
       name: "ion_place",
       formatStatic: "png",
@@ -298,6 +337,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Ipoh (Place)"),
     name: "Ipoh (Place)",
+    lesson: "L1L11",
     images: getImages({ name: "ipoh", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Ipoh%20(Place)",
     tags: ["place"],
@@ -305,6 +345,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Ireland (Country)"),
     name: "Ireland (Country)",
+    lesson: "L3L10",
     images: getImages({
       name: "ireland",
       formatStatic: "jpg",
@@ -316,6 +357,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Italy (Country)"),
     name: "Italy (Country)",
+    lesson: "L3L10",
     images: getImages({
       name: "italy",
       formatStatic: "jpg",
@@ -327,6 +369,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Itchy"),
     name: "Itchy",
+    lesson: "L3L2",
     images: getImages({
       name: "itchy",
       formatStatic: "png",
@@ -337,6 +380,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("Item"),
     name: "Item",
+    lesson: "L3L8",
     images: getImages({
       name: "item",
       formatStatic: "png",

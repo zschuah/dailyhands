@@ -26,10 +26,11 @@ export function loadEntries(dataDir) {
           /getImages\(\{\s*name:\s*"([^"]+)"\s*,\s*formatStatic:\s*"([^"]+)"(?:\s*,\s*formatAnimated:\s*"([^"]+)")?\s*,?\s*\}\)/,
         ) || block.match(/getImages\("([^"]+)",\s*"([^"]+)"\)/);
       const link = (block.match(/link:\s*"([^"]+)"/) || [])[1] || "";
+      const lesson = (block.match(/lesson:\s*"([^"]+)"/) || [])[1] || "";
       if (!name || !images) continue;
 
       const [, base, fmt, animatedFmt = "gif"] = images;
-      entries.push({ file, name, base, fmt, animatedFmt, link });
+      entries.push({ file, name, base, fmt, animatedFmt, link, lesson });
     }
   }
 

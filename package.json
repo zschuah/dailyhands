@@ -8,6 +8,7 @@
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
     "signs:check": "node tools/check-signs.mjs",
+    "signs:lessons": "node tools/check-lessons.mjs",
     "signs:preview": "node tools/preview-signs.mjs",
     "signs:edit": "node tools/edit-variants.mjs",
     "signs:build": "node tools/build-upload-set.mjs",

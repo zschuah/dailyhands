@@ -5,6 +5,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Labour Day"),
     name: "Labour Day",
+    lesson: "L3L7",
     images: getImages({
       name: "labour_day",
       formatStatic: "png",
@@ -15,6 +16,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Lakeside (Place)"),
     name: "Lakeside (Place)",
+    lesson: "L3L99",
     images: getImages({ name: "lakeside", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lakeside%20(Place)",
     tags: ["place"],
@@ -22,6 +24,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Lamb (Animal)"),
     name: "Lamb (Animal)",
+    lesson: "L3L5",
     images: getImages({
       name: "lamb",
       formatStatic: "png",
@@ -33,12 +36,14 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Lamp"),
     name: "Lamp",
+    lesson: "L2L4",
     images: getImages({ name: "lamp", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lamp",
   },
   {
     id: generateId("Landslide"),
     name: "Landslide",
+    lesson: "L3L9",
     images: getImages({
       name: "landslide",
       formatStatic: "jpg",
@@ -49,12 +54,14 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Language"),
     name: "Language",
+    lesson: "L2L99",
     images: getImages({ name: "language", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Language",
   },
   {
     id: generateId("Lantern Festival"),
     name: "Lantern Festival",
+    lesson: "L3L5",
     images: getImages({
       name: "lantern_festival",
       formatStatic: "png",
@@ -65,6 +72,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Laos (Country)"),
     name: "Laos (Country)",
+    lesson: "L3L10",
     images: getImages({
       name: "laos",
       formatStatic: "jpg",
@@ -76,12 +84,14 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Large"),
     name: "Large",
+    lesson: "L1L99",
     images: getImages({ name: "large", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Large",
   },
   {
     id: generateId("Large Intestine"),
     name: "Large Intestine",
+    lesson: "L3L1",
     images: getImages({
       name: "large_intestine",
       formatStatic: "png",
@@ -92,24 +102,28 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Last"),
     name: "Last",
+    lesson: "L1L5",
     images: getImages({ name: "last", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Last",
   },
   {
     id: generateId("Late"),
     name: "Late",
+    lesson: "L1L3",
     images: getImages({ name: "late", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Late",
   },
   {
     id: generateId("Later"),
     name: "Later",
+    lesson: "L1L3",
     images: getImages({ name: "later", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Later",
   },
   {
     id: generateId("Lau Pa Sat (Place)"),
     name: "Lau Pa Sat (Place)",
+    lesson: "L3L4",
     images: getImages({
       name: "lau_pa_sat",
       formatStatic: "png",
@@ -121,6 +135,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Laugh"),
     name: "Laugh",
+    lesson: "L3L8",
     images: getImages({
       name: "laugh",
       formatStatic: "png",
@@ -131,6 +146,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Laughter"),
     name: "Laughter",
+    lesson: "L3L8",
     images: getImages({
       name: "laugh",
       formatStatic: "png",
@@ -141,6 +157,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Lavender (Place)"),
     name: "Lavender (Place)",
+    lesson: "L3L99",
     images: getImages({ name: "lavender_place", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lavender%20(Place)",
     tags: ["place"],
@@ -148,6 +165,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Law"),
     name: "Law",
+    lesson: "L3L99",
     images: getImages({
       name: "law",
       formatStatic: "jpg",
@@ -158,6 +176,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Lazy"),
     name: "Lazy",
+    lesson: "L1L99",
     images: getImages({
       name: "lazy",
       formatStatic: "jpg",
@@ -168,6 +187,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Lead (Verb)"),
     name: "Lead (Verb)",
+    lesson: "L3L4",
     images: getImages({
       name: "lead",
       formatStatic: "png",
@@ -178,18 +198,21 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Leaf"),
     name: "Leaf",
+    lesson: "L3L99",
     images: getImages({ name: "leaf", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Leaf",
   },
   {
     id: generateId("Learn"),
     name: "Learn",
+    lesson: "L1L3",
     images: getImages({ name: "learn", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Learn",
   },
   {
     id: generateId("Least"),
     name: "Least",
+    lesson: "L1L99",
     images: getImages({
       name: "least",
       formatStatic: "jpg",
@@ -200,12 +223,14 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Leave (Verb)"),
     name: "Leave (Verb)",
+    lesson: "L1L3",
     images: getImages({ name: "leave", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Leave%20(v)",
   },
   {
     id: generateId("Lecturer (Job)"),
     name: "Lecturer (Job)",
+    lesson: "L2L9",
     images: getImages({ name: "lecturer", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lecturer",
     tags: ["job"],
@@ -213,6 +238,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Leg"),
     name: "Leg",
+    lesson: "L1L99",
     images: getImages({
       name: "leg",
       formatStatic: "jpg",
@@ -223,12 +249,14 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Lemon"),
     name: "Lemon",
+    lesson: "L2L6",
     images: getImages({ name: "lemon", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lemon",
   },
   {
     id: generateId("Less"),
     name: "Less",
+    lesson: "L1L99",
     images: getImages({
       name: "less",
       formatStatic: "jpg",
@@ -239,6 +267,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Letter"),
     name: "Letter",
+    lesson: "L1L99",
     images: getImages({
       name: "letter",
       formatStatic: "jpg",
@@ -249,6 +278,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Lettuce"),
     name: "Lettuce",
+    lesson: "L2L99",
     images: getImages({
       name: "lettuce",
       formatStatic: "jpg",
@@ -259,54 +289,63 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Library"),
     name: "Library",
+    lesson: "L1L10",
     images: getImages({ name: "library", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Library",
   },
   {
     id: generateId("Lie"),
     name: "Lie",
+    lesson: "L1L99",
     images: getImages({ name: "lie", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lie",
   },
   {
     id: generateId("Light (Colour)"),
     name: "Light (Colour)",
+    lesson: "L1L6",
     images: getImages({ name: "clear_adj", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Light%20(Adjective-colour)",
   },
   {
     id: generateId("Light (Noun)"),
     name: "Light (Noun)",
+    lesson: "L1L6",
     images: getImages({ name: "light_noun", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Light%20(Noun)",
   },
   {
     id: generateId("Light (Object)"),
     name: "Light (Object)",
+    lesson: "L1L6",
     images: getImages({ name: "light_noun", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Light%20(object)",
   },
   {
     id: generateId("Lighting equipment"),
     name: "Lighting equipment",
+    lesson: "L2L10",
     images: getImages({ name: "lighting_equipment", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lighting%20equipment",
   },
   {
     id: generateId("Lightning"),
     name: "Lightning",
+    lesson: "L3L9",
     images: getImages({ name: "lightning", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lightning",
   },
   {
     id: generateId("Like"),
     name: "Like",
+    lesson: "L1L6",
     images: getImages({ name: "like", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Like",
   },
   {
     id: generateId("Lime"),
     name: "Lime",
+    lesson: "L2L99",
     images: getImages({
       name: "lime",
       formatStatic: "jpg",
@@ -317,6 +356,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Lion (Animal)"),
     name: "Lion (Animal)",
+    lesson: "L3L3",
     images: getImages({ name: "lion", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lion",
     tags: ["animal"],
@@ -324,6 +364,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Lion Dance"),
     name: "Lion Dance",
+    lesson: "L3L8",
     images: getImages({
       name: "lion_dance",
       formatStatic: "png",
@@ -334,6 +375,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Listen"),
     name: "Listen",
+    lesson: "L1L99",
     images: getImages({
       name: "listen",
       formatStatic: "jpg",
@@ -344,6 +386,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Little"),
     name: "Little",
+    lesson: "L1L99",
     images: getImages({
       name: "little",
       formatStatic: "jpg",
@@ -354,6 +397,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Little India (Place)"),
     name: "Little India (Place)",
+    lesson: "L2L7",
     images: getImages({ name: "little_india", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Little%20India%20(place)",
     tags: ["place"],
@@ -361,12 +405,14 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Live"),
     name: "Live",
+    lesson: "L1L99",
     images: getImages({ name: "live", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Live",
   },
   {
     id: generateId("Liver"),
     name: "Liver",
+    lesson: "L3L1",
     images: getImages({
       name: "liver",
       formatStatic: "png",
@@ -377,12 +423,14 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Living room"),
     name: "Living room",
+    lesson: "L2L4",
     images: getImages({ name: "living_room", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Living%20room",
   },
   {
     id: generateId("London (Place)"),
     name: "London (Place)",
+    lesson: "L3L10",
     images: getImages({
       name: "london",
       formatStatic: "jpg",
@@ -394,12 +442,14 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Long"),
     name: "Long",
+    lesson: "L2L7",
     images: getImages({ name: "long", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Long",
   },
   {
     id: generateId("Long ago"),
     name: "Long ago",
+    lesson: "L3L6",
     images: getImages({
       name: "ancient",
       formatStatic: "png",
@@ -410,12 +460,14 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Long sleeves"),
     name: "Long sleeves",
+    lesson: "L2L3",
     images: getImages({ name: "long_sleeves", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Long%20Sleeves",
   },
   {
     id: generateId("Long time ago"),
     name: "Long time ago",
+    lesson: "L3L6",
     images: getImages({
       name: "ancient",
       formatStatic: "png",
@@ -426,12 +478,14 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Look"),
     name: "Look",
+    lesson: "L1L6",
     images: getImages({ name: "look", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Look",
   },
   {
     id: generateId("Lord"),
     name: "Lord",
+    lesson: "L3L5",
     images: getImages({
       name: "lord",
       formatStatic: "png",
@@ -442,24 +496,28 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Lose (Verb)"),
     name: "Lose (Verb)",
+    lesson: "L2L5",
     images: getImages({ name: "lose", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lose%20(Verb)",
   },
   {
     id: generateId("Loss (Noun)"),
     name: "Loss (Noun)",
+    lesson: "L2L5",
     images: getImages({ name: "lose", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Loss%20(Noun)",
   },
   {
     id: generateId("Lost"),
     name: "Lost",
+    lesson: "L2L5",
     images: getImages({ name: "lose", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lost",
   },
   {
     id: generateId("Lot"),
     name: "Lot",
+    lesson: "L1L99",
     images: getImages({
       name: "lot",
       formatStatic: "jpg",
@@ -470,6 +528,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Loud"),
     name: "Loud",
+    lesson: "L1L99",
     images: getImages({
       name: "loud",
       formatStatic: "jpg",
@@ -480,12 +539,14 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Love"),
     name: "Love",
+    lesson: "L1L9",
     images: getImages({ name: "love", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Love",
   },
   {
     id: generateId("Lovely"),
     name: "Lovely",
+    lesson: "L1L99",
     images: getImages({
       name: "lovely",
       formatStatic: "jpg",
@@ -496,6 +557,7 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Low"),
     name: "Low",
+    lesson: "L1L99",
     images: getImages({
       name: "low",
       formatStatic: "jpg",
@@ -506,18 +568,21 @@ export const letterL: SignProps[] = [
   {
     id: generateId("Lucky"),
     name: "Lucky",
+    lesson: "L2L5",
     images: getImages({ name: "lucky", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lucky",
   },
   {
     id: generateId("Lunch"),
     name: "Lunch",
+    lesson: "L1L9",
     images: getImages({ name: "lunch", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lunch",
   },
   {
     id: generateId("Lungs"),
     name: "Lungs",
+    lesson: "L3L1",
     images: getImages({
       name: "lungs",
       formatStatic: "png",
