@@ -96,11 +96,13 @@ _Avoid_: card, tile, sign row
 
 **Lesson label**:
 The `L{level}L{lesson}` marker of a word's place in the class curriculum, e.g.
-`L1L3` for Level 1 Lesson 3. Where the class glossary lists a word more than
-once, the earliest lesson applies. A word absent from the class glossary is
-placed at a chosen level with lesson `99` (`L1L99`, `L2L99`, `L3L99`), which
-sorts after that level's lessons and before the next level.
-_Avoid_: tag, level tag, priority
+`L1L3` for Level 1 Lesson 3 — internal teacher-facing metadata stored on
+`SignProps.lesson`; the user-facing grouping is the **Unit**. Where the class
+glossary lists a word more than once, the earliest lesson applies. A word
+absent from the class glossary is placed at a chosen level with lesson `99`
+(`L1L99`, `L2L99`, `L3L99`), which sorts after that level's lessons and
+before the next level.
+_Avoid_: tag, level tag, priority, unit
 
 **Class glossary**:
 The ordered list of words taught in the physical classes (`glossary.csv`),
@@ -110,9 +112,29 @@ grouped by level and lesson; the source of lesson labels.
 A bank entry whose word is not in the class glossary; labelled `LxL99`.
 _Avoid_: untagged word, unmatched word
 
+**Unit**:
+The user-facing grouping of Bank entries, numbered `Unit 1` through `Unit 36`
+in curriculum/Terrain order. Every Bank entry belongs to exactly one Unit:
+named lessons map one-to-one, while each extra-word lesson (`LxL99`) is split
+across that level's remaining Units (3 for Level 1, 2 each for Levels 2 and
+3) by frozen first-letter ranges: a word joins the Unit whose letter range
+contains its first letter, and new words slot in the same way without moving
+existing assignments. **Lesson labels** remain internal teacher metadata.
+_Avoid_: lesson, study, stage
+
+**Completed unit**:
+A Unit whose learnable entries are all unlocked; starter Units 1–2 are
+completed from the start.
+_Avoid_: finished lesson, done
+
+**Current unit**:
+The earliest Unit in Terrain order that still has locked entries.
+_Avoid_: active lesson, next lesson
+
 **Starter set**:
 The bank entries every user has unlocked from the start: those labelled
-`L1L3` through `L1L5`. Derived from the lesson labels, not stored per user.
+`L1L3` and `L1L4` (Units 1–2). Derived from the lesson labels, not stored per
+user.
 _Avoid_: initial 50, default signs
 
 **Learned sign**:

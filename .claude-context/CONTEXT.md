@@ -16,30 +16,80 @@ Delivered in four phases:
 - **Phase 1 — tagging only**: add lesson labels to all 922 entries (data, type,
   batch tooling, validation). No user-facing change.
 - **Phase 2 — homepage Terrain**: a Hairline isometric Terrain on the homepage,
-  one pillar per lesson (32 pillars, including `L1L99`, `L2L99`, `L3L99` as a
-  visually distinct pillar kind). Pillar states: unlocked lessons (starter
-  L1L3–L1L5 plus the earliest lesson that still has locked entries) vs locked
-  lessons (later lessons). Hover raises pillars and the read-out shows the
-  lesson label; clicking does nothing yet.
-  - **Layout**: 12 × 3 grid, three rows by level back to front (Level 1 on the
-    back row, Level 2 middle, Level 3 front), curriculum order left to right.
-    Named lessons are single-cell pillars; the extra bands stretch to fill the
-    row: `L1L99` = 3 cells wide, `L2L99` and `L3L99` = 2 cells wide. Level 1
-    starts at the row's left edge (no blank cells for L1L1–L1L2).
-  - **Rest height**: encodes completion. A **fully unlocked** lesson (starter
-    L1L3–L1L5, or a finished lesson — every entry unlocked) stands at its
-    word-count height on a square-root scale (height ∝ √count, so `L1L99` ≈
-    12.8, `L1L6` ≈ 4.0, `L1L5` ≈ 3.3). Any lesson with locked words stays
-    depressed as a low stump. Stroke brightness encodes availability: **bright**
-    = unlocked lesson (fully unlocked ones, plus the current in-progress
-    earliest lesson with locked entries); **dim** = future locked lessons.
-    So: tall+bright = finished, depressed+bright = current, depressed+dim =
-    locked. `LxL99` width stays fat in all states. Hover still lifts any pillar
-    on top of its rest height.
-- **Phase 3 — Belt**: clicking a pillar makes the Terrain disappear and a
-  Hairline Belt appear showing that lesson's words; a Learn button below it
-  (disabled for locked lessons). Clicking a locked pillar still previews its
-  Belt.
+  one pillar per **Unit** (36 numbered Units filling the entire 6 × 6 board;
+  `lesson` stays internal teacher metadata on `SignProps`). Unit states:
+  completed/finished (starter Units 1–2 plus any Unit whose learnable entries
+  are all unlocked), current (earliest unfinished Unit), locked (later Units).
+  Hover raises a field of pillars around the pointer; a bottom footer shows
+  unlocked-Unit progress and a `Learn Unit N` button for the selected Unit.
+  - **Units**: `Unit 1`–`Unit 36`, display string exactly `Unit N`. Every Bank
+    entry belongs to exactly one Unit. Derived at runtime from `lesson` (no
+    data migration): each level has 12 Units; named lessons get one Unit each
+    in order and the level's `LxL99` lesson takes the remaining Units —
+    L1L3–L1L11 = Units 1–9, L1L99 = Units 10–12; L2L1–L2L10 = 13–22, L2L99 =
+    23–24; L3L1–L3L10 = 25–34, L3L99 = 35–36. `LxL99` splitting uses frozen
+    first-letter range boundaries defined as constants in
+    `app/utils/unitState.ts`: L1L99 A–B → Unit 10, C–F → Unit 11, G–Z → Unit
+    12; L2L99 A–E → Unit 23, F–Z → Unit 24; L3L99 A–D → Unit 35, E–Z → Unit
+    36. Assignment is by first display-name letter (case-insensitive;
+    non-letter starts fall into the first range); entries within a split Unit
+    are kept alphabetically sorted. New words slot in purely by first letter
+    with no rebalancing. Current counts: Units 10–12 = 53/57/56, Units 23–24
+    = 38/43, Units 35–36 = 40/37. Derived in `app/utils/unitState.ts`
+    (`getUnitStates(learnedIds?)`), the sole state module.
+  - **Layout**: square 6 × 6 grid, 36 single-cell Unit pillars in three level
+    bands of two rows each, back to front (Level 1 back, Level 2 middle,
+    Level 3 front), row-major Unit order; `row = floor((unit − 1) / 6)`,
+    `col = (unit − 1) % 6`, `level = floor((unit − 1) / 12) + 1`. No filler
+    stumps or empty cells; every cell is a Unit.
+  - **Rest height**: fixed per state; word count never affects height. A
+    **completed Unit** (every learnable entry in that Unit unlocked; starter
+    Units 1–2 today) stands at fixed tall **14** world units. The **current
+    Unit** (earliest unfinished Unit; Unit 3 = L1L5 today) stands at fixed
+    medium **7**. **Locked** Units stay as low stumps **1.1**. Plinth and
+    locked Units use the default silhouette stroke (`sil`); completed and
+    current Units use bright `.hi`. No custom colours or per-pillar palette
+    overrides; no `.lo` pillars.
+  - **Selection mark**: a stock-Hairline 3 × 3 dot mark (centre `.dot`, eight
+    outer `.dot m`, spaced ±2.5 world units) **previews on hover** — while the
+    pointer targets a Unit pillar it rides that pillar's lid at its live spring
+    height, painted immediately after that pillar so nearer pillars occlude
+    it. On leave or over the plinth margin/off-grid the mark returns to the
+    **selected** Unit pillar. Selection changes only on clicking a Unit
+    pillar (completed, current or locked): it becomes the selected Unit and
+    the bottom button label. Default selected is the current Unit (Unit 3
+    today); hovering does not change the button or selection. Clicking the
+    selected pillar or the plinth/margin does nothing. Hidden if nothing is
+    targeted and there is no current Unit.
+  - **Hover field**: continuous field centred on the ground point under the
+    pointer anywhere over the stage/plinth (including margin). Every pillar
+    rises on a spring by `8 × falloff(distance to cell centre / (radius cells
+    × cell size))` added on top of its rest height. Falloff is the stock
+    Hairline Terrain shape: 1 at the pointer → 0.3125 at 42% of the radius →
+    0.094 floor beyond it. Fixed on the homepage at radius **3 cells**, peak
+    lift **8 world units** (no slider); leaving returns all pillars to rest
+    heights. The camera fit covers the maximum pose, `14 + 8 = 22` world
+    units.
+  - **Corner read-out and bottom button**: the app Terrain has no top-right
+    read-out text. Inside the white card, below the 5:4 stage, a footer strip
+    (top border) holds a centred column: a progress sentence `You have
+    unlocked N units!` (N = count of available Units, i.e. finished or
+    current; currently 3), then a
+    daisyUI `btn btn-primary` with action text `Learn Unit N` for the selected
+    Unit (default `Learn Unit 3`, updates on click; no click action yet), then
+    a reserved-height helper line (`min-h-5`, small grey text). If the
+    selected Unit is locked (`!available`), the button is `disabled` and the
+    helper reads exactly `This unit is locked`; for a completed/current Unit
+    the button is enabled and the helper is blank (height reserved so the card
+    does not jump). All 36 Units remain selectable, including locked ones. The
+    figure still writes hovered Unit label / `rest` to `read.textContent`
+    internally for the standalone Hairline bench.
+- **Phase 3 — Belt**: *(to revisit: clicking a pillar now selects its Unit and
+  the footer button shows its label; later phases adopt Units where
+  user-facing)* the original plan had clicking a pillar make the Terrain
+  disappear and a Hairline Belt appear showing that lesson's words; a Learn
+  button below it (disabled for locked lessons). Clicking a locked pillar
+  still previews its Belt.
   - **Placement**: the Terrain replaces the "Welcome! Welcome!" wave card in
     the homepage hero section; CardTrio stays in the section below.
   - **Belt contents**: every Bank entry of the selected lesson, verbatim names
@@ -52,8 +102,8 @@ Delivered in four phases:
     the belt (as in the stock belt figure).
   - **Returning**: a "Back" / "All lessons" HTML button above the Belt (plus
     Escape) swaps the Belt back to the Terrain.
-  - **Learn button**: every unlocked pillar (starter L1L3–L1L5, plus the
-    earliest lesson with locked entries) has an enabled Learn button. Pressing
+  - **Learn button**: every unlocked pillar (starter Units 1–2 / L1L3–L1L4,
+    plus the current Unit) has an enabled Learn button. Pressing
     it goes to `/learn` with the selected lesson as the session scope. Locked
     pillars show their Belt with the Learn button disabled.
 - **Phase 4 — locking and Learn**: starter set, learned storage, Learn route,
@@ -106,7 +156,7 @@ metadata (`place`, `animal`, …).
   L2L6 18, L2L7 18, L2L8 18, L2L9 21, L2L10 20, L2L99 81; L3L1 21, L3L2 27,
   L3L3 26, L3L4 24, L3L5 14, L3L6 25, L3L7 22, L3L8 18, L3L9 21, L3L10 24,
   L3L99 77.
-- Starter set (L1L3–L1L5): **51 entries**.
+- Starter set (L1L3–L1L4, Units 1–2): **40 entries**.
 - Learnable pool for the Bank counter: **921** (922 minus `At (Preposition)`,
   a `PROBLEM_IDS` entry with placeholder images that can never be learned).
 - The full generated mapping (all 922 entries with `lesson` and how it was
@@ -205,8 +255,9 @@ Moon, Mountain, Mouse (Animal)
 
 - Unlocking is **per Bank entry** (922 independent units). Two entries sharing
   an animation are independent; no family grouping and no session dedupe.
-- **Starter set is derived**, not stored: entries labelled L1L3, L1L4 or L1L5
-  (51 today). It grows automatically as new L1L3–L1L5 entries enter the bank.
+- **Starter set is derived**, not stored: entries labelled L1L3 or L1L4
+  (40 today; Units 1–2). It grows automatically as new L1L3–L1L4 entries enter
+  the bank.
 - **Learned set** stores only entry IDs ticked in Learn in `localStorage`
   (suggested key `learnedSigns`), shared through context so Bank, Learn, Home
   and Hard Mode update together in a session.
@@ -251,7 +302,7 @@ Moon, Mountain, Mouse (Animal)
 - **Session**: 5 distinct locked entries chosen at random from the selected
   lesson only. No top-up from following lessons — if fewer than 5 remain in the
   selected lesson, the session is just those. For a lesson whose entries are
-  all already unlocked (starter L1L3–L1L5, finished lessons), Learn runs a
+  all already unlocked (starter Units 1–2 / L1L3–L1L4, completed Units), Learn runs a
   **re-learn**: 5 random entries from that lesson; Tick/Cross changes nothing.
   All 921 learnable entries unlocked → completion state ("You've unlocked
   every learnable sign — 921 of 921") with a button back to the Bank; no
@@ -310,8 +361,10 @@ Moon, Mountain, Mouse (Animal)
   `destroy` on cleanup). Build and validate each figure with `/hairline-create`
   as a standalone HTML page first. The kernel's `pointer(stage, { move, down,
   leave })` gives click handling; hit-test the ground plane with `unproj`.
-- Pillar grid arrangement and exact hover read-out format (`L1·6` etc.) are
-  left to the `/hairline-create` concept step.
+- Terrain layout is the 6 × 6 level-band grid above (revised from the earlier
+  12 × 3 wide-band design after review); the app footer shows unlocked-Unit
+  progress and a `Learn Unit N` button (default `Learn Unit 3`), and the
+  figure's internal bench read-out shows the hovered Unit label or `rest`.
 - Learn prompt uses verbatim display names, including parentheticals.
 
 ## Not decided / deferred
