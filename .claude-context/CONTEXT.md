@@ -96,8 +96,9 @@ Delivered in four phases:
     with this Unit as session scope). `Back` or Escape returns to Terrain with
     the selected Unit preserved (Terrain remount restores it).
   - **Belt contents & motion** (modeled on Hairline’s `resend-belt`): a rounded
-    block sits on the left with a raised envelope-stamp relief (bright at
-    rest); a slot at its front feeds a belt with moving slats toward an open
+    block sits on the left with a raised waving-hand relief with two motion
+    arcs each side (hand face bright at rest, newest riding envelope bright
+    while hovered); a slot at its front feeds a belt with moving slats toward an open
     tray (near walls/lip drawn over the contents) on the right. Opening the
     Belt draws the Learn-session subset via `pickSessionEntries`: up to 5
     distinct learnable entries (`SIGN_LIST`, excludes `PROBLEM_IDS`) — locked

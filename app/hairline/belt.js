@@ -16,6 +16,8 @@ const RANGE = [30, 45, 60];
 const DEFAULT_WORDS = ["Deaf", "How", "Light (Colour)", "Where"];
 const BODY = HL.rrect(-10, -14, 10, 14, 2, 4).map((q) => [q.u, q.v]);
 const FLAP = [[-8.6, -12.6], [2.4, 0], [-8.6, 12.6]];
+const HAND = [[-0.9,-25],[0.7,-24.9],[2.1,-23.5],[9.4,-8.2],[11.2,-4.9],[13.2,-2.2],[13.6,-2.4],[14.1,-5.7],[14.8,-8.2],[15.9,-10.5],[16.9,-11.7],[18,-12.5],[19.1,-13.1],[20.7,-13.2],[21.9,-12.6],[22.7,-11.4],[22.6,-9.1],[21.2,-3.5],[20.7,-0.8],[20.6,3],[21,6.3],[20.9,10.3],[20.5,12.6],[19.6,15.8],[18.8,17.4],[17.6,19.1],[15.1,21.5],[13.1,22.9],[11.4,23.8],[8,24.9],[4.4,25],[2.2,24.5],[-1.2,23],[-3.7,21.2],[-7.1,17.8],[-11.8,11.8],[-21.4,1.4],[-22.3,0.2],[-22.7,-0.6],[-22.5,-2.2],[-21.8,-3],[-20.8,-3.5],[-19.6,-3.3],[-16.7,-1.1],[-9.1,5.3],[-8.5,5.3],[-8.1,4.7],[-9.1,3.1],[-18.1,-8.4],[-20,-11.3],[-20.3,-11.9],[-20.3,-12.9],[-19.9,-13.7],[-19.3,-14.4],[-18,-14.9],[-16.8,-14.6],[-15.6,-13.5],[-4.3,-0.5],[-3.8,-0.5],[-3.5,-0.8],[-3.3,-1.1],[-3.5,-1.6],[-9.8,-12.7],[-13.2,-19.3],[-13.5,-20.3],[-13,-21.7],[-12.2,-22.4],[-11.1,-22.9],[-9.7,-22.8],[-8.6,-21.9],[2.1,-4.5],[2.7,-3.9],[3.2,-4.1],[3.3,-4.8],[-2.9,-21.8],[-2.9,-23.1],[-2.5,-23.9],[-1.7,-24.6]];
+const ARCS = [[[11.9,-24.8],[11.5,-19.1],[14,-13.5]],[[10.1,-27],[13.5,-21.3],[14.2,-15.7]],[[-22.8,4.6],[-20.1,10.1],[-19.9,15.3]],[[-23.1,7.1],[-21.3,12.7],[-18,17.9]]];
 
 /** A rounded footprint as a ring of samples {u, v, nu, nv}, smooth at the corners. */
 function rr(x0, y0, x1, y1, r, n = 16) {
@@ -49,13 +51,23 @@ function mount({ stage, svg, read, words = DEFAULT_WORDS, onWord }, value) {
 
   const g = mk("g", {}, svg);
 
-  // the block: a rounded slab, its inset panel and a raised envelope stamp
+  // the block: a rounded slab, its inset panel and a raised waving-hand mark
   const block = mk("g", {}, g);
   put(solid(block), prism(P, front, rr(-W, -W, W, W, 14), rr(-W + 2.5, -W + 2.5, W - 2.5, W - 2.5, 11.5), 0, T));
   mk("path", { class: "nf lo", d: poly(ring(rr(-W + 10, -W + 10, W - 10, W - 10, 8), T)) }, block);
-  const stamp = solid(block);
-  put(stamp, prism(P, front, rr(-21, -14, 21, 14, 4, 8), rr(-18, -11, 18, 11, 3, 8), T, T + 4));
-  mk("path", { class: "nf lo", d: open([[-14, -8], [0, 4], [14, -8]].map(([a, b]) => P(a, b, T + 4.05))) }, block);
+  ARCS.forEach(([a, b, c]) => mk("path", { class: "nf sil", d: open(Array.from({ length: 11 }, (_, i) => { const t = i / 10, u = 1 - t; return P(u*u*a[0]+2*u*t*b[0]+t*t*c[0], u*u*a[1]+2*u*t*b[1]+t*t*c[1], T + 0.05); })) }, block));
+  const RH = 4, base = HAND.map(([x, y]) => P(x, y, T)), top = HAND.map(([x, y]) => P(x, y, T + RH)), up = top[0][1] - base[0][1];
+  const area = base.reduce((a, p, i) => { const q = base[(i + 1) % base.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0);
+  const faces = base.map((p, i) => { const q = base[(i + 1) % base.length], ex = q[0] - p[0]; return (area > 0 ? ex : -ex) > 0; });
+  let walls = "", turns = "";
+  base.forEach((p, i) => { const j = (i + 1) % base.length, q = base[j];
+    if (faces[i]) walls += poly([p, q, [q[0], q[1] + up], [p[0], p[1] + up]]);
+    if (faces[i] !== faces[(i + base.length - 1) % base.length]) turns += seg(p, top[i]);
+  });
+  mk("path", { class: "sil", d: poly(base) }, block);
+  mk("path", { class: "fo", d: walls }, block);
+  mk("path", { class: "sil nf", d: turns }, block);
+  const hand = mk("path", { class: "sil hi", d: poly(top) }, block);
 
   // the slot at the block's front and the belt that runs from it to the tray
   mk("path", { class: "sil", d: poly([[-BW - 3, 0], [BW + 3, 0], [BW + 3, BH + 4], [-BW - 3, BH + 4]].map(([y, z]) => P(W, y, z))) }, block);
@@ -105,7 +117,7 @@ function mount({ stage, svg, read, words = DEFAULT_WORDS, onWord }, value) {
   const settle = (L, to, k) => { L.at = L.at ? L.at.map((v, i) => v + (to[i] - v) * k) : to; return to.some((v, i) => Math.abs(v - L.at[i]) > 0.02); };
   function lit() {
     [...riding, ...hopping, ...lying].forEach((L) => L.body.classList.toggle("hi", false));
-    stamp.sil.classList.toggle("hi", !hover || done);
+    hand.classList.toggle("hi", !hover || done);
     if (hover && !done && riding.length) riding[riding.length - 1].body.classList.toggle("hi", true);
   }
 
