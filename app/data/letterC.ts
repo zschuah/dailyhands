@@ -298,7 +298,7 @@ export const letterC: SignProps[] = [
     id: generateId("Chase (Noun)"),
     name: "Chase (Noun)",
     images: getImages({
-      name: "chase_noun",
+      name: "chase",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),

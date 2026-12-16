@@ -764,7 +764,7 @@ export const letterB: SignProps[] = [
     id: generateId("Branch (Verb)"),
     name: "Branch (Verb)",
     images: getImages({
-      name: "branch_verb",
+      name: "branch",
       formatStatic: "jpg",
       formatAnimated: "webp",
     }),
