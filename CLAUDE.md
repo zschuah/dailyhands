@@ -61,7 +61,7 @@ Coverage is a contiguous alphabetical prefix of the NTU sign-bank index; the fro
 - Both share [app/components/Card.tsx](app/components/Card.tsx) (`simple` vs `spinner` variants) and preload the next round's GIF.
 - Score is global via [app/context/AppContext.tsx](app/context/AppContext.tsx), persisted by [app/hooks/useSSRLocalStorage.ts](app/hooks/useSSRLocalStorage.ts), which deliberately defers reading `localStorage` ~10ms so SSR hydration isn't mismatched. Use this hook for any localStorage-backed state.
 
-[app/root.tsx](app/root.tsx) wraps all routes in `AppProvider` + the daisyUI end-drawer ([app/layouts/Drawer.tsx](app/layouts/Drawer.tsx)), which holds navigation and the score reset.
+[app/root.tsx](app/root.tsx) wraps all routes in `AppProvider` + [app/components/NavbarMenu.tsx](app/components/NavbarMenu.tsx), a slide-down overlay menu (toggled from the navbar, state in `AppContext` as `isMenuOpen`) holding navigation (Home, Bank, Hard Mode) and the score reset.
 
 ### Bank and the Supabase sync
 
@@ -69,7 +69,7 @@ Coverage is a contiguous alphabetical prefix of the NTU sign-bank index; the fro
 
 ### Styling
 
-daisyUI components are used heavily (`btn`, `drawer`, `input`, `progress`, `loading`). Tailwind classes are merged with `twMerge` rather than plain template strings when conditional. Theme setup is in [app/app.css](app/app.css). Page metadata is built with `createMeta` in [app/utils/meta.ts](app/utils/meta.ts).
+daisyUI components are used heavily (`btn`, `menu`, `input`, `progress`, `loading`). Tailwind classes are merged with `twMerge` rather than plain template strings when conditional. Theme setup is in [app/app.css](app/app.css). Page metadata is built with `createMeta` in [app/utils/meta.ts](app/utils/meta.ts).
 
 ### Deployment
 

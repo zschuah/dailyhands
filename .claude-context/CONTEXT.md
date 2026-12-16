@@ -18,13 +18,40 @@ Delivered in four phases:
 - **Phase 2 — homepage Terrain**: a Hairline isometric Terrain on the homepage,
   one pillar per lesson (32 pillars, including `L1L99`, `L2L99`, `L3L99` as a
   visually distinct pillar kind). Pillar states: unlocked lessons (starter
-  L1L3–L1L5 plus lessons Learn can currently draw from) vs locked lessons
-  (later lessons). Hover raises pillars and the read-out shows the lesson
-  label; clicking does nothing yet.
+  L1L3–L1L5 plus the earliest lesson that still has locked entries) vs locked
+  lessons (later lessons). Hover raises pillars and the read-out shows the
+  lesson label; clicking does nothing yet.
+  - **Layout**: 12 × 3 grid, three rows by level back to front (Level 1 on the
+    back row, Level 2 middle, Level 3 front), curriculum order left to right.
+    Named lessons are single-cell pillars; the extra bands stretch to fill the
+    row: `L1L99` = 3 cells wide, `L2L99` and `L3L99` = 2 cells wide. Level 1
+    starts at the row's left edge (no blank cells for L1L1–L1L2).
+  - **Rest height**: encodes lesson word count on a square-root scale (height ∝
+    √count, so `L1L99` ≈ 12.8, `L1L6` ≈ 4.0, `L1L5` ≈ 3.3). Locked pillars stay flattened
+    as low stumps; unlocked pillars stand at their word-count height. Lock
+    state is also shown by stroke brightness (`hi` bright vs `lo` dim). Hover
+    still lifts any pillar on top of its rest height. Height is stable across
+    sessions except when lessons unlock.
 - **Phase 3 — Belt**: clicking a pillar makes the Terrain disappear and a
   Hairline Belt appear showing that lesson's words; a Learn button below it
   (disabled for locked lessons). Clicking a locked pillar still previews its
   Belt.
+  - **Placement**: the Terrain replaces the "Welcome! Welcome!" wave card in
+    the homepage hero section; CardTrio stays in the section below.
+  - **Belt contents**: every Bank entry of the selected lesson, verbatim names
+    (including parentheticals), ordered alphabetically by name and looping
+    continuously. An envelope drops onto a tray for each word; the tray stack
+    is capped at 5 and the oldest slides out of view as a new one lands.
+  - **Word display**: no text inside the SVG (Hairline rule 10). An HTML label
+    above the tray shows the word of the envelope that just landed: it fades
+    in as the envelope drops and drifts up and fades out again. Hovering slows
+    the belt (as in the stock belt figure).
+  - **Returning**: a "Back" / "All lessons" HTML button above the Belt (plus
+    Escape) swaps the Belt back to the Terrain.
+  - **Learn button**: every unlocked pillar (starter L1L3–L1L5, plus the
+    earliest lesson with locked entries) has an enabled Learn button. Pressing
+    it goes to `/learn` with the selected lesson as the session scope. Locked
+    pillars show their Belt with the Learn button disabled.
 - **Phase 4 — locking and Learn**: starter set, learned storage, Learn route,
   Bank lock treatment, filtered game pools, reset control.
 
@@ -166,7 +193,7 @@ Kallang (Place), Khatib (Place), Kranji (Place), Lakeside (Place),
 Lavender (Place), Law, Leaf, Marina South Pier (Place), Marsiling (Place),
 Moon, Mountain, Mouse (Animal)
 
-### Unlock model (Phase 2)
+### Unlock model (Phase 4)
 
 - Unlocking is **per Bank entry** (917 independent units). Two entries sharing
   an animation are independent; no family grouping and no session dedupe.
@@ -193,8 +220,12 @@ Moon, Mountain, Mouse (Animal)
 
 ### Learn mode
 
-- New protected route `/learn` (`routes.ts`, under `ProtectedRoute`) with a
-  **Learn** item in the drawer menu.
+- `/learn` is reachable only via a selected pillar's Belt: the lesson is
+  passed in React Router location state (`navigate("/learn", { state: { lesson
+  } })`), so the URL stays plain `/learn` with no query or path param. Refresh
+  or hand-typed `/learn` has no state and redirects home (ticks already saved
+  are unaffected). NavbarMenu gains no Learn item (Home already lands on the
+  Terrain).
 - **Card flow**: show the word large (verbatim Bank entry name, including
   parentheticals such as `Light (Colour)`), with text asking whether the user
   knows the sign. Click the word to reveal the animated sign (reuse `Card`,
@@ -202,15 +233,29 @@ Moon, Mountain, Mouse (Animal)
   stays hidden). After reveal, show "Did you get it right?" with **Tick** and
   **Cross** (hidden/disabled until revealed). The word remains visible.
 - **Tick** unlocks the entry immediately; **Cross** leaves it locked. No undo;
-  the word is revealed briefly before advancing.
-- **Session**: 5 distinct locked entries chosen at random from the earliest
-  lesson that still has locked entries; if fewer than 5 remain in that lesson,
-  top up from following lessons in order. If fewer than 5 locked entries exist
-  overall, show what remains; when none remain, show a completion state.
+  the word is revealed briefly before advancing. After Tick or Cross the next
+  word advances automatically after ~1 second with the resolved word/sign
+  still visible (no extra Next click). `learnedSigns` is written to
+  `localStorage` on every Tick (via context + `useSSRLocalStorage`), not
+  batched at session end. Because the hook loads `localStorage` ~10 ms after
+  mount, `/learn` waits for the learned set to be ready before drawing the
+  queue.
+- **Session**: 5 distinct locked entries chosen at random from the selected
+  lesson only. No top-up from following lessons — if fewer than 5 remain in the
+  selected lesson, the session is just those. For a lesson whose entries are
+  all already unlocked (starter L1L3–L1L5, finished lessons), Learn runs a
+  **re-learn**: 5 random entries from that lesson; Tick/Cross changes nothing.
+  All 916 learnable entries unlocked → completion state ("You've unlocked
+  every learnable sign — 916 of 916") with a button back to the Bank; no
+  Tick/Cross UI.
 - **Crossed signs** stay locked and remain eligible in later random draws (not
   guaranteed a slot); they never repeat within one session.
-- After 5 entries: summary ("X learned, Y to revisit") and a **Learn 5 more**
-  button that recomputes the queue from the updated pool.
+- After 5 entries: learning sessions show a summary ("X learned, Y to revisit")
+  with **Learn 5 more**; re-learn sessions show a neutral summary ("Practice
+  complete") with **Practise 5 more**. Pressing the 5-more button always
+  checks the selected lesson first: if it still has locked entries, draw 5
+  random from them; otherwise move on to the earliest lesson that still has
+  locked entries (the current learning frontier).
 - **No score change** in Learn.
 
 ### Bank
@@ -239,14 +284,26 @@ Moon, Mountain, Mouse (Animal)
 - `lesson` becomes a required top-level field on `SignProps`, typed plain
   `string` (not a literal union), holding the `LxLx` label such as `"L1L3"`.
   It is not inside `tags`, which stays sense-label metadata only. Every entry
-  in `app/data/letter*.ts` gets it. Bump `VERSION_NUMBER` and the README changelog
-  with the user-facing Phase 2 release, per convention.
+  in `app/data/letter*.ts` gets it. Bump `VERSION_NUMBER` and the README
+  changelog with each user-facing phase release (Phases 2, 3 and 4), per
+  convention.
 - **Supabase sync**: the dev-only Bank "Update Signs" action posts the whole
   `RAW_LIST` to the `signs` table. A new `lesson` property would fail unless
   the table has that column; no app code reads signs back from Supabase. Default
   is to strip `lesson` in the action payload (or add a column if the user
   wants it in Supabase) and verify before running Update Signs.
 - No version bump or README entry during Phase 1 (invisible).
+- **Hairline integration**: the npm package `@lucasmarkes/hairline` ships 33
+  fixed figures and does not expose its engine or a custom-figure/click API,
+  so it is not used (installed and uninstalled during design). Instead, vendor
+  the Hairline skill's `kernel.js` and bench CSS unchanged into
+  `app/hairline/`, place the custom Terrain/Belt figure JS beside it, and
+  wrap it in a thin React component (`HL.inject`, mount in a layout effect,
+  `destroy` on cleanup). Build and validate each figure with `/hairline-create`
+  as a standalone HTML page first. The kernel's `pointer(stage, { move, down,
+  leave })` gives click handling; hit-test the ground plane with `unproj`.
+- Pillar grid arrangement and exact hover read-out format (`L1·6` etc.) are
+  left to the `/hairline-create` concept step.
 - Learn prompt uses verbatim display names, including parentheticals.
 
 ## Not decided / deferred
