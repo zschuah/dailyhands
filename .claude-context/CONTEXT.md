@@ -26,12 +26,16 @@ Delivered in four phases:
     Named lessons are single-cell pillars; the extra bands stretch to fill the
     row: `L1L99` = 3 cells wide, `L2L99` and `L3L99` = 2 cells wide. Level 1
     starts at the row's left edge (no blank cells for L1L1–L1L2).
-  - **Rest height**: encodes lesson word count on a square-root scale (height ∝
-    √count, so `L1L99` ≈ 12.8, `L1L6` ≈ 4.0, `L1L5` ≈ 3.3). Locked pillars stay flattened
-    as low stumps; unlocked pillars stand at their word-count height. Lock
-    state is also shown by stroke brightness (`hi` bright vs `lo` dim). Hover
-    still lifts any pillar on top of its rest height. Height is stable across
-    sessions except when lessons unlock.
+  - **Rest height**: encodes completion. A **fully unlocked** lesson (starter
+    L1L3–L1L5, or a finished lesson — every entry unlocked) stands at its
+    word-count height on a square-root scale (height ∝ √count, so `L1L99` ≈
+    12.8, `L1L6` ≈ 4.0, `L1L5` ≈ 3.3). Any lesson with locked words stays
+    depressed as a low stump. Stroke brightness encodes availability: **bright**
+    = unlocked lesson (fully unlocked ones, plus the current in-progress
+    earliest lesson with locked entries); **dim** = future locked lessons.
+    So: tall+bright = finished, depressed+bright = current, depressed+dim =
+    locked. `LxL99` width stays fat in all states. Hover still lifts any pillar
+    on top of its rest height.
 - **Phase 3 — Belt**: clicking a pillar makes the Terrain disappear and a
   Hairline Belt appear showing that lesson's words; a Learn button below it
   (disabled for locked lessons). Clicking a locked pillar still previews its
