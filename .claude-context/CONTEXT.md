@@ -11,12 +11,22 @@ a **Learn** mode that unlocks more signs in curriculum order. Locked signs stay
 visible in the Bank but do not play; Home and Hard Mode only quiz unlocked
 signs.
 
-Delivered in two phases:
+Delivered in four phases:
 
 - **Phase 1 — tagging only**: add lesson labels to all 917 entries (data, type,
   batch tooling, validation). No user-facing change.
-- **Phase 2 — locking and Learn**: starter set, Bank lock treatment, Learn
-  mode, filtered game pools, reset control.
+- **Phase 2 — homepage Terrain**: a Hairline isometric Terrain on the homepage,
+  one pillar per lesson (32 pillars, including `L1L99`, `L2L99`, `L3L99` as a
+  visually distinct pillar kind). Pillar states: unlocked lessons (starter
+  L1L3–L1L5 plus lessons Learn can currently draw from) vs locked lessons
+  (later lessons). Hover raises pillars and the read-out shows the lesson
+  label; clicking does nothing yet.
+- **Phase 3 — Belt**: clicking a pillar makes the Terrain disappear and a
+  Hairline Belt appear showing that lesson's words; a Learn button below it
+  (disabled for locked lessons). Clicking a locked pillar still previews its
+  Belt.
+- **Phase 4 — locking and Learn**: starter set, learned storage, Learn route,
+  Bank lock treatment, filtered game pools, reset control.
 
 ## Domain terms
 
