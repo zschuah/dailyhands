@@ -2,7 +2,7 @@ import { useWindowScroll } from "@uidotdev/usehooks";
 import { PiArrowFatLinesDownFill } from "react-icons/pi";
 import { twMerge } from "tailwind-merge";
 import CardTrio from "~/components/CardTrio";
-import UnitTerrain from "~/components/UnitTerrain";
+import HomeCard from "~/components/home/HomeCard";
 import NavbarIsland from "~/components/NavbarIsland";
 import { createMeta } from "~/utils/meta";
 import type { Route } from "./+types/home";
@@ -31,7 +31,7 @@ export default function Home() {
         <NavbarIsland isScrolled={isScrolled} />
 
         <div className="-mt-20 md:mt-0 animate-[fadeIn_0.5s_ease-in]">
-          <UnitTerrain />
+          <HomeCard />
         </div>
 
         <div className="absolute bottom-20 md:bottom-4 flex flex-col items-center animate-bounce select-none">
