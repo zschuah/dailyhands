@@ -47,7 +47,8 @@ Usage: node tools/check-signs.mjs [options]
   --summary            Print coverage and the next batch; write nothing
   --next               Use the next letter after the frontier
   --letter X           Batch letter (must be the next letter)
-  --batch ID           Batch record id (default letter<X>, e.g. letterM2)
+  --missing            Start a Missing Word batch (state.missing; default id missing)
+  --batch ID           Batch record id (default letter<X>, e.g. letterM2, or missing)
   --index FILE         Use a saved copy of the index page
   --concurrency N      Parallel word-page workers (default 5)
   --dry-run            Print the remaining words without fetching or writing
@@ -61,6 +62,7 @@ function parseArgs(argv) {
   const options = {
     summary: false,
     next: false,
+    missing: false,
     letter: null,
     batch: null,
     indexPath: null,
@@ -77,6 +79,9 @@ function parseArgs(argv) {
         break;
       case "--next":
         options.next = true;
+        break;
+      case "--missing":
+        options.missing = true;
         break;
       case "--letter":
         options.letter = argv[++i];
@@ -107,6 +112,10 @@ function parseArgs(argv) {
       default:
         throw new Error(`unknown argument: ${argv[i]}`);
     }
+  }
+
+  if (options.missing && (options.letter || options.next)) {
+    throw new Error("--missing cannot be combined with --letter or --next");
   }
 
   return options;
@@ -164,48 +173,61 @@ async function main() {
     return;
   }
 
-  if (state.missing.length) {
-    throw new Error(
-      `Refusing to start a batch: ${state.missing.length} missing word(s) inside the covered range. Fix them first.`,
-    );
-  }
-  if (!state.nextLetter) {
-    console.log("\nNo remaining words: coverage is complete.");
-    return;
+  let letter = null;
+  let remainingWords;
+
+  if (options.missing) {
+    if (!state.missing.length) {
+      console.log("\nNo missing words: nothing to do.");
+      return;
+    }
+    remainingWords = state.missing;
+  } else {
+    if (state.missing.length) {
+      throw new Error(
+        `Refusing to start a batch: ${state.missing.length} missing word(s) inside the covered range. Fix them first.`,
+      );
+    }
+    if (!state.nextLetter) {
+      console.log("\nNo remaining words: coverage is complete.");
+      return;
+    }
+
+    letter = (options.next ? state.nextLetter : options.letter || "")
+      .toString()
+      .toLowerCase();
+    if (!letter) {
+      throw new Error("pass --letter X or --next (or --missing, or --summary)");
+    }
+    if (letter !== state.nextLetter) {
+      throw new Error(
+        `Next letter is still ${letterBatchId(state.nextLetter)} (${state.nextBatchWords.length} word(s)); ` +
+          `letter ${letter.toUpperCase()} cannot start yet.`,
+      );
+    }
+    remainingWords = state.nextBatchWords;
   }
 
-  const letter = (options.next ? state.nextLetter : options.letter || "")
-    .toString()
-    .toLowerCase();
-  if (!letter) {
-    throw new Error("pass --letter X or --next (or --summary)");
-  }
-  if (letter !== state.nextLetter) {
-    throw new Error(
-      `Next letter is still ${letterBatchId(state.nextLetter)} (${state.nextBatchWords.length} word(s)); ` +
-        `letter ${letter.toUpperCase()} cannot start yet.`,
-    );
-  }
-
-  const batchId = resolveBatchId({ batch: options.batch, letter });
+  const batchId = options.missing
+    ? resolveBatchId({ batch: options.batch || "missing" })
+    : resolveBatchId({ batch: options.batch, letter });
   const paths = batchPaths(options.signImages, batchId);
   const remainingWordsPath = path.join(paths.recordsDir, "remaining-words.json");
   const csvPath = path.join(paths.recordsDir, "remaining-words.csv");
 
-  if (fs.existsSync(remainingWordsPath) && !options.force) {
-    throw new Error(
-      `batch record already exists: ${remainingWordsPath}\n` +
-        `Use --batch ${batchId}2 for a re-run, or --force to overwrite.`,
-    );
-  }
-
-  const remainingWords = state.nextBatchWords;
   if (options.dryRun) {
     console.log(`\n[dry-run] ${remainingWords.length} remaining word(s) for ${batchId}:`);
     for (const remainingWord of remainingWords) {
       console.log(`  ${remainingWord.label} (${remainingWord.param})`);
     }
     return;
+  }
+
+  if (fs.existsSync(remainingWordsPath) && !options.force) {
+    throw new Error(
+      `batch record already exists: ${remainingWordsPath}\n` +
+        `Use --batch ${batchId}2 for a re-run, or --force to overwrite.`,
+    );
   }
 
   const isNew = !fs.existsSync(remainingWordsPath);
@@ -274,7 +296,8 @@ async function main() {
       index: state.frontierIndex + 1,
       totalWords: state.words.length,
     },
-    letter: letter.toUpperCase(),
+    letter: letter ? letter.toUpperCase() : null,
+    missingWords: options.missing || undefined,
     wordAliases: [...WORD_ALIASES],
     remainingWords: results,
   };

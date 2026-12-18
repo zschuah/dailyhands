@@ -72,12 +72,14 @@ Usage: node tools/build-upload-set.mjs [options]
   --letter X           Batch letter (shorthand for --batch letterX)
   --batch ID           Batch record id (default from --letter)
   --sign-images PATH   sign-images folder (default ../sign-images)
+  --insertions FILE    Insertion export to use (default <records>/insertions.json;
+                       copied into the batch record)
   --quality N          WebP quality (default 80)
   --overrides FILE     Per-base overrides JSON
                        (default <records>/overrides.json)
   --force              Re-encode even when an output already exists
 
-Reads <records>/insertions.json and preview-manifest.json. Writes
+Reads insertions and preview-manifest.json. Writes
 <sign-images>/batches-upload/ plus manifest.csv and flags.csv in the batch
 record.`);
 }
@@ -87,6 +89,7 @@ function parseArgs(argv) {
     batch: null,
     letter: null,
     signImages: DEFAULT_SIGN_IMAGES,
+    insertionsPath: null,
     quality: 80,
     overridesPath: null,
     force: false,
@@ -101,6 +104,9 @@ function parseArgs(argv) {
         break;
       case "--sign-images":
         options.signImages = path.resolve(argv[++i]);
+        break;
+      case "--insertions":
+        options.insertionsPath = path.resolve(argv[++i]);
         break;
       case "--quality":
         options.quality = Number(argv[++i]);
@@ -283,7 +289,8 @@ async function main() {
   if (!batchId) throw new Error("pass --letter X or --batch ID");
 
   const paths = batchPaths(options.signImages, batchId);
-  const jsonPath = path.join(paths.recordsDir, "insertions.json");
+  const recordedJsonPath = path.join(paths.recordsDir, "insertions.json");
+  const jsonPath = options.insertionsPath || recordedJsonPath;
   const manifestPath = path.join(paths.recordsDir, "preview-manifest.json");
   const overridesFile =
     options.overridesPath || path.join(paths.recordsDir, "overrides.json");
@@ -319,6 +326,12 @@ async function main() {
     for (const problem of problems) console.error(`  ${problem}`);
     process.exitCode = 1;
     return;
+  }
+
+  if (path.resolve(jsonPath) !== path.resolve(recordedJsonPath)) {
+    fs.mkdirSync(paths.recordsDir, { recursive: true });
+    fs.copyFileSync(jsonPath, recordedJsonPath);
+    console.log(`Recorded insertions from ${jsonPath} → ${recordedJsonPath}`);
   }
 
   const overrides = fs.existsSync(overridesFile)

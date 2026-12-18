@@ -34,8 +34,8 @@ Delivered in four phases:
     36. Assignment is by first display-name letter (case-insensitive;
     non-letter starts fall into the first range); entries within a split Unit
     are kept alphabetically sorted. New words slot in purely by first letter
-    with no rebalancing. Current counts: Units 10–12 = 53/57/56, Units 23–24
-    = 38/43, Units 35–36 = 40/37. Derived in `app/utils/unitState.ts`
+    with no rebalancing. Current counts: Units 10–12 = 52/57/56, Units 23–24
+    = 38/42, Units 35–36 = 37/34. Derived in `app/utils/unitState.ts`
     (`getUnitStates(learnedIds?)`), the sole state module.
   - **Layout**: square 6 × 6 grid, 36 single-cell Unit pillars in three level
     bands of two rows each, back to front (Level 1 back, Level 2 middle,
@@ -152,29 +152,38 @@ metadata (`place`, `animal`, …).
      L2L10 not L3L3).
   2. **Spelling/plural variant** of a CSV word → inherits that lesson (9
      entries).
-  3. **Same-recording alias** of a tagged entry → inherits that entry's lesson
+  3. **Similar word** (same lemma or same named concept as a CSV word:
+     inflection, reordered compound, clipping, rename; not merely the same
+     root) → inherits that glossary word's lesson (8 entries; see below).
+     Same-root/different-sense words (`Hear`/`Hearing`, `Lovely`/`Love`,
+     `Bath`/`Bathroom`, `Camera`/`Digital Camera`, `Chick`/`Chicken`,
+     `Bedok`/`Bedok Reservoir`, `Kallang`/`Kallang River`, `Deafblind`/`Blind`,
+     `Hard of hearing`/`Hearing Aid`/`Hearing`, `Foot (Unit)`/`Foot`) stay
+     `LxL99`.
+  4. **Same-recording alias** of a tagged entry → inherits that entry's lesson
      (13 further entries; `Cloud` already falls under rule 2).
-  4. **Everything else** → manually assigned L1/L2/L3 as `LxL99` (324 entries).
+  5. **Everything else** → manually assigned L1/L2/L3 as `LxL99` (316 entries).
 - `LxL99` sorts **after that level's 11 lessons, before the next level**
   (L1L3…L1L11 → L1L99 → L2L1… → L3L99). This means the curriculum has
-  off-curriculum bands of 165 / 81 / 73 signs after Levels 1, 2 and 3.
+  off-curriculum bands of 165 / 80 / 71 signs after Levels 1, 2 and 3.
 - Future letter batches (N–Z) are handled in the same Phase 1 work: the review
-  editor gains a lesson field (pre-filled from exact CSV match, else L1/L2/L3
-  choice), `signs:insert` writes it, and a validation/typecheck ensures every
-  entry has a lesson. Do not change the batch tooling until executing Phase 1.
+  editor shows an assistant-curated suggested lesson and reason per card
+  (pre-filled as the Lesson value, with a helper line), `signs:insert` writes
+  it, and a validation/typecheck ensures every entry has a lesson. Do not
+  change the batch tooling until executing Phase 1.
 
 #### Current totals (verified)
 
 - 922 entries total, 0 missing a lesson. (5 signs added 2026-12-16: `Appoint`
-  → L1L99; `Branch (Noun)`, `Branch (Verb)`, `Chase (Noun)`, `Chase (Verb)` →
+  → L1L10; `Branch (Noun)`, `Branch (Verb)`, `Chase (Noun)`, `Chase (Verb)` →
   L3L99.)
-- 576 exact CSV matches + 9 spelling/plural variants + 13 aliases + 324 manual
-  = 922.
+- 576 exact CSV matches + 9 spelling/plural variants + 13 aliases + 8 similar
+  words + 316 manual = 922.
 - Per lesson: L1L3 21, L1L4 19, L1L5 11, L1L6 16, L1L7 13, L1L8 17, L1L9 24,
-  L1L10 22, L1L11 32, L1L99 166; L2L1 24, L2L2 18, L2L3 13, L2L4 22, L2L5 29,
-  L2L6 18, L2L7 18, L2L8 18, L2L9 21, L2L10 20, L2L99 81; L3L1 21, L3L2 27,
-  L3L3 26, L3L4 24, L3L5 14, L3L6 25, L3L7 22, L3L8 18, L3L9 21, L3L10 24,
-  L3L99 77.
+  L1L10 23, L1L11 32, L1L99 165; L2L1 24, L2L2 18, L2L3 13, L2L4 22, L2L5 29,
+  L2L6 19, L2L7 18, L2L8 18, L2L9 21, L2L10 20, L2L99 80; L3L1 23, L3L2 27,
+  L3L3 27, L3L4 24, L3L5 14, L3L6 26, L3L7 24, L3L8 18, L3L9 21, L3L10 24,
+  L3L99 71.
 - Starter set (L1L3–L1L4, Units 1–2): **40 entries**.
 - Learnable pool for the Bank counter: **921** (922 minus `At (Preposition)`,
   a `PROBLEM_IDS` entry with placeholder images that can never be learned).
@@ -182,7 +191,7 @@ metadata (`place`, `animal`, …).
   derived: exact / variant / alias / manual) is in
   `.claude-context/lesson-map.json`.
 
-#### Inherited entries (22)
+#### Inherited entries (30)
 
 Spelling/plural variants (9):
 
@@ -216,11 +225,24 @@ Same-recording aliases (13, plus `Cloud` already above):
 | Long time ago | Ancient / Long ago | L3L6 |
 | Meaning (Noun) | Mean (Verb) | L1L7 |
 
-#### Manual assignments (324)
+Similar words (8):
 
-**L1L99 (166):**
+| Entry | Glossary word | Lesson |
+|---|---|---|
+| Appoint | Appointment | L1L10 |
+| Allergy (Food) | Food allergy | L3L1 |
+| Allergy (Medical) | Medicine allergy | L3L1 |
+| April Fools' Day | April Fools' | L3L7 |
+| Easter | Easter Day | L3L7 |
+| Hamburger | Burger | L2L6 |
+| Hippopotamus (Animal) | Hippo | L3L3 |
+| International Week of Deaf People | International Week of the Deaf | L3L6 |
+
+#### Manual assignments (316)
+
+**L1L99 (165):**
 Able, About, Above, Ache, Across, Address, Afraid, Again, Ago, Ahead, All,
-Already, Alright, Angry, Another, Answer, Any, Appoint, Area, Around, Ask,
+Already, Alright, Angry, Another, Answer, Any, Area, Around, Ask,
 At (Preposition), Awake, Away, Back, Bad, Bake, Ball, Balloon, Banana,
 Beautiful, Because, Become, Begin, Behind, Belong, Below, Beside, Best, Better,
 Billion (Numeral), Bite, Boat, Body, Both, Bother, Bowl, Box (Noun), Bring,
@@ -237,22 +259,22 @@ Lazy, Least, Leg, Less, Letter, Lie, Listen, Little, Live, Lot, Loud, Lovely,
 Low, Mad, Mail, Many, Market, Mask, Maybe, Million (Numeral), Mix, Moment,
 More, Most, Motorbike, Motorcycle, Move, Much, Must, My
 
-**L2L99 (81):**
+**L2L99 (80):**
 Add (Math), Alcohol, Apricot, At sign (Symbol), Bacon, Bald, Bar, Barn, Bath,
 Belief, Believe, Blanket, Block, Bracket (Symbol), Bridge, Build, Cafe, Camera,
 Camp, Cherry, Closet, College, Computer, Corn, Couch, Crayon, Cream, Cucumber,
 Cupboard, Divide (Math), Doughnut, Drawer, Dust, Earth, Electric, Email,
 Equal (Math), Exam, Facebook (Brand), Farm, Fax, Fence, Financial, French Fries,
 Full Stop (Symbol), Garage, Garden, Gas, Gate, Gift (Noun), Goosebumps,
-Grab (Brand), Grocer, Gum (Food), Hamburger, Hashtag (Symbol), Hyphen (Symbol),
+Grab (Brand), Grocer, Gum (Food), Hashtag (Symbol), Hyphen (Symbol),
 Idea, Intelligent, Instagram (Brand), Internet, Interpret, Interpreter (Job),
 Jealous, Jeans, Jelly, Job, Kill, Language, Lettuce, Lime, Magazine, Map,
 Mayonnaise, Measure, Microphone, Minus sign (Math), Mirror, Multiply (Math),
 Museum, Mustard
 
-**L3L99 (77):**
-Allergy (Food), Allergy (Medical), Ang Mo Kio (Place), Angel, Ant (Animal),
-April Fools' Day, Bear (Animal), Beaver (Animal), Bedok (Place), Bee (Animal),
+**L3L99 (71):**
+Ang Mo Kio (Place), Angel, Ant (Animal),
+Bear (Animal), Beaver (Animal), Bedok (Place), Bee (Animal),
 Bishan (Place), Boon Lay (Place), Braddell (Place), Branch (Noun),
 Branch (Verb), Bug (Animal),
 Bukit Batok (Place), Bukit Gombak (Place), Bull (Animal), Buona Vista (Place),
@@ -261,11 +283,11 @@ Chick (Animal), Chinese Garden (Place),
 Choa Chu Kang (Place), Clementi (Place), Cochlear Implant, Commonwealth (Place),
 Covid 19, Deafblind, Deer (Animal), Defecate, Degree Celsius,
 Dhoby Ghaut (Place), Drug, Duck (Animal), Duckling (Animal), Eagle (Animal),
-Easter, Elephant (Animal), Eunos (Place), Feather, Foot (Unit), Fox (Animal),
+Elephant (Animal), Eunos (Place), Feather, Foot (Unit), Fox (Animal),
 Frog (Animal), Fur, Giraffe (Animal), Goose (Animal), Government, Grass,
 Hard of hearing, Hare (Animal), Hearing Aid, Hen (Animal), Hill,
-Hippopotamus (Animal), Horse (Animal), Hunt, Insect (Animal),
-International Week of Deaf People, Joo Koon (Place), Jurong East (Place),
+Horse (Animal), Hunt, Insect (Animal),
+Joo Koon (Place), Jurong East (Place),
 Kallang (Place), Khatib (Place), Kranji (Place), Lakeside (Place),
 Lavender (Place), Law, Leaf, Marina South Pier (Place), Marsiling (Place),
 Moon, Mountain, Mouse (Animal)
@@ -390,5 +412,5 @@ Moon, Mountain, Mouse (Animal)
 
 - Supabase `signs` table schema was not inspected; choose strip vs. column at
   plan time.
-- No review editor for the 324 manual assignments: the agreed mapping is in
+- No review editor for the 316 manual assignments: the agreed mapping is in
   this doc and `lesson-map.json`; Phase 1 applies it directly.

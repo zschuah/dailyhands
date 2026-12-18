@@ -25,7 +25,7 @@ function usage() {
 
 Usage: node tools/insert-signs.mjs --batch ID [options]
 
-  --batch ID           Batch record id (e.g. letterM, letterM2, manual)
+  --batch ID           Batch record id (e.g. letterM, letterM2, missing)
   --letter X           Shorthand for --batch letterX
   --insertions FILE    Override <records>/insertions.json
   --sign-images PATH   sign-images folder (default ../sign-images)
@@ -123,7 +123,9 @@ export const ${name}: SignProps[] = [
 const FILE_SUFFIX = "];\n";
 
 function parseFile(filePath) {
-  const text = fs.readFileSync(filePath, "utf8");
+  const raw = fs.readFileSync(filePath, "utf8");
+  const eol = raw.includes("\r\n") ? "\r\n" : "\n";
+  const text = raw.replace(/\r\n/g, "\n");
   const blocks = [];
   for (const match of text.matchAll(BLOCK_RE)) {
     const block = match[1];
@@ -134,7 +136,7 @@ function parseFile(filePath) {
   const prefix = text.slice(0, blocks[0].start);
   const last = blocks[blocks.length - 1];
   const suffix = text.slice(last.start + last.text.length);
-  return { prefix, suffix, blocks };
+  return { prefix, suffix, blocks, eol };
 }
 
 function insertInto(blocks, entry) {
@@ -331,7 +333,7 @@ function main() {
   for (const [file, fileEntries] of [...byFile.entries()].sort()) {
     const filePath = path.join(DATA_DIR, file);
     const isNewFile = !fs.existsSync(filePath);
-    const { prefix, suffix, blocks } = isNewFile
+    const { prefix, suffix, blocks, eol = "\n" } = isNewFile
       ? { prefix: fileHeader(file), suffix: FILE_SUFFIX, blocks: [] }
       : parseFile(filePath);
     const sorted = fileEntries.slice().sort((a, b) => compareNames(a.name, b.name));
@@ -346,7 +348,11 @@ function main() {
 
     if (!options.dryRun) {
       const output = prefix + blocks.map((block) => block.text).join("") + suffix;
-      fs.writeFileSync(filePath, output, "utf8");
+      fs.writeFileSync(
+        filePath,
+        eol === "\r\n" ? output.replace(/\n/g, "\r\n") : output,
+        "utf8",
+      );
       if (isNewFile && ensureExport(file)) {
         console.log(`${file}: created file and added the index export`);
       } else if (isNewFile) {

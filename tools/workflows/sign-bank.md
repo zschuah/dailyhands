@@ -17,9 +17,10 @@ human gates, a few manual release steps.
   not planned work; the check should always report zero.
 - **Batch** — one extension run: `letterM`, then `letterN`, … Each batch record
   is stored with the date it started as a `YYMMDD-` prefix: `261216-letterM`,
-  `261216-letterN`, `261216-manual`. A re-run uses `261216-letterM2`; a batch
-  not scoped to one letter uses `<YYMMDD>-manual`. `--letter` and bare
-  `--batch` shorthands get today's prefix automatically.
+  `261216-letterN`, `261216-missing`. A re-run uses `261216-letterM2`; a
+  Missing Word batch uses `<YYMMDD>-missing`, and other letter-less batches use
+  a short descriptive suffix. `--letter` and bare `--batch` shorthands get
+  today's prefix automatically.
 - **Letter batch** — a batch that adds every remaining word of the next letter.
 - **Insertion** — a reviewed remaining word: chosen name, base, tags and
   variant, ready to become an entry.
@@ -75,19 +76,39 @@ The next batch is the next letter after the frontier. For `letterM` on 16 Dec
 
 ```bash
 npm run signs:check -- --letter M          # 1. remaining words (fetches each word page)
+# assistant step: review the batch record and add suggestedLesson +
+# suggestedLessonReason to every remainingWords item
 npm run signs:preview -- --letter M        # 2. download every variant + Step 1
 npm run signs:edit -- --letter M           # 3. build the review editor
 ```
 
+When the quick check reports Missing Words inside coverage, start a missing
+batch instead of the next letter (default id `<YYMMDD>-missing`):
+
+```bash
+npm run signs:check -- --missing           # 1. fetch the missing words
+# assistant step: add suggestedLesson + suggestedLessonReason
+npm run signs:preview -- --batch missing   # 2. download previews
+npm run signs:edit -- --batch missing      # 3. build the review editor
+```
+
+The assistant curates the per-card `suggestedLesson` / `suggestedLessonReason`
+fields in the batch's `remaining-words.json` before `signs:edit`: exact or
+similar-word glossary matches inherit that lesson, and unmatched words get a
+chosen `LxL99` level. The editor pre-fills the suggested lesson and shows the
+reason as a helper line under the Lesson input; the reviewer can override it.
+
 **Human gate — variant/naming review.** Open `sign-images/editor.html` in
 Chrome. Mark every card reviewed, choose a variant where there is more than
 one, set names/base/tags, then **Export**. The browser saves
-`261216-letterM-insertions.json` to **Downloads**; move it to
-`sign-images/batches/261216-letterM/insertions.json`.
+`261216-letterM-insertions.json` to **Downloads**; leave it there and pass
+its path with `--insertions` (build copies it into the batch record):
 
 ```bash
-npm run signs:build -- --letter M          # 4. upload set (prints flags)
+npm run signs:build -- --letter M --insertions ~/Downloads/261216-letterM-insertions.json   # 4. upload set (prints flags)
 ```
+
+Use the full Downloads path if your shell does not expand `~`.
 
 Build prints any flags and writes them to `flags.csv` (e.g. `over_budget`,
 `webp_not_smaller`, `timing_mismatch`). `over_budget` is normal for long clips;
@@ -108,13 +129,15 @@ chosen own entries' source files, renamed to lowercase base names
 
 ### A letter-less insertion
 
-Put the reviewed JSON in `sign-images/batches/<YYMMDD>-manual/insertions.json`
-(with the build manifest beside it; pass the full dated id to address an older
-batch) and run:
+Run `signs:build -- --batch missing --insertions <Downloads>/<batchId>-insertions.json`
+(which records the insertions JSON in `sign-images/batches/<id>/` alongside the
+build manifest; pass the full dated id to address an older batch), then:
 
 ```bash
-npm run signs:insert -- --batch manual     # today's date prefix is added
+npm run signs:insert -- --batch missing    # today's date prefix is added
 ```
+
+`signs:insert` also accepts `--insertions FILE` directly.
 
 Entries still route to `letter<FirstLetter>.ts` by display name. A payload whose
 site words fall outside the batch letter is refused unless `--allow-outside-letter`.
@@ -123,7 +146,15 @@ site words fall outside the batch letter is refused unless `--allow-outside-lett
 
 1. Drag `sign-images/batches-upload/` into ImageKit `optimised/`. Upload **before**
    deploying the data change, or new signs 404.
-2. Tell the assistant once that upload is done. It then:
+2. Tell the assistant once that upload is done. Before copying anything, it
+   checks a few representative new files — the first and last word in
+   `sign-images/batches-upload/`, both animated and still (e.g. `coach.webp`,
+   `coach_1.jpg`, `human.webp`, `human_1.jpg`) — at
+   `${STORAGE_URL}/<file>` (`https://ik.imagekit.io/dailyhands/optimised/<file>`).
+   Each should return HTTP 200 with a matching content type; if any fail, stop
+   and report the failing URLs before copying. This check is part of every
+   release.
+3. Only after those URLs pass, the assistant:
    - copies `sign-images/batches-upload/` into the local `sign-images/optimised/`
      mirror;
    - copies the base-named source files from `sign-images/batches-preview/`
@@ -131,7 +162,6 @@ site words fall outside the batch letter is refused unless `--allow-outside-lett
      `<YYMMDD>_<lastWord>/` — see Workspaces), recomputes the alphabetically
      last word among all its GIFs, and renames the folder to
      `<today's YYMMDD>_<that word>`.
-3. HEAD-check a few new files (e.g. `mrt.webp`, `mrt_1.jpg`).
 4. In the bank's dev UI, run **Update Signs** to re-sync the Supabase `signs`
    table.
 5. Decide on `VERSION_NUMBER` and the README changelog yourself; there is no

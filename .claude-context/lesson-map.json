@@ -205,15 +205,15 @@
   {
     "name": "Allergy (Food)",
     "id": "Allergy (Food)",
-    "lesson": "L3L99",
-    "via": "manual",
+    "lesson": "L3L1",
+    "via": "similar",
     "file": "letterA.ts"
   },
   {
     "name": "Allergy (Medical)",
     "id": "Allergy (Medical)",
-    "lesson": "L3L99",
-    "via": "manual",
+    "lesson": "L3L1",
+    "via": "similar",
     "file": "letterA.ts"
   },
   {
@@ -352,8 +352,8 @@
   {
     "name": "Appoint",
     "id": "Appoint",
-    "lesson": "L1L99",
-    "via": "manual",
+    "lesson": "L1L10",
+    "via": "similar",
     "file": "letterA.ts"
   },
   {
@@ -380,8 +380,8 @@
   {
     "name": "April Fools' Day",
     "id": "April Fools' Day",
-    "lesson": "L3L99",
-    "via": "manual",
+    "lesson": "L3L7",
+    "via": "similar",
     "file": "letterA.ts"
   },
   {
@@ -3075,8 +3075,8 @@
   {
     "name": "Easter",
     "id": "Easter",
-    "lesson": "L3L99",
-    "via": "manual",
+    "lesson": "L3L7",
+    "via": "similar",
     "file": "letterE.ts"
   },
   {
@@ -4349,8 +4349,8 @@
   {
     "name": "Hamburger",
     "id": "Hamburger",
-    "lesson": "L2L99",
-    "via": "manual",
+    "lesson": "L2L6",
+    "via": "similar",
     "file": "letterH.ts"
   },
   {
@@ -4580,8 +4580,8 @@
   {
     "name": "Hippopotamus (Animal)",
     "id": "Hippopotamus (Animal)",
-    "lesson": "L3L99",
-    "via": "manual",
+    "lesson": "L3L3",
+    "via": "similar",
     "file": "letterH.ts"
   },
   {
@@ -4986,8 +4986,8 @@
   {
     "name": "International Week of Deaf People",
     "id": "International Week of Deaf People",
-    "lesson": "L3L99",
-    "via": "manual",
+    "lesson": "L3L6",
+    "via": "similar",
     "file": "letterI.ts"
   },
   {

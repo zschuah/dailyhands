@@ -66,6 +66,17 @@ export const letterD: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Day",
   },
   {
+    id: generateId("Dead"),
+    name: "Dead",
+    lesson: "L3L3",
+    images: getImages({
+      name: "dead",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Dead",
+  },
+  {
     id: generateId("Deaf"),
     name: "Deaf",
     lesson: "L1L3",
@@ -163,6 +174,17 @@ export const letterD: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Defecate",
+  },
+  {
+    id: generateId("Degree (Qualification)"),
+    name: "Degree (Qualification)",
+    lesson: "L2L99",
+    images: getImages({
+      name: "degree_qualification",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Degree%20(Qualification)",
   },
   {
     id: generateId("Degree Celsius"),

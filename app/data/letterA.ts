@@ -256,7 +256,7 @@ export const letterA: SignProps[] = [
   {
     id: generateId("Allergy (Food)"),
     name: "Allergy (Food)",
-    lesson: "L3L99",
+    lesson: "L3L1",
     images: getImages({
       name: "allergy_food",
       formatStatic: "png",
@@ -267,7 +267,7 @@ export const letterA: SignProps[] = [
   {
     id: generateId("Allergy (Medical)"),
     name: "Allergy (Medical)",
-    lesson: "L3L99",
+    lesson: "L3L1",
     images: getImages({
       name: "allergy_medical",
       formatStatic: "png",
@@ -456,7 +456,7 @@ export const letterA: SignProps[] = [
   {
     id: generateId("Appoint"),
     name: "Appoint",
-    lesson: "L1L99",
+    lesson: "L1L10",
     images: getImages({ name: "appointment", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Appoint",
   },
@@ -489,7 +489,7 @@ export const letterA: SignProps[] = [
   {
     id: generateId("April Fools' Day"),
     name: "April Fools' Day",
-    lesson: "L3L99",
+    lesson: "L3L7",
     images: getImages({
       name: "april_fools_day",
       formatStatic: "png",

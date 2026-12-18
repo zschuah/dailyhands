@@ -17,7 +17,7 @@ export function dateStamp(date = new Date()) {
 
 /**
  * Batch ids are stored with a `YYMMDD-` date prefix, e.g. `261216-letterM` or
- * `261216-manual`. An id that already starts with the prefix is kept as is.
+ * `261216-missing`. An id that already starts with the prefix is kept as is.
  */
 export function withDateBatchId(id, date = new Date()) {
   return /^\d{6}-/.test(id) ? id : `${dateStamp(date)}-${id}`;
@@ -33,7 +33,7 @@ export function batchIdFromLetter(letter, date = new Date()) {
 }
 
 /**
- * `--batch` is an explicit label (e.g. `letterM2`, `manual`, or the full dated
+ * `--batch` is an explicit label (e.g. `letterM2`, `missing`, or the full dated
  * id `261216-letterM`); `--letter` is shorthand for the standard id. Both get
  * today's `YYMMDD-` prefix unless the id already carries one. A batch id is
  * never guessed from file contents.

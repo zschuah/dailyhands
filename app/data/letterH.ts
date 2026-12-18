@@ -45,7 +45,7 @@ export const letterH: SignProps[] = [
   {
     id: generateId("Hamburger"),
     name: "Hamburger",
-    lesson: "L2L99",
+    lesson: "L2L6",
     images: getImages({
       name: "hamburger",
       formatStatic: "jpg",
@@ -343,7 +343,7 @@ export const letterH: SignProps[] = [
   {
     id: generateId("Hippopotamus (Animal)"),
     name: "Hippopotamus (Animal)",
-    lesson: "L3L99",
+    lesson: "L3L3",
     images: getImages({
       name: "hippopotamus",
       formatStatic: "png",
@@ -516,6 +516,17 @@ export const letterH: SignProps[] = [
     lesson: "L1L8",
     images: getImages({ name: "how_much", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=How-much",
+  },
+  {
+    id: generateId("Human"),
+    name: "Human",
+    lesson: "L2L99",
+    images: getImages({
+      name: "human",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Human",
   },
   {
     id: generateId("Hundred (Numeral)"),

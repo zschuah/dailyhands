@@ -58,6 +58,17 @@ export const letterF: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Fall%20(v)",
   },
   {
+    id: generateId("Fame"),
+    name: "Fame",
+    lesson: "L3L99",
+    images: getImages({
+      name: "fame",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Fame",
+  },
+  {
     id: generateId("Family"),
     name: "Family",
     lesson: "L2L1",
@@ -145,6 +156,17 @@ export const letterF: SignProps[] = [
     lesson: "L2L1",
     images: getImages({ name: "father", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Father",
+  },
+  {
+    id: generateId("Fault"),
+    name: "Fault",
+    lesson: "L2L99",
+    images: getImages({
+      name: "fault",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Fault",
   },
   {
     id: generateId("Favourite"),

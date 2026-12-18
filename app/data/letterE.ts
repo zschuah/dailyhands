@@ -36,6 +36,17 @@ export const letterE: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Early",
   },
   {
+    id: generateId("Earn"),
+    name: "Earn",
+    lesson: "L2L99",
+    images: getImages({
+      name: "earn",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Earn",
+  },
+  {
     id: generateId("Earth"),
     name: "Earth",
     lesson: "L2L99",
@@ -64,7 +75,7 @@ export const letterE: SignProps[] = [
   {
     id: generateId("Easter"),
     name: "Easter",
-    lesson: "L3L99",
+    lesson: "L3L7",
     images: getImages({
       name: "easter",
       formatStatic: "png",
@@ -230,6 +241,17 @@ export const letterE: SignProps[] = [
     lesson: "L2L1",
     images: getImages({ name: "engaged", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Engaged%20(Marital%20status)",
+  },
+  {
+    id: generateId("Engine"),
+    name: "Engine",
+    lesson: "L2L99",
+    images: getImages({
+      name: "engine",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Engine",
   },
   {
     id: generateId("England (Country)"),

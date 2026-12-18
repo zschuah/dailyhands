@@ -107,7 +107,7 @@
       name: remainingWord.defaultName,
       base: remainingWord.defaultBase,
       baseTouched: false,
-      lesson: remainingWord.defaultLesson || "",
+      lesson: remainingWord.suggestedLesson || "",
       tags: [],
       note: "",
       choice: "",
@@ -135,7 +135,7 @@
         if (typeof base.name !== "string") base.name = remainingWord.defaultName;
         if (typeof base.base !== "string") base.base = remainingWord.defaultBase;
         if (typeof base.lesson !== "string") {
-          base.lesson = remainingWord.defaultLesson || "";
+          base.lesson = remainingWord.suggestedLesson || "";
         }
       }
       cards[remainingWord.param] = base;
@@ -417,9 +417,10 @@
       escapeHtml(card.base) +
       '"></label>' +
       '<button type="button" data-action="reset-base" title="Derive the base from the name">Reset</button>' +
-      '<label class="lesson-field">Lesson <input type="text" data-field="lesson" list="lesson-options" value="' +
+      '<div class="lesson-wrap"><label class="lesson-field">Lesson <input type="text" data-field="lesson" value="' +
       escapeHtml(card.lesson) +
-      '" placeholder="L1L3" autocomplete="off"></label>' +
+      '" placeholder="LxLx" autocomplete="off"></label>' +
+      '<div class="lesson-hint" data-lesson-hint></div></div>' +
       "</div>" +
       variantsHtml(remainingWord) +
       tagsHtml(remainingWord) +
@@ -457,7 +458,7 @@
           escapeHtml(letter) +
           '</h2><span class="section-count">' +
           sections[letter].length +
-          ' words</span><button type="button" class="looks-good">Looks good</button>';
+          " words</span>";
 
         var grid = document.createElement("div");
         grid.className = "grid";
@@ -495,6 +496,19 @@
     }
   }
 
+  function lessonHintText(remainingWord, state) {
+    var suggestion = remainingWord.suggestedLesson || "";
+    if (!suggestion) return "No suggestion — choose a lesson";
+    var text = "Suggested: " + suggestion;
+    if (remainingWord.suggestedLessonReason) {
+      text += " — " + remainingWord.suggestedLessonReason;
+    }
+    if (normaliseLesson(state.lesson) !== normaliseLesson(suggestion)) {
+      text += " · overridden";
+    }
+    return text;
+  }
+
   function refresh() {
     var result = validate();
 
@@ -505,6 +519,8 @@
       var listErrors = result.errors.get(remainingWord.param) || [];
       var listWarnings = result.warnings.get(remainingWord.param) || [];
       var issues = card.querySelector("[data-issues]");
+      var lessonHint = card.querySelector("[data-lesson-hint]");
+      if (lessonHint) lessonHint.textContent = lessonHintText(remainingWord, state);
 
       issues.innerHTML =
         listErrors
@@ -647,19 +663,6 @@
       else chipCard.tags.splice(index, 1);
       syncTags(chipArticle, chipCard);
       touch();
-      return;
-    }
-
-    var looksGood = event.target.closest(".looks-good");
-    if (looksGood) {
-      var section = looksGood.closest(".section");
-      section.querySelectorAll(".card").forEach(function (cardEl) {
-        cards[cardEl.dataset.param].reviewed = true;
-        var checkbox = cardEl.querySelector('[data-field="reviewed"]');
-        if (checkbox) checkbox.checked = true;
-      });
-      touch();
-      updateStatus();
     }
   });
 
@@ -855,15 +858,6 @@
   }
 
   // --- Boot ---------------------------------------------------------------
-
-  var datalist = document.createElement("datalist");
-  datalist.id = "lesson-options";
-  LESSONS.forEach(function (lesson) {
-    var option = document.createElement("option");
-    option.value = lesson;
-    datalist.appendChild(option);
-  });
-  document.body.appendChild(datalist);
 
   loadState();
   buildSections();

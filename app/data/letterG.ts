@@ -28,6 +28,17 @@ export const letterG: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Garage",
   },
   {
+    id: generateId("Garbage"),
+    name: "Garbage",
+    lesson: "L1L99",
+    images: getImages({
+      name: "garbage",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Garbage",
+  },
+  {
     id: generateId("Garden"),
     name: "Garden",
     lesson: "L2L99",
@@ -297,6 +308,17 @@ export const letterG: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Grave",
+  },
+  {
+    id: generateId("Grease"),
+    name: "Grease",
+    lesson: "L2L99",
+    images: getImages({
+      name: "grease",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Grease",
   },
   {
     id: generateId("Great"),

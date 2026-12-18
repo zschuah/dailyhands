@@ -28,8 +28,9 @@ _Avoid_: phase, job
 
 **Batch id**:
 The label of a **Batch**, prefixed with the date it was started as `YYMMDD-`:
-`261216-letterM`, `261216-letterM2` for a re-run, or `261216-manual` for a
-batch with no single letter.
+`261216-letterM`, `261216-letterM2` for a re-run, or `261216-missing` for a
+**Missing Word** batch; other letter-less batches use a short descriptive
+suffix.
 _Avoid_: folder name, session
 
 **Letter batch**:
@@ -99,17 +100,29 @@ The `L{level}L{lesson}` marker of a word's place in the class curriculum, e.g.
 `L1L3` for Level 1 Lesson 3 — internal teacher-facing metadata stored on
 `SignProps.lesson`; the user-facing grouping is the **Unit**. Where the class
 glossary lists a word more than once, the earliest lesson applies. A word
-absent from the class glossary is placed at a chosen level with lesson `99`
-(`L1L99`, `L2L99`, `L3L99`), which sorts after that level's lessons and
-before the next level.
+absent from the class glossary either inherits the lesson of its glossary
+match — exact, **Similar word**, or alias — or is placed at a chosen level
+with lesson `99` (`L1L99`, `L2L99`, `L3L99`), which sorts after that level's
+lessons and before the next level.
 _Avoid_: tag, level tag, priority, unit
+
+**Similar word**:
+A bank word denoting the same thing as a **Class glossary** word in another
+form — inflection, reordered compound, clipping or rename (e.g. `Appoint` /
+`Appointment`, `Allergy (Food)` / `Food allergy`, `Hamburger` / `Burger`,
+`International Week of Deaf People` / `International Week of the Deaf`). It
+inherits that glossary word's **Lesson label**. Merely sharing a root is not
+enough: `Hear` / `Hearing` and `Foot (Unit)` / `Foot` are different entries
+and stay **Extra words**.
+_Avoid_: related word, root match
 
 **Class glossary**:
 The ordered list of words taught in the physical classes (`glossary.csv`),
 grouped by level and lesson; the source of lesson labels.
 
 **Extra word**:
-A bank entry whose word is not in the class glossary; labelled `LxL99`.
+A bank entry with no **Class glossary** match (exact, **Similar word**, or
+alias); labelled `L1L99`, `L2L99` or `L3L99` at a chosen level.
 _Avoid_: untagged word, unmatched word
 
 **Unit**:

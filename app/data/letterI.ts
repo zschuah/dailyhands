@@ -256,7 +256,7 @@ export const letterI: SignProps[] = [
   {
     id: generateId("International Week of Deaf People"),
     name: "International Week of Deaf People",
-    lesson: "L3L99",
+    lesson: "L3L6",
     images: getImages({
       name: "iwdp",
       formatStatic: "png",

@@ -9,13 +9,9 @@ import {
   relativeUrl,
   resolveBatchId,
 } from "./lib/batch.mjs";
-import { loadBases, loadEntries } from "./lib/data.mjs";
+import { loadBases } from "./lib/data.mjs";
 import { generateId } from "./lib/ids.mjs";
-import {
-  LESSONS,
-  loadGlossaryLessons,
-  normaliseName,
-} from "./lib/lessons.mjs";
+import { LESSONS } from "./lib/lessons.mjs";
 
 const DATA_DIR = path.join(REPO_ROOT, "app", "data");
 const HASH_UMD = path.join(
@@ -88,18 +84,10 @@ function loadExisting() {
   for (const entry of bases.values()) {
     for (const name of entry.names) names.add(name);
   }
-  const lessonByName = new Map();
-  for (const entry of loadEntries(DATA_DIR)) {
-    const key = normaliseName(entry.name);
-    if (key && entry.lesson && !lessonByName.has(key)) {
-      lessonByName.set(key, entry.lesson);
-    }
-  }
   return {
     names: [...names].sort((a, b) => a.localeCompare(b)),
     bases: [...bases.keys()].sort(),
     tags: loadTags(DATA_DIR),
-    lessonByName,
   };
 }
 
@@ -111,11 +99,10 @@ function main() {
   const paths = batchPaths(options.signImages, batchId);
   const remainingWordsPath = path.join(paths.recordsDir, "remaining-words.json");
   const manifestPath = path.join(paths.recordsDir, "preview-manifest.json");
-  const glossaryPath = path.join(options.signImages, "glossary.csv");
   const outputDir = path.dirname(paths.previewDir);
   const outputPath = path.join(outputDir, "editor.html");
 
-  for (const file of [remainingWordsPath, manifestPath, glossaryPath, HASH_UMD, CLIENT]) {
+  for (const file of [remainingWordsPath, manifestPath, HASH_UMD, CLIENT]) {
     if (!fs.existsSync(file)) {
       throw new Error(
         `missing ${file} — run signs:check and signs:preview first`,
@@ -129,7 +116,6 @@ function main() {
     throw new Error(`previews belong to ${preview.batch}, not ${batchId}`);
   }
   const existing = loadExisting();
-  const glossaryLessons = loadGlossaryLessons(glossaryPath);
 
   const missing = [];
   for (const remainingWord of remainingWordsPayload.remainingWords) {
@@ -176,10 +162,8 @@ function main() {
       defaultName: name,
       defaultBase: slug(name),
       defaultId: generateId(name),
-      defaultLesson:
-        glossaryLessons.get(normaliseName(name)) ||
-        existing.lessonByName.get(normaliseName(name)) ||
-        "",
+      suggestedLesson: remainingWord.suggestedLesson || "",
+      suggestedLessonReason: remainingWord.suggestedLessonReason || "",
     };
   });
 
@@ -236,15 +220,14 @@ function main() {
   .status strong { color: #111; }
   .status-error { color: #b42318; font-weight: 600; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0 16px; }
-  .toolbar button, .looks-good, .reset-base { padding: 5px 11px; border: 1px solid #bbb; background: #fff; border-radius: 7px; cursor: pointer; font: inherit; }
-  .toolbar button:hover, .looks-good:hover, .reset-base:hover { background: #eee; }
+  .toolbar button, .reset-base { padding: 5px 11px; border: 1px solid #bbb; background: #fff; border-radius: 7px; cursor: pointer; font: inherit; }
+  .toolbar button:hover, .reset-base:hover { background: #eee; }
   .toolbar button.active { background: #1b1b1a; color: #fff; border-color: #1b1b1a; }
   #export-btn { background: #166534; color: #fff; border-color: #166534; font-weight: 600; }
   #export-btn:hover { background: #14532d; }
   .section { margin-top: 26px; }
   .section-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
   .section-count { color: #777; font-size: 12px; }
-  .looks-good { margin-left: auto; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(430px, 1fr)); gap: 14px; }
   .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
   .card.has-error { border-color: #d88; box-shadow: 0 0 0 1px #f3c7c7 inset; }
@@ -271,7 +254,9 @@ function main() {
   .fields { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .fields label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #444; }
   .fields .name-field, .fields .base-field { flex: 1 1 190px; }
-  .fields .lesson-field { flex: 0 1 150px; }
+  .fields .lesson-wrap { flex: 1 1 240px; display: flex; flex-direction: column; gap: 3px; }
+  .fields .lesson-field { flex: 1 1 auto; }
+  .lesson-hint { font-size: 11px; color: #666; line-height: 1.35; }
   .fields input[type="text"] { flex: 1; padding: 4px 7px; border: 1px solid #bbb; border-radius: 6px; font: inherit; font-size: 13px; min-width: 90px; }
   .id { font-family: ui-monospace, Consolas, monospace; background: #f3f4f6; border: 1px solid #ddd; border-radius: 5px; padding: 2px 6px; font-size: 12px; letter-spacing: .04em; }
   .chk { display: flex; align-items: center; gap: 6px; font-size: 13px; }

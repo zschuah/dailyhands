@@ -722,6 +722,17 @@ export const letterC: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Clown",
   },
   {
+    id: generateId("Coach"),
+    name: "Coach",
+    lesson: "L2L99",
+    images: getImages({
+      name: "coach",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Coach",
+  },
+  {
     id: generateId("Coat"),
     name: "Coat",
     lesson: "L2L3",
