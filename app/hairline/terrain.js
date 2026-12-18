@@ -14,6 +14,8 @@ const CELL = 14, FOOT = CELL - 3, GAP = CELL - FOOT, COLS = 6, ROWS = 6;
 const EXT = COLS * CELL, DEPTH = ROWS * CELL, MARGIN = 5, PB = 3;
 const H_COMPLETED = 14, H_CURRENT = 7, H_LOCKED = 1.1;
 const PEAK = 8, RANGE = [2, 3, 4];
+const SWEEP_PEAK = 16, SWEEP_RADIUS = 5;
+const SWEEP_MS = 1200, SWEEP_PAD = CELL * 2;
 
 const COUNTS = [
   21, 19, 11, 16, 13, 17, 24, 22, 32, 53, 57, 56,
@@ -46,14 +48,14 @@ const falloff = (u) =>
       : u <= 1 ? 0.3125 - ((u - 0.417) / 0.583) * 0.2185
         : 0.094;
 
-function mount({ stage, svg, read, pillars = DEFAULT_PILLARS, onSelect, frame, selected }, value) {
+function mount({ stage, svg, read, pillars = DEFAULT_PILLARS, onSelect, frame, selected, flourish = false }, value) {
   const bag = disposer();
   const C = Cam(45, 0.5, 2.75);
   fit(C, [[-MARGIN, -MARGIN, -PB], [EXT + MARGIN, DEPTH + MARGIN, -PB],
-    [EXT + MARGIN, -MARGIN, -PB], [-MARGIN, DEPTH + MARGIN, -PB], [0, 0, H_COMPLETED + PEAK]], 200, 160);
+    [EXT + MARGIN, -MARGIN, -PB], [-MARGIN, DEPTH + MARGIN, -PB], [0, 0, H_COMPLETED + Math.max(PEAK, SWEEP_PEAK)]], 200, 160);
   const P = proj(C), front = facing(C);
   let radius = clamp(value, 0.5, 10), over = null, pointerPt = null;
-  let pointerTarget = null;
+  let pointerTarget = null, sweep = null, intro = flourish;
 
   const g = mk("g", {}, svg);
   const [pr, pi] = rings(-MARGIN, -MARGIN, EXT + MARGIN, DEPTH + MARGIN, 8, 2);
@@ -113,16 +115,48 @@ function mount({ stage, svg, read, pillars = DEFAULT_PILLARS, onSelect, frame, s
     put(c.el, prism(P, front, c.ring, c.inner, 0, h));
   }
 
+  function sweepTargets(u) {
+    const x = -SWEEP_PAD + (EXT + SWEEP_PAD * 2) * u;
+    const y = -SWEEP_PAD + (DEPTH + SWEEP_PAD * 2) * u;
+    for (const c of cols) {
+      const dx = c.cx - x, dy = c.cy - y;
+      c.sp.t = c.hRest + SWEEP_PEAK * falloff(Math.hypot(dx, dy) / (SWEEP_RADIUS * CELL));
+    }
+  }
+
+  if (flourish) {
+    sweep = { t: 0 };
+    sweepTargets(0);
+  }
+
   const B = register(stage, (dt) => {
-    let moving = false;
+    let moving = !!sweep;
+    if (sweep) {
+      sweep.t += dt * 1e3;
+      const u = Math.min(1, sweep.t / SWEEP_MS);
+      sweepTargets(u);
+      if (u >= 1) {
+        sweep = null;
+        for (const c of cols) c.sp.t = c.hRest;
+      }
+    }
     for (const c of cols) {
       if (stepS(c.sp, dt)) moving = true;
       drawCol(c);
     }
     drawMark();
+    if (intro && !sweep && !moving) {
+      intro = false;
+      if (pointerPt) {
+        over = unproj(C, pointerPt[0], pointerPt[1], 0);
+        retarget();
+        moving = true;
+      }
+    }
     return moving;
   });
   bag.add(B.unregister);
+  if (flourish) B.wake();
 
   function targetAt(pt, ground) {
     if (pt) {
@@ -157,7 +191,13 @@ function mount({ stage, svg, read, pillars = DEFAULT_PILLARS, onSelect, frame, s
       ? [pt[0], frame.top + pt[1] * (frame.height / 320)]
       : pt;
     pointerPt = p;
-    over = unproj(C, p[0], p[1], 0);
+    const ground = unproj(C, p[0], p[1], 0);
+    if (intro) {
+      pointerTarget = targetAt(pointerPt, ground);
+      B.wake();
+      return;
+    }
+    over = ground;
     retarget();
   };
   bag.add(pointer(stage, {
@@ -170,7 +210,16 @@ function mount({ stage, svg, read, pillars = DEFAULT_PILLARS, onSelect, frame, s
         B.wake();
       }
     },
-    leave: () => { pointerPt = null; over = null; retarget(); },
+    leave: () => {
+      pointerPt = null;
+      if (intro) {
+        pointerTarget = null;
+        B.wake();
+        return;
+      }
+      over = null;
+      retarget();
+    },
   }));
   bag.add(() => svg.replaceChildren());
 

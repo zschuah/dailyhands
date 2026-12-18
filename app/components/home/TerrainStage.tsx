@@ -14,6 +14,7 @@ const TerrainStage = ({
   onSelect,
   onLearn,
   onBack,
+  flourish,
 }: {
   pillars: UnitState[];
   selectedUnit: string;
@@ -22,6 +23,7 @@ const TerrainStage = ({
   onSelect: (label: string) => void;
   onLearn: () => void;
   onBack: () => void;
+  flourish: boolean;
 }) => {
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -45,6 +47,7 @@ const TerrainStage = ({
         frame: FRAME,
         selected: selectedUnit,
         onSelect,
+        flourish,
       },
       TERRAIN_VALUE,
     );

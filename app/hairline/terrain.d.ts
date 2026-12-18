@@ -33,6 +33,7 @@ export type TerrainFigure = {
       frame?: { top: number; height: number };
       selected?: string;
       onSelect?: (lesson: string) => void;
+      flourish?: boolean;
     },
     value: number,
   ) => { set: (value: number) => void; destroy: () => void };
