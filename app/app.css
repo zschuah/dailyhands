@@ -15,22 +15,3 @@ html {
     transform: translateY(0);
   }
 }
-
-@keyframes wordLabel {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  18% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  68% {
-    opacity: 1;
-    transform: translateY(-8px);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-22px);
-  }
-}

@@ -1,8 +1,8 @@
 import { useWindowScroll } from "@uidotdev/usehooks";
 import { PiArrowFatLinesDownFill } from "react-icons/pi";
 import { twMerge } from "tailwind-merge";
+import waveImg from "~/assets/wave.webp";
 import CardTrio from "~/components/CardTrio";
-import HomeCard from "~/components/home/HomeCard";
 import NavbarIsland from "~/components/NavbarIsland";
 import { createMeta } from "~/utils/meta";
 import type { Route } from "./+types/home";
@@ -30,12 +30,20 @@ export default function Home() {
       >
         <NavbarIsland isScrolled={isScrolled} />
 
-        <div className="-mt-20 md:mt-0 animate-[fadeIn_0.5s_ease-in]">
-          <HomeCard />
+        <div className="-mt-20 md:mt-0">
+          <div
+            className={twMerge(
+              "text-center flex flex-col items-center bg-zinc-200 p-8",
+              "rounded-3xl animate-[fadeIn_0.5s_ease-in]",
+            )}
+          >
+            <p>Welcome! Welcome!</p>
+            <img className="w-60 h-60" src={waveImg} alt="👋" />
+          </div>
         </div>
 
         <div className="absolute bottom-20 md:bottom-4 flex flex-col items-center animate-bounce select-none">
-          <p>Scroll down to practice!</p>
+          <p>Scroll down to start!</p>
           <PiArrowFatLinesDownFill className="text-3xl" />
         </div>
       </section>
