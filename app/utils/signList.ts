@@ -36,6 +36,7 @@ const EXCLUDED_IDS = new Set([
   "FILGHG", // Film            Movie
   "FREVLG", // Freezing        Freeze
   "FROZGE", // Frozen          Freeze
+  "GERRII", // German          Germany (Country)
   "IMMWCA", // Immediately     Immediate
   "INVDQH", // Investment      Invest
   "INTQTC", // IWDP

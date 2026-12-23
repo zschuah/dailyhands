@@ -219,6 +219,17 @@ export const letterC: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Carry",
   },
   {
+    id: generateId("Carve"),
+    name: "Carve",
+    lesson: "L2L99",
+    images: getImages({
+      name: "carve",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Carve",
+  },
+  {
     id: generateId("Cash"),
     name: "Cash",
     lesson: "L2L5",
@@ -517,6 +528,17 @@ export const letterC: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Chocolate",
   },
   {
+    id: generateId("Choice"),
+    name: "Choice",
+    lesson: "L3L4",
+    images: getImages({
+      name: "choice",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Choice",
+  },
+  {
     id: generateId("Choose"),
     name: "Choose",
     lesson: "L3L4",
@@ -563,6 +585,17 @@ export const letterC: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Cinema",
   },
   {
+    id: generateId("Circle"),
+    name: "Circle",
+    lesson: "L1L99",
+    images: getImages({
+      name: "circle",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Circle",
+  },
+  {
     id: generateId("City"),
     name: "City",
     lesson: "L1L10",
@@ -576,6 +609,17 @@ export const letterC: SignProps[] = [
     images: getImages({ name: "city_hall", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=City%20Hall%20(Place)",
     tags: ["place"],
+  },
+  {
+    id: generateId("Claim"),
+    name: "Claim",
+    lesson: "L2L99",
+    images: getImages({
+      name: "claim",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Claim",
   },
   {
     id: generateId("Class"),
@@ -822,6 +866,17 @@ export const letterC: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Come",
   },
   {
+    id: generateId("Command"),
+    name: "Command",
+    lesson: "L2L99",
+    images: getImages({
+      name: "command",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Command",
+  },
+  {
     id: generateId("Commonwealth (Place)"),
     name: "Commonwealth (Place)",
     lesson: "L3L99",
@@ -1052,6 +1107,18 @@ export const letterC: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Cow",
   },
   {
+    id: generateId("Crab (Animal)"),
+    name: "Crab (Animal)",
+    lesson: "L3L99",
+    images: getImages({
+      name: "crab",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Crab",
+    tags: ["animal"],
+  },
+  {
     id: generateId("Craft (Noun)"),
     name: "Craft (Noun)",
     lesson: "L3L7",
@@ -1192,6 +1259,17 @@ export const letterC: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Cupboard",
+  },
+  {
+    id: generateId("Curious"),
+    name: "Curious",
+    lesson: "L2L99",
+    images: getImages({
+      name: "curious",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Curious",
   },
   {
     id: generateId("Curtain"),

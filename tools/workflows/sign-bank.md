@@ -102,7 +102,23 @@ reason as a helper line under the Lesson input; the reviewer can override it.
 Chrome. Mark every card reviewed, choose a variant where there is more than
 one, set names/base/tags, then **Export**. The browser saves
 `261216-letterM-insertions.json` to **Downloads**; leave it there and pass
-its path with `--insertions` (build copies it into the batch record):
+its path with `--insertions` (build copies it into the batch record).
+
+The card **Note** box is the channel for anything the editor has no control
+for. The assistant reads every non-empty `note` in the exported insertions
+JSON **before `signs:build`** and applies actionable ones to the cards:
+
+- **Alias** (e.g. "same sign as Germany (Country) — use those images") → set
+  `aliasOf` to the exact existing sign name and `base` to that sign's base.
+  Build then reuses those images and leaves the card's own GIF/still out of
+  the upload set. Add the alias entry's ID to `EXCLUDED_IDS` in
+  `app/utils/signList.ts` at insert time so Hard Mode defers to the original.
+- **Skip / placeholder** → set `include: false` (or `placeholder: true` for an
+  empty site page).
+- Anything else ambiguous → ask the reviewer instead of guessing.
+
+The assistant reports each interpreted note (card → action) before the build
+is uploaded.
 
 ```bash
 npm run signs:build -- --letter M --insertions ~/Downloads/261216-letterM-insertions.json   # 4. upload set (prints flags)

@@ -31,6 +31,17 @@ export const letterI: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=If",
   },
   {
+    id: generateId("Ignore"),
+    name: "Ignore",
+    lesson: "L2L99",
+    images: getImages({
+      name: "ignore",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Ignore",
+  },
+  {
     id: generateId("Immediate (Adj)"),
     name: "Immediate (Adj)",
     lesson: "L1L4",

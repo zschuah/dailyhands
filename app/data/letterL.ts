@@ -254,6 +254,18 @@ export const letterL: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Lemon",
   },
   {
+    id: generateId("Leopard (Animal)"),
+    name: "Leopard (Animal)",
+    lesson: "L3L99",
+    images: getImages({
+      name: "leopard",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Leopard",
+    tags: ["animal"],
+  },
+  {
     id: generateId("Less"),
     name: "Less",
     lesson: "L1L99",

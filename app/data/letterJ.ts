@@ -106,6 +106,17 @@ export const letterJ: SignProps[] = [
     tags: ["place"],
   },
   {
+    id: generateId("Judge"),
+    name: "Judge",
+    lesson: "L3L99",
+    images: getImages({
+      name: "judge",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Judge",
+  },
+  {
     id: generateId("Juice"),
     name: "Juice",
     lesson: "L2L6",
@@ -149,6 +160,17 @@ export const letterJ: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Jungle",
+  },
+  {
+    id: generateId("Junior"),
+    name: "Junior",
+    lesson: "L2L99",
+    images: getImages({
+      name: "junior",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Junior",
   },
   {
     id: generateId("Jurong East (Place)"),

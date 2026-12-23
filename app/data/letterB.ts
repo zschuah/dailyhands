@@ -207,6 +207,17 @@ export const letterB: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Basement",
   },
   {
+    id: generateId("Bashful"),
+    name: "Bashful",
+    lesson: "L1L99",
+    images: getImages({
+      name: "bashful",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Bashful",
+  },
+  {
     id: generateId("Basketball"),
     name: "Basketball",
     lesson: "L2L8",
@@ -350,6 +361,18 @@ export const letterB: SignProps[] = [
       formatAnimated: "webp",
     }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Beer",
+  },
+  {
+    id: generateId("Beetle (Animal)"),
+    name: "Beetle (Animal)",
+    lesson: "L3L99",
+    images: getImages({
+      name: "beetle",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Beetle",
+    tags: ["animal"],
   },
   {
     id: generateId("Before"),

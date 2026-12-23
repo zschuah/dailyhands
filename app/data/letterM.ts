@@ -388,6 +388,17 @@ export const letterM: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Meeting%20(Noun)",
   },
   {
+    id: generateId("Melon"),
+    name: "Melon",
+    lesson: "L2L99",
+    images: getImages({
+      name: "melon",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Melon",
+  },
+  {
     id: generateId("Melt"),
     name: "Melt",
     lesson: "L2L7",

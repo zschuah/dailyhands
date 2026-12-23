@@ -3,6 +3,17 @@ import type { SignProps } from "~/utils/types";
 
 export const letterH: SignProps[] = [
   {
+    id: generateId("Habit"),
+    name: "Habit",
+    lesson: "L2L99",
+    images: getImages({
+      name: "habit",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Habit",
+  },
+  {
     id: generateId("Hailstone"),
     name: "Hailstone",
     lesson: "L3L9",

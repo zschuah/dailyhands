@@ -79,6 +79,17 @@ export const letterG: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Generation",
   },
   {
+    id: generateId("German"),
+    name: "German",
+    lesson: "L3L10",
+    images: getImages({
+      name: "germany",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=German",
+  },
+  {
     id: generateId("Germany (Country)"),
     name: "Germany (Country)",
     lesson: "L3L10",

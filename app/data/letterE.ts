@@ -313,6 +313,17 @@ export const letterE: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Equal%20sign%20(Mathematics)",
   },
   {
+    id: generateId("Error"),
+    name: "Error",
+    lesson: "L2L99",
+    images: getImages({
+      name: "error",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Error",
+  },
+  {
     id: generateId("Escape"),
     name: "Escape",
     lesson: "L3L3",
@@ -353,6 +364,17 @@ export const letterE: SignProps[] = [
     images: getImages({ name: "europe", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Europe%20(Place)",
     tags: ["place"],
+  },
+  {
+    id: generateId("Even"),
+    name: "Even",
+    lesson: "L2L99",
+    images: getImages({
+      name: "even",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Even",
   },
   {
     id: generateId("Evening"),

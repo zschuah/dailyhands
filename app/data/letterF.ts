@@ -548,6 +548,17 @@ export const letterF: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=For",
   },
   {
+    id: generateId("Forbid"),
+    name: "Forbid",
+    lesson: "L2L99",
+    images: getImages({
+      name: "forbid",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Forbid",
+  },
+  {
     id: generateId("Forest"),
     name: "Forest",
     lesson: "L3L3",
