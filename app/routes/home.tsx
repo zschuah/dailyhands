@@ -1,10 +1,13 @@
 import { useWindowScroll } from "@uidotdev/usehooks";
+import { useState } from "react";
 import { PiArrowFatLinesDownFill } from "react-icons/pi";
 import { twMerge } from "tailwind-merge";
-import waveImg from "~/assets/wave.webp";
 import CardTrio from "~/components/CardTrio";
+import HomeButtons, { type HoveredButton } from "~/components/HomeButtons";
+import HomeSketch from "~/components/HomeSketch";
 import NavbarIsland from "~/components/NavbarIsland";
 import { createMeta } from "~/utils/meta";
+import type { SketchFigure } from "~/utils/roughjs/specs";
 import type { Route } from "./+types/home";
 
 export function meta({}: Route.MetaArgs) {
@@ -14,10 +17,14 @@ export function meta({}: Route.MetaArgs) {
   });
 }
 
+const getFigure = (hovered: HoveredButton): SketchFigure =>
+  hovered === "learn" ? "cap" : hovered === "practice" ? "barbell" : "hand";
+
 export default function Home() {
   const [{ y }] = useWindowScroll();
   const currentY = y ?? 0;
   const isScrolled = currentY > 100;
+  const [hovered, setHovered] = useState<HoveredButton>(null);
 
   return (
     <>
@@ -37,13 +44,14 @@ export default function Home() {
               "rounded-3xl animate-[fadeIn_0.5s_ease-in]",
             )}
           >
+            <HomeSketch figure={getFigure(hovered)} />
             <p>Welcome! Welcome!</p>
-            <img className="w-60 h-60" src={waveImg} alt="👋" />
+            <HomeButtons onHover={setHovered} />
           </div>
         </div>
 
         <div className="absolute bottom-20 md:bottom-4 flex flex-col items-center animate-bounce select-none">
-          <p>Scroll down to start!</p>
+          <p>Scroll down to practice!</p>
           <PiArrowFatLinesDownFill className="text-3xl" />
         </div>
       </section>

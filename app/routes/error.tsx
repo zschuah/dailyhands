@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import catCryImg from "~/assets/cat_cry.webp";
+import catCryImg from "~/assets/cat-cry.webp";
 import { safeJsonParse } from "~/utils/helpers";
 import { createMeta } from "~/utils/meta";
 import type { Route } from "./+types/error";
