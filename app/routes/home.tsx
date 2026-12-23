@@ -18,7 +18,13 @@ export function meta({}: Route.MetaArgs) {
 }
 
 const getFigure = (hovered: HoveredButton): SketchFigure =>
-  hovered === "learn" ? "cap" : hovered === "practice" ? "barbell" : "hand";
+  hovered === "learn"
+    ? "cap"
+    : hovered === "practice"
+      ? "barbell"
+      : hovered === "bank"
+        ? "bank"
+        : "hand";
 
 export default function Home() {
   const [{ y }] = useWindowScroll();
