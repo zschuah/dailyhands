@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { getUniqueIntegers } from "~/utils/helpers";
 import { SIGN_LIST } from "~/utils/signList";
-import Card from "./Card";
+import Card from "~/components/Card";
+import InfoButton from "~/components/InfoButton";
 import { useAppContext } from "~/context/AppContext";
 
 const generateNewRound = () => {
@@ -119,13 +120,20 @@ const CardTrio = () => {
         ))}
       </section>
 
-      <button
-        className="btn btn-primary"
-        onClick={handleNextClick}
-        disabled={isFadingOut || !isReveal}
-      >
-        Next
-      </button>
+      <div className="space-x-2">
+        <InfoButton
+          href={CARD_LIST.find((card) => card.id === selectedId)?.link}
+          disabled={!isReveal}
+        />
+
+        <button
+          className="btn btn-primary"
+          onClick={handleNextClick}
+          disabled={isFadingOut || !isReveal}
+        >
+          Next
+        </button>
+      </div>
     </div>
   );
 };

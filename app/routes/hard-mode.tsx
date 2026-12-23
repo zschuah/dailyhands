@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
-import { PiInfo } from "react-icons/pi";
 import { twMerge } from "tailwind-merge";
 import Card from "~/components/Card";
+import InfoButton from "~/components/InfoButton";
 import NavbarIsland from "~/components/NavbarIsland";
 import { useAppContext } from "~/context/AppContext";
 import { getNormalised, getUniqueIntegers } from "~/utils/helpers";
@@ -150,18 +150,10 @@ export default function Bank() {
         </form>
 
         <div className="space-x-2">
-          <div
-            className="inline-block md:tooltip md:tooltip-bottom"
-            data-tip={isScored ? "View description and variants" : undefined}
-          >
-            <button
-              className="btn btn-square btn-info"
-              onClick={() => window.open(currentRound.sign.link, "_blank")}
-              disabled={!isScored}
-            >
-              <PiInfo className="text-2xl" />
-            </button>
-          </div>
+          <InfoButton
+            href={currentRound.sign.link}
+            disabled={!isScored}
+          />
 
           <button
             ref={nextBtnRef}
