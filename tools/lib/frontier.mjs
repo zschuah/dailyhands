@@ -11,6 +11,12 @@ import {
 import { WORD_ALIASES } from "./aliases.mjs";
 
 /**
+ * Maximum remaining words a frontier (letter) batch draws. Missing Word
+ * batches repair coverage bugs and are never capped.
+ */
+export const FRONTIER_BATCH_LIMIT = 30;
+
+/**
  * Every `frm-word` param stored in app/data, normalised.
  *
  * Links are the authoritative mapping from a bank entry to a site word; display
@@ -47,7 +53,10 @@ export async function fetchIndex({ indexPath } = {}) {
  *   work. They can only appear if a later word was inserted before its
  *   predecessors.
  * - `nextWord` / `nextLetter` / `nextBatchWords` are the immediate frontier
- *   chunk: every remaining word of the next letter, in site order.
+ *   chunk: up to FRONTIER_BATCH_LIMIT remaining words of the next letter, in
+ *   site order.
+ * - `nextLetterRemaining` counts every remaining word of that next letter,
+ *   before the cap is applied.
  * - `remainingByLetter` counts every remaining word after the frontier.
  */
 export function computeFrontier({
@@ -83,9 +92,11 @@ export function computeFrontier({
 
   const nextWord = remaining[0] || null;
   const nextLetter = nextWord ? nextWord.key.charAt(0) : null;
-  const nextBatchWords = nextWord
+  const nextLetterWords = nextWord
     ? remaining.filter((word) => word.key.charAt(0) === nextLetter)
     : [];
+  const nextBatchWords = nextLetterWords.slice(0, FRONTIER_BATCH_LIMIT);
+  const nextLetterRemaining = nextLetterWords.length;
 
   const remainingByLetter = {};
   for (const word of remaining) {
@@ -102,6 +113,7 @@ export function computeFrontier({
     nextWord,
     nextLetter,
     nextBatchWords,
+    nextLetterRemaining,
     remainingByLetter,
   };
 }

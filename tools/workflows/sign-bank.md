@@ -17,11 +17,15 @@ human gates, a few manual release steps.
   not planned work; the check should always report zero.
 - **Batch** — one extension run: `letterM`, then `letterN`, … Each batch record
   is stored with the date it started as a `YYMMDD-` prefix: `261216-letterM`,
-  `261216-letterN`, `261216-missing`. A re-run uses `261216-letterM2`; a
-  Missing Word batch uses `<YYMMDD>-missing`, and other letter-less batches use
-  a short descriptive suffix. `--letter` and bare `--batch` shorthands get
+  `261216-letterN`, `261216-missing`. A second batch for the same letter that
+  day uses `261216-letterM2` — a continuation chunk or a re-run; a Missing
+  Word batch uses `<YYMMDD>-missing`, and other letter-less batches use a
+  short descriptive suffix. `--letter` and bare `--batch` shorthands get
   today's prefix automatically.
-- **Letter batch** — a batch that adds every remaining word of the next letter.
+- **Letter batch** — a batch that adds up to 30 remaining words of the next
+  letter, in site order. A letter with more than 30 remaining words takes
+  several letter batches (`letterN`, `letterN2`, …) and is covered once none
+  of its words remain. Missing Word batches are not capped.
 - **Insertion** — a reviewed remaining word: chosen name, base, tags and
   variant, ready to become an entry.
 - **Word alias** — several words represented by one sign (`Feet`, `Foot`,
@@ -66,13 +70,14 @@ npm run signs:check -- --summary
 ```
 
 Fetches only the index and writes nothing. It reports coverage, missing words
-inside it, the next batch, and remaining words per letter. The `sgsl-check`
-skill wraps this.
+inside it, the next batch, and remaining words per letter. When the next letter
+has more than 30 words, the `Next:` line shows the chunk, e.g. `batch of 30 of
+43 word(s)`. The `sgsl-check` skill wraps this.
 
 ## 2. Run a batch
 
-The next batch is the next letter after the frontier. For `letterM` on 16 Dec
-2026 (batch id `261216-letterM`):
+The next batch is the next letter after the frontier, capped at 30 remaining
+words. For `letterM` on 16 Dec 2026 (batch id `261216-letterM`):
 
 ```bash
 npm run signs:check -- --letter M          # 1. remaining words (fetches each word page)
@@ -82,8 +87,16 @@ npm run signs:preview -- --letter M        # 2. download every variant + Step 1
 npm run signs:edit -- --letter M           # 3. build the review editor
 ```
 
+If the letter has more than 30 remaining words, this batch takes only the first
+30. After inserting it, the frontier sits mid-letter; run the next chunk with
+`--letter N --batch letterN2` (the record for `letterN` already exists, and the
+error hint says so). Each chunk follows the same five commands; the letter is
+complete once none of its words remain, and only then can the next letter
+start.
+
 When the quick check reports Missing Words inside coverage, start a missing
-batch instead of the next letter (default id `<YYMMDD>-missing`):
+batch instead of the next letter (default id `<YYMMDD>-missing`). A missing
+batch takes every missing word in one uncapped batch:
 
 ```bash
 npm run signs:check -- --missing           # 1. fetch the missing words

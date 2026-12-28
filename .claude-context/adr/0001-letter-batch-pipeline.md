@@ -20,6 +20,11 @@ made "missing" ambiguous.
 
 - A later letter cannot start before the previous one is complete; `check-signs`
   refuses instead of silently skipping ahead.
+- Amended 2026-12-28: a Letter batch draws at most 30 Remaining Words from the
+  next letter (`FRONTIER_BATCH_LIMIT` in `tools/lib/frontier.mjs`), so a large
+  letter advances the frontier in several batches (`letterN`, `letterN2`, …).
+  The prefix invariant and data-derived frontier are unchanged. Missing Word
+  batches are not capped, since they repair a coverage bug in one pass.
 - The data is the single source of coverage, so the quick check and the batch
   pipeline share one definition.
 - Two site words are deliberate aliases (the Foot pair) and are excluded from

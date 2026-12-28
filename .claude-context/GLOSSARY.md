@@ -28,14 +28,17 @@ _Avoid_: phase, job
 
 **Batch id**:
 The label of a **Batch**, prefixed with the date it was started as `YYMMDD-`:
-`261216-letterM`, `261216-letterM2` for a re-run, or `261216-missing` for a
+`261216-letterM`, `261216-letterM2` for the second batch of that letter that
+day — a continuation chunk or a re-run — or `261216-missing` for a
 **Missing Word** batch; other letter-less batches use a short descriptive
 suffix.
 _Avoid_: folder name, session
 
 **Letter batch**:
-A **Batch** that adds every remaining word of one letter — the letter of the
-first **Remaining Word** after the **Frontier**.
+A **Batch** that adds up to 30 **Remaining Words** of one letter — the letter
+of the first **Remaining Word** after the **Frontier** — in site order. A
+letter may take several Letter batches (`letterN`, `letterN2`, …) and counts
+as covered once none of its words remain. Missing Word batches are not capped.
 _Avoid_: alphabet, letter file
 
 **Missing Word**:

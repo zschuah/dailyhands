@@ -143,9 +143,14 @@ async function main() {
   const frontierLabel = state.frontierWord
     ? `${state.frontierWord.label} (#${state.frontierIndex + 1} of ${state.words.length})`
     : "(none)";
+  const chunkSize = state.nextBatchWords.length;
+  const sizeLabel =
+    state.nextLetterRemaining > chunkSize
+      ? `batch of ${chunkSize} of ${state.nextLetterRemaining} word(s)`
+      : `${chunkSize} word(s)`;
   const nextLabel = state.nextLetter
-    ? `${letterBatchId(state.nextLetter)} — ${state.nextBatchWords.length} word(s)` +
-      (state.nextBatchWords.length
+    ? `${letterBatchId(state.nextLetter)} — ${sizeLabel}` +
+      (chunkSize
         ? `: ${state.nextBatchWords[0].label} → ${state.nextBatchWords.at(-1).label}`
         : "")
     : "coverage complete";
@@ -201,7 +206,7 @@ async function main() {
     }
     if (letter !== state.nextLetter) {
       throw new Error(
-        `Next letter is still ${letterBatchId(state.nextLetter)} (${state.nextBatchWords.length} word(s)); ` +
+        `Next letter is still ${letterBatchId(state.nextLetter)} (${state.nextLetterRemaining} word(s)); ` +
           `letter ${letter.toUpperCase()} cannot start yet.`,
       );
     }
@@ -226,14 +231,20 @@ async function main() {
   if (fs.existsSync(remainingWordsPath) && !options.force) {
     throw new Error(
       `batch record already exists: ${remainingWordsPath}\n` +
-        `Use --batch ${batchId}2 for a re-run, or --force to overwrite.`,
+        `Use --batch ${batchId}2 to continue or re-run, or --force to overwrite.`,
     );
   }
 
   const isNew = !fs.existsSync(remainingWordsPath);
   fs.mkdirSync(paths.recordsDir, { recursive: true });
   if (isNew) resetScratch(options.signImages);
-  console.log(`\nLog: ${teeConsole(path.join(paths.recordsDir, "check.log"))}`);
+  if (!options.missing) {
+    const split = state.nextLetterRemaining > remainingWords.length;
+    console.log(
+      `\nBatch:     ${split ? `${remainingWords.length} of ${state.nextLetterRemaining}` : remainingWords.length} ${letter.toUpperCase()} word(s)`,
+    );
+  }
+  console.log(`Log: ${teeConsole(path.join(paths.recordsDir, "check.log"))}`);
 
   const results = new Array(remainingWords.length);
   let next = 0;
