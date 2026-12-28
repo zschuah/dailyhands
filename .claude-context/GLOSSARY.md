@@ -125,42 +125,25 @@ A bank entry with no **Class glossary** match (exact, **Similar word**, or
 alias); labelled `L1L99`, `L2L99` or `L3L99` at a chosen level.
 _Avoid_: untagged word, unmatched word
 
-**Unit**:
-The user-facing grouping of Bank entries, numbered `Unit 1` through `Unit 36`
-in curriculum/Terrain order. Every Bank entry belongs to exactly one Unit:
-named lessons map one-to-one, while each extra-word lesson (`LxL99`) is split
-across that level's remaining Units (3 for Level 1, 2 each for Levels 2 and
-3) by frozen first-letter ranges: a word joins the Unit whose letter range
-contains its first letter, and new words slot in the same way without moving
-existing assignments. **Lesson labels** remain internal teacher metadata.
-_Avoid_: lesson, study, stage
-
-**Completed unit**:
-A Unit whose learnable entries are all unlocked; starter Units 1–2 are
-completed from the start.
-_Avoid_: finished lesson, done
-
-**Current unit**:
-The earliest Unit in Terrain order that still has locked entries.
-_Avoid_: active lesson, next lesson
-
-**Belt**:
-The one-pass word-preview view for a Unit: a block sends the Unit’s learnable
-words one at a time as blank envelopes along a belt into a tray of five, runs
-once automatically on opening, then rests until the viewer goes back to the
-Terrain.
-_Avoid_: lesson belt, filmstrip
+**Upcoming lesson**:
+The earliest **Lesson label** in curriculum order — `L1L3` … `L1L11`, `L1L99`,
+`L2L1` … `L2L10`, `L2L99`, `L3L1` … `L3L10`, `L3L99` — that still has at least
+one unlearnt bank entry that is not in the **Starter set**.
+_Avoid_: next unit, current lesson
 
 **Starter set**:
 The bank entries every user has unlocked from the start: those labelled
-`L1L3` and `L1L4` (Units 1–2). Derived from the lesson labels, not stored per
-user.
+`L1L3`, `L1L4` and `L1L5`, the first three lessons of Level 1. They are
+treated as known and are never taught in Learn. Derived from the lesson
+labels, not stored per user.
 _Avoid_: initial 50, default signs
 
 **Learned sign**:
-A bank entry the user has ticked in Learn. Stored as the user's progress;
-combined with the starter set to give the unlocked set.
-_Avoid_: unlocked
+A bank entry the user has answered correctly in Learn. Learned state attaches
+to the **Bank entry**, not to its recording: two entries sharing one sign are
+learned separately. Stored as the user's progress; combined with the starter
+set to give the unlocked set.
+_Avoid_: unlocked, ticked
 
 **Unlocked**:
 A bank entry in the starter set or the user's learned signs. Every other
@@ -169,8 +152,9 @@ still locked or unlocked on its own.
 _Avoid_: available, open
 
 **Learn session**:
-A run of up to five words drawn when a Unit’s Belt opens: five random locked
-learnable entries of that Unit (or all of them if fewer remain), or five
-random learnable entries for re-learn on a completed Unit. The Belt previews
-the same subset; ticking an entry unlocks it and crossing leaves it locked.
+A run of up to ten words drawn from the **Upcoming lesson**: its unlearnt,
+non-starter entries in alphabetical order by name, first up to ten of them
+(all of them if fewer remain). A session never crosses into another lesson.
+It ends when every word in it is learned; a wrong answer leaves the word
+unlearned and in the session, to return later in the same session.
 _Avoid_: lesson, round

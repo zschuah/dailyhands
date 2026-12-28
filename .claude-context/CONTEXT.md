@@ -1,149 +1,139 @@
-# Roughjs homepage — shared understanding
+# Learn mode — shared understanding
 
-Dates: 2026-12-23 (steps 1–4)
-Status: **Steps 1–3 built (unstaged, no version bump). Step 4 shared understanding reached; no code yet.**
+Date: 2026-12-28
+Status: **Shared understanding reached (grilling session). No code yet — awaiting plan.**
 
-Supersedes [archive/2026-12-14-lesson-tagging-terrain.md](archive/2026-12-14-lesson-tagging-terrain.md):
-the Hairline Terrain, Belt and HomeChooser direction is scrapped (reverted in
-`09faf1d`). Learn is parked. Phase 1 lesson labels remain in
-`app/data/letter*.ts` unchanged. The whole plan of phases 1–4 is reopened,
-starting with the homepage and a roughjs visual language.
+Supersedes the Learn parts of
+[archive/2026-12-14-lesson-tagging-terrain.md](archive/2026-12-14-lesson-tagging-terrain.md).
+Units, the Hairline Terrain, the Belt and the HomeChooser stay scrapped. The
+`lesson` labels in `app/data/letter*.ts` remain the source of lessons.
 
-## Step 1 — roughjs waving hand
+## Build phases
 
-### Scope
+- **Phase 1 — Learn mode UI with a fixed session.** `/learn` route; Home
+  Learn button as a plain `Link` (not disabled yet). Session hardcoded to the
+  first 10 alphabetical `L1L6` words (16 entries), isolated in one
+  session-source function. `learnt`/resolved state lives only in the page
+  component (no persistence, no `AppContext`); Finish navigates home and
+  re-entering shows the same 10 fresh. `StudyProgress`, icon row, looping
+  `Card`, 4 same-lesson options, self-built drawer, `InfoButton`. No locking;
+  Bank/CardTrio/Hard Mode untouched.
+- **Phase 2 — Real state & locking.** `learnedIds` in `AppContext`
+  (`useSSRLocalStorage`), appended on correct click. Starter set
+  (`L1L3`–`L1L5`) + unlocked helpers; session source becomes earliest lesson
+  with unlearnt words → first 10 alphabetical; empty state + disabled Home
+  button when nothing is left. Navbar "Reset progress"; Bank locked tiles;
+  CardTrio/Hard Mode filtered to unlocked.
 
-- Touches **only** the welcome-card image in `app/routes/home.tsx`: the
-  roughjs waving-hand canvas replaces `wave.webp` (`<img className="w-60 h-60">`).
-- Rest of the homepage (welcome text, card layout, scroll hint, CardTrio), the
-  Bank, Hard Mode, data and tooling stay exactly as today. No chooser, no
-  Terrain/Belt.
-- No `VERSION_NUMBER` bump and no README changelog yet — the user wants to see
-  the hand first.
-- Later homepage steps are designed after the hand is reviewed.
+## Model
 
-### The drawing
+- **Lesson** = one existing `lesson` label. All 31 labels are lessons,
+  including `LxL99`. Curriculum order: `L1L3` … `L1L11`, `L1L99`, `L2L1` …
+  `L2L10`, `L2L99`, `L3L1` … `L3L10`, `L3L99`. Lesson labels are internal
+  teacher metadata and are never shown to the user.
+- **Starter set** = entries labelled `L1L3`, `L1L4`, `L1L5` (51 entries).
+  Unlocked from the start and treated as known; never taught in Learn.
+  Derived from lesson labels in code, not stored per user.
+- **Learnable pool** = `SIGN_LIST` minus starter set minus learned signs.
+- **Upcoming lesson** = earliest lesson in curriculum order with at least one
+  learnable word.
+- **Unlocked** = starter set ∪ learned signs. Everything else is **locked**.
+  Learned state attaches to a Bank entry, not to its sign recording: entries
+  sharing one sign (e.g. `Actor (Job)` / `Actress (Job)`) are learned
+  separately.
+- **Learn session** = up to 10 learnable words from the upcoming lesson:
+  sorted alphabetically by `name`, first 10 (or all remaining if fewer).
+  Never crosses into another lesson (small tail sessions accepted).
+  Deterministic order; no shuffle of session words.
 
-- A roughjs redraw of the exact 👋 figure in `app/assets/wave.webp`: same
-  silhouette, yellow fill, orange-brown outline (including the inner thumb
-  crease), darker gold shading patches, two grey-blue motion arcs per side
-  (top-right and bottom-left). Transparent background, sits on the zinc-200
-  card.
-- Style: **rough but tidy** — a childlike crayon feel that is clearly the same
-  emoji. Outline ~4–5 px with moderate wobble (`roughness` ≈ 1.5, slightly
-  open double pass); yellow fill as diagonal hachure strokes with a tight gap
-  so crayon texture and thin white gaps show; gold shading scribbled over
-  palm/thumb; motion arcs as thicker chalky grey-blue strokes. Palette sampled
-  from the asset.
-- Fixed seed so every visit produces the identical still.
+## Persistence
 
-### Rendering and behaviour
+- `learnedIds: string[]` (bank entry ids) in `AppContext`, backed by
+  `useSSRLocalStorage("learnedSigns", [])` — same pattern as `score`.
+- A correct answer appends the id immediately (leaving mid-session keeps
+  already-learnt words).
+- "Reset progress" item in the Navbar menu (beside "Reset score") with the
+  same `confirm()` guard; clears learned ids back to the starter set only.
+- Shared helper(s) derive the unlocked set / `hasUnlearnt` so Learn, Bank,
+  CardTrio and Hard Mode agree.
 
-- **Canvas 2D**, not SVG: one `<canvas className="w-60 h-60">` sized to the box
-  × `devicePixelRatio`, drawn in a `useEffect` with `requestAnimationFrame`;
-  stop the loop when finished and cancel on unmount. Replaces the `<img>`'s
-  `alt="👋"` with an accessible equivalent (`role="img"`, `aria-label="👋"`).
-- **Plays once per page load** on mount (after the card's `fadeIn` finishes).
-  Scrolling away and back does not replay; no replay control, no localStorage
-  flag. Navigating away mid-draw cancels; returning remounts and draws again.
-- **Timing** (revised — all three sketches run 2000 ms total, see Step 4):
-  wait 0.5 s for the card's `fadeIn` (first load only, outside the 2000 ms),
-  then 900 ms tracing the outline + thumb crease as one continuous pen stroke
-  → 650 ms yellow crayon fill as a single diagonal sweep along the hand's tilt
-  (bottom-left → top-right) → 200 ms gold shading patches → 250 ms for the
-  four motion arcs → stop on the still. No artificial pauses.
-- **No visible pen/crayon tip** or cursor — strokes grow from their start
-  point and the fill sweeps in.
-- **Reduced motion: out of scope** — the draw-in always runs.
+## Unlocking elsewhere
 
-## Step 2 — Learn / Practice buttons under the hand
+- **Bank**: all entries still listed. Locked entries are visibly locked —
+  dimmed/grayscale with a small lock icon, clicking does nothing (no GIF, no
+  link). Unlocked entries behave as today. The coverage bar stays as is.
+- **CardTrio (Practice)**: pool = `SIGN_LIST` filtered to unlocked.
+- **Hard Mode**: pool = `HARD_MODE_LIST` filtered to unlocked.
+- `PROBLEM_IDS` (`At (Preposition)`) stays in the Bank but is not learnable,
+  so it stays locked.
+- Learn does **not** change the global score.
 
-### Placement and layout
+## Entry points
 
-- Inside the existing welcome card, with the `Welcome! Welcome!` text below
-  the hand (column: hand → text → buttons). Card padding (`p-8`) and everything
-  else on the page unchanged.
-- The two buttons sit **side by side** in a `grid grid-cols-2 gap-3 w-full`
-  row, both `w-full` so they are the same width; the row is the same width as
-  the hand (240 px).
-- A small top margin (e.g. `mt-4`) separates the text from the button row.
+- New protected route `/learn` under `ProtectedRoute`.
+- Learn lives **only** on the home card (never in the Navbar menu).
+- Home **Learn** button becomes a `Link to="/learn"` (keeps hover sketch
+  handlers; clears hover on click like Practice).
+- When `hasUnlearnt` is false: the Home Learn button renders as a disabled
+  button (not a Link, no hover sketch); a direct `/learn` visit shows the
+  empty state.
 
-### Look
+## Screens
 
-- Same picks as the scrapped `HomeChooser` (Practice icon later changed from
-  `PiHandWaving` to `PiBarbell`): Learn = `btn btn-primary` +
-  `PiGraduationCap`; Practice = `btn btn-secondary` + `PiBarbell`
-  (`react-icons/pi`).
-- No descriptions — each button is a single horizontal row: icon (`size-6`/
-  `size-7`) + label (`text-lg font-semibold`), centred. Order: Learn on the
-  left, Practice on the right.
+Adopts PeepoDrink's Study approach and styles (read from
+`Desktop/Presto/peepodrink`), without `react-modern-drawer`.
 
-### Behaviour
+### Preview screen (entering `/learn`)
 
-- **Practice**: on click, `window.scrollTo({ top: document.body.scrollHeight,
-  behavior: "smooth" })` — the old handler verbatim, gliding to CardTrio at the
-  bottom.
-- **Learn**: no `onClick`, rendered as a normal active-looking button (not
-  `disabled`); clicking it does nothing for now — wired up in a later step.
+- Heading "Learn", no lesson label.
+- Line like "You'll learn these 10 words" + the session's words as text-only
+  chips/list in session order (alphabetical).
+- `Start` button (`btn btn-primary`).
+- **Empty state** (no learnable words left): message such as "You've learnt
+  every word currently in the bank" + a button back home.
 
-### Not changed
+### Question screen
 
-- Scroll-down hint, CardTrio, Bank, Hard Mode, data. No `VERSION_NUMBER` bump
-  or README changelog yet. Changes stay unstaged; visual checks are the user's.
+- Row of one `PiHandWavingFill` icon per unresolved session word above the
+  bar; one disappears when its word is answered correctly. Wrong answers keep
+  the icon. Sized to fit mobile.
+- `StudyProgress` bar (ported formula): `current` = resolved count, `total` =
+  session size, `wrongCount`, `isFinished`;
+  `initWidth = ((current + 1) / (total + 1)) * 100`,
+  `percent = isFinished ? 100 : initWidth * 0.9 ** wrongCount`;
+  `w-60 h-4` rounded track, fill `bg-secondary`, `bg-accent` when
+  `!isFinished && wrongCount > 0`, `bg-primary` when finished, 500 ms
+  transition.
+- Sign via `Card`: `variant="spinner"`, `isSelected` true (GIF loops), no-op
+  `handleCardClick`, `cursor-auto`, `isReveal={false}` always,
+  `isCorrect={false}` — no card reveal/glow; the drawer is the only feedback.
+- 4 option buttons stacked vertically, PeepoDrink `MyChoice` style
+  (`btn btn-secondary w-60`), displaying each word's full `name`.
+- Options = the answer + 3 distractors from the **same lesson** (learned or
+  not), excluding any entry whose `images.imageAnimated` equals the answer's
+  (same-sign twins never appear as distractors). Shuffled per question,
+  memoised so they don't shuffle while on the same question.
 
-## Step 3 — hover swaps the hand for a roughjs icon sketch
+## Round resolution (PeepoDrink flow)
 
-### Trigger (mouse hover only)
+- Every option click opens a bottom drawer (own component, fixed bottom panel
+  + dimmed overlay + slide transition; no library).
+- **Correct** (`bg-secondary`): title "Correct!", line "The word is {name}",
+  `Next` button + `InfoButton` for the sign. On Next: word marked learned,
+  removed from the session list, `wrongCount` reset to 0.
+- **Wrong** (`bg-accent`): title "Wrong", line "The word is {name}" (the
+  correct word), `Next` button + `InfoButton`. `wrongCount` increments; on
+  Next the word stays in the session list and the remaining list is shuffled
+  (a different sign may come next).
+- **Finished** (`bg-primary`): title "Finished" (session complete), `Finish`
+  button only (no info button) → navigates home (`/`). Shown when the last
+  remaining word is answered correctly.
+- Clicking the overlay / Esc triggers the same action as Next/Finish.
 
-- Hovering **Learn** swaps the canvas to a roughjs sketch of the graduation
-  cap (per `PiGraduationCap`); hovering **Practice** swaps to the barbell (per
-  `PiBarbell`).
-- Mouse hover only — keyboard focus does nothing; touch gets no special
-  handling (use `onPointerEnter`/`onPointerLeave` filtered to
-  `pointerType === "mouse"` so synthesised tap-hovers don't fire).
-- Hover swaps start **immediately** — no 0.5 s load delay. Hovering a button at
-  any time (even mid-draw of the hand or the other icon) blanks the canvas and
-  starts that icon from blank.
-- On pointer leave, the **hand replays its full draw-in from blank
-  immediately** (not a still). Hovering the other button directly just starts
-  that icon from blank.
-- After an icon finishes it holds as its still until the pointer leaves.
+## Explicitly not in this change
 
-### Style and drawing
-
-- Shapes hand-authored as roughjs parts in the 240 × 240 canvas, centred:
-  cap traced after the Noto-style 3D emoji `app/assets/graduation-cap.webp`
-  (charcoal diamond board, lighter bevel edges, dark top rim band, grey base
-  body, grey button, gold tassel cord across the board, knot and fringe);
-  barbell = bar + four plates mimicking the Phosphor icon.
-- Emoji-style palettes (not the button colours), outlines darker same hue:
-  - **Learn cap**: charcoal board (`#3F3F3F`), near-black base/rim
-    (`#343434`/`#242424`), grey bevel (`#8C8C8C`) and button (`#7A7A7A`),
-    golden tassel (`#F4B71B`, outline `#B07410`).
-  - **Practice barbell**: steel blue-grey plates (`#8E9AAD`), dark slate
-    bar/collars (`#4A5568`), charcoal outline.
-- Same rhythm as the hand, two beats, 2000 ms total (see Step 4): 1000 ms
-  tracing the icon's ink/outline strokes in the darker colour → 1000 ms one
-  diagonal crayon hachure sweep (same ease, sweep angle, fixed seeds) colouring
-  the main fill and the accent → still. No motion arcs or separate shading
-  pass.
-- No start delay for hover swaps.
-
-### Accessibility and scope
-
-- Canvas `aria-label` follows the active figure: `wave`, `Graduation cap`,
-  `Barbell`.
-- Buttons keep their daisyUI look and handlers (Learn inert, Practice scrolls
-  down); nothing else on the homepage or app changes.
-- No reduced-motion handling, no version bump / README entry; changes stay
-  unstaged and visual checks are the user's.
-
-## Step 4 — uniform 2000 ms sketch duration
-
-- All three sketches (hand, cap, barbell) take **2000 ms** from blank to still.
-- Rounded beat split: hand 900 (outline + crease) / 650 (yellow fill) / 200
-  (shading) / 250 (motion arcs); cap and barbell 1000 (ink trace) / 1000
-  (hachure fill).
-- The hand's 500 ms first-load start delay (card `fadeIn`) stays **outside**
-  the 2000 ms — that one draw ends at 2.5 s; every hover-triggered draw ends at
-  exactly 2.0 s.
+- No `VERSION_NUMBER` bump and no README changelog/Features edit for now.
+- No re-learn mode on completed lessons.
+- No Unit/Terrain/Belt/Hairline code returns.
+- No score changes in Learn.
+- No new icon system; reuse `PiHandWavingFill` from `react-icons/pi`.
