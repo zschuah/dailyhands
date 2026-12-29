@@ -93,7 +93,7 @@ export default function Bank() {
   const seenLetters = new Set<string>();
 
   return (
-    <div className="bg-zinc-300 min-h-dvh grid place-items-center gap-8 p-8 pb-40">
+    <div className="bg-base-300 min-h-dvh grid place-items-center gap-8 p-8 pb-40">
       <NavbarIsland isScrolled isHidden={isNavHidden} />
       <LetterScrubber letters={AVAILABLE_LETTERS} />
 
@@ -194,7 +194,7 @@ export default function Bank() {
 
       <button
         className={twMerge(
-          "fixed bottom-20 right-5 bg-zinc-800/50 rounded-full p-4 cursor-pointer",
+          "fixed bottom-20 right-5 bg-neutral/50 rounded-full p-4 cursor-pointer",
           "scale-100 transition duration-500",
           isNavHidden && "scale-0",
         )}
@@ -205,7 +205,7 @@ export default function Bank() {
           });
         }}
       >
-        <PiArrowFatLinesUpFill className="text-3xl text-white" />
+        <PiArrowFatLinesUpFill className="text-3xl text-neutral-content" />
       </button>
     </div>
   );

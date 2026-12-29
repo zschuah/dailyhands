@@ -101,7 +101,7 @@ export default function Bank() {
     <div
       className={twMerge(
         "min-h-dvh grid place-items-center",
-        "bg-linear-to-b from-zinc-300 to-orange-500",
+        "bg-base-300",
       )}
     >
       <NavbarIsland isScrolled />

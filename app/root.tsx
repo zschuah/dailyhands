@@ -32,7 +32,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
 
   return (
-    <html lang="en">
+    <html lang="en" data-theme="caramellatte">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -58,7 +58,7 @@ export default function App() {
       <Outlet />
 
       <div className="fixed bottom-5 right-5 md:right-10 select-none">
-        <p className="text-zinc-500/50 font-mono text-xs md:text-sm">
+        <p className="text-base-content/40 font-mono text-xs md:text-sm">
           {VERSION_NUMBER}
         </p>
       </div>

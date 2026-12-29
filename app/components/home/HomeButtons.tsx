@@ -1,9 +1,5 @@
 import type { PointerEvent } from "react";
-import {
-  PiBankFill,
-  PiBarbell,
-  PiGraduationCap,
-} from "react-icons/pi";
+import { PiBankFill, PiBarbell, PiGraduationCap } from "react-icons/pi";
 import { Link } from "react-router";
 
 export type HoveredButton = "learn" | "practice" | "bank" | null;
@@ -47,7 +43,7 @@ const HomeButtons = ({ onHover }: Props) => {
       </Link>
       <Link
         to="/bank"
-        className={`btn btn-accent ${buttonClass}`}
+        className={`btn btn-secondary ${buttonClass}`}
         onPointerEnter={handlePointerEnter("bank")}
         onPointerLeave={handlePointerLeave}
       >
@@ -56,7 +52,7 @@ const HomeButtons = ({ onHover }: Props) => {
       </Link>
       <button
         type="button"
-        className={`btn btn-secondary col-span-2 ${buttonClass}`}
+        className={`btn btn-accent col-span-2 ${buttonClass}`}
         onPointerEnter={handlePointerEnter("practice")}
         onPointerLeave={handlePointerLeave}
         onClick={handlePractice}

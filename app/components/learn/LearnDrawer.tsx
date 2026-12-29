@@ -12,9 +12,9 @@ type Props = {
 };
 
 const STYLES: Record<LearnDrawerStatus, { panel: string; title: string }> = {
-  correct: { panel: "bg-secondary text-secondary-content", title: "Correct!" },
-  wrong: { panel: "bg-accent text-accent-content", title: "Wrong" },
-  finished: { panel: "bg-primary text-primary-content", title: "Finished" },
+  correct: { panel: "bg-success text-success-content", title: "Correct!" },
+  wrong: { panel: "bg-error text-error-content", title: "Wrong" },
+  finished: { panel: "bg-secondary text-secondary-content", title: "Finished" },
 };
 
 const LearnDrawer = ({ status, word, onNext }: Props) => {
@@ -73,10 +73,10 @@ const LearnDrawer = ({ status, word, onNext }: Props) => {
             </h2>
             <p className="text-center">The word is {snapshot.word.name}.</p>
             <div className="flex space-x-2">
+              <InfoButton href={snapshot.word.link} />
               <button type="button" className="btn w-40" onClick={onNext}>
                 {isFinished ? "Finish" : "Next"}
               </button>
-              {!isFinished && <InfoButton href={snapshot.word.link} />}
             </div>
           </>
         )}

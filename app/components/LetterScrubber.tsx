@@ -95,8 +95,8 @@ const LetterScrubber = ({ letters }: Props) => {
           className={twMerge(
             "fixed -translate-x-1/2 -translate-y-full",
             "pointer-events-none flex h-14 w-14 items-center justify-center",
-            "rounded-2xl bg-zinc-800/90",
-            "text-3xl font-bold text-white",
+            "rounded-2xl bg-neutral/90",
+            "text-3xl font-bold text-neutral-content",
           )}
         >
           {scrub.letter.toUpperCase()}
@@ -110,15 +110,15 @@ const LetterScrubber = ({ letters }: Props) => {
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
         onLostPointerCapture={handlePointerEnd}
-        className="flex flex-col items-center gap-px rounded-full bg-zinc-200/85 px-1 py-2"
+        className="flex flex-col items-center gap-px rounded-full bg-base-200/85 px-1 py-2"
       >
         {letters.map((letter) => (
           <span
             key={letter}
             className={twMerge(
               "flex h-5 w-5 items-center justify-center rounded-full",
-              "text-[10px] font-semibold leading-none text-zinc-600",
-              scrub?.letter === letter && "bg-zinc-800 text-white",
+              "text-[10px] font-semibold leading-none text-base-content/60",
+              scrub?.letter === letter && "bg-neutral text-neutral-content",
             )}
           >
             {letter.toUpperCase()}

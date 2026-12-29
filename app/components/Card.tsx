@@ -46,7 +46,7 @@ const Card = ({
       className={twMerge(
         "relative overflow-hidden flex justify-center items-end",
         "h-14 md:w-20 md:h-auto",
-        "bg-zinc-800 rounded-2xl md:rounded-3xl shadow-lg cursor-pointer",
+        "bg-neutral rounded-2xl md:rounded-3xl shadow-lg cursor-pointer",
         "transition-all duration-700",
         isSelected && "h-60 md:w-150",
         className,
@@ -69,7 +69,7 @@ const Card = ({
                 src={imageStatic}
                 alt={name}
               />
-              <div className="absolute inset-0 bg-zinc-800/50 grid place-items-center">
+              <div className="absolute inset-0 bg-neutral/50 grid place-items-center">
                 <span className="loading loading-spinner loading-xl text-secondary"></span>
               </div>
             </>
@@ -102,7 +102,7 @@ const Card = ({
 
         <h3
           className={twMerge(
-            "p-4 text-center text-xl md:text-3xl font-bold text-slate-100 drop-shadow",
+            "p-4 text-center text-xl md:text-3xl font-bold text-neutral-content drop-shadow",
             "truncate select-none",
             "opacity-0 translate-y-2 transition duration-500",
             // Mobile condition: Reveals whenever isReveal is true

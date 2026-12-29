@@ -86,7 +86,7 @@ export default function Learn() {
   };
 
   return (
-    <div className="relative min-h-dvh bg-zinc-300">
+    <div className="relative min-h-dvh bg-base-300">
       <NavbarIslandLogo
         className={twMerge(
           "absolute left-1/2 -translate-x-1/2 z-30",
@@ -109,7 +109,7 @@ export default function Learn() {
         {stage === "preview" ? (
           <>
             <p>You'll learn these {session.length} words</p>
-            <ul className="menu w-full max-w-md bg-zinc-200 rounded-2xl shadow-md">
+            <ul className="menu w-full max-w-md bg-base-200 rounded-2xl shadow-md">
               {session.map((word) => (
                 <li key={word.id}>
                   <a
@@ -166,7 +166,7 @@ export default function Learn() {
                   <button
                     key={option.id}
                     type="button"
-                    className="btn btn-secondary w-60"
+                    className="btn btn-primary w-60"
                     onClick={() => handleOptionClick(option)}
                   >
                     {option.name}

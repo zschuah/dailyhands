@@ -38,7 +38,7 @@ export default function Home() {
       <section
         className={twMerge(
           "min-h-screen grid place-items-center relative",
-          "bg-zinc-300",
+          "bg-base-300",
         )}
       >
         <NavbarIsland isScrolled={isScrolled} />
@@ -46,7 +46,7 @@ export default function Home() {
         <div className="-mt-20 md:mt-0">
           <div
             className={twMerge(
-              "text-center flex flex-col items-center bg-zinc-200 p-8",
+              "text-center flex flex-col items-center bg-base-200 p-8",
               "rounded-3xl animate-[fadeIn_0.5s_ease-in]",
             )}
           >
@@ -66,7 +66,7 @@ export default function Home() {
       <section
         className={twMerge(
           "min-h-dvh grid place-items-center",
-          "bg-linear-to-b from-zinc-300 to-orange-300",
+          "bg-base-300",
         )}
       >
         <CardTrio />

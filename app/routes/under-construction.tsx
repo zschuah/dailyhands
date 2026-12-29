@@ -46,10 +46,10 @@ export default function UnderConstruction() {
   }, [isSuccess]);
 
   return (
-    <div className="bg-zinc-300 min-h-dvh grid place-items-center">
+    <div className="bg-base-300 min-h-dvh grid place-items-center">
       <div
         className={twMerge(
-          "text-center flex flex-col items-center bg-zinc-200 p-8 rounded-3xl",
+          "text-center flex flex-col items-center bg-base-200 p-8 rounded-3xl",
           isSuccess && "opacity-0 translate-y-2 transition duration-500",
         )}
       >

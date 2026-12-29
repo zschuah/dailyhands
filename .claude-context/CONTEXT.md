@@ -145,16 +145,16 @@ Adopts PeepoDrink's Study approach and styles (read from
   aware). Flat top edge (no rounding), `shadow-2xl`, content anchored to the
   top padding (`p-5 flex flex-col items-center gap-2`); title
   `text-3xl font-semibold`.
-- **Correct** (`bg-secondary`): title "Correct!", line "The word is {name}",
-  `Next` button + `InfoButton` for the sign. On Next: word marked learned,
+- **Correct** (`bg-success`): title "Correct!", line "The word is {name}",
+  `InfoButton` for the sign + `Next` button. On Next: word marked learned,
   removed from the session list, `wrongCount` reset to 0.
-- **Wrong** (`bg-accent`): title "Wrong", line "The word is {name}" (the
-  correct word), `Next` button + `InfoButton`. On Next: `wrongCount`
+- **Wrong** (`bg-error`): title "Wrong", line "The word is {name}" (the
+  correct word), `InfoButton` + `Next` button. On Next: `wrongCount`
   increments, the word stays in the session list, and the remaining list is
   shuffled (any remaining word may come next, including the same one).
-- **Finished** (`bg-primary`): title "Finished", line "The word is {name}",
-  `Finish` button only (no `InfoButton`) → navigates home (`/`). Shown when
-  the last remaining word is answered correctly.
+- **Finished** (`bg-secondary`): title "Finished", line "The word is {name}",
+  `InfoButton` + `Finish` button → navigates home (`/`). Shown when the last
+  remaining word is answered correctly.
 - Clicking the overlay / Esc triggers the same action as Next/Finish.
 
 ## Explicitly not in this change

@@ -17,7 +17,7 @@ const StudyProgress = ({
   const percentWidth = isFinished ? 100 : initWidth * Math.pow(0.9, wrongCount);
 
   return (
-    <div className="flex w-60 h-4 bg-slate-200 rounded-full overflow-hidden">
+    <div className="flex w-60 h-4 bg-base-100 rounded-full overflow-hidden">
       <div
         className={twMerge(
           "rounded-full bg-secondary",
