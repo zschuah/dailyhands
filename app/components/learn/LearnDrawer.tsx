@@ -13,8 +13,11 @@ type Props = {
 
 const STYLES: Record<LearnDrawerStatus, { panel: string; title: string }> = {
   correct: { panel: "bg-success text-success-content", title: "Correct!" },
-  wrong: { panel: "bg-error text-error-content", title: "Wrong" },
-  finished: { panel: "bg-secondary text-secondary-content", title: "Finished" },
+  wrong: { panel: "bg-error text-error-content", title: "That is incorrect." },
+  finished: {
+    panel: "bg-secondary text-secondary-content",
+    title: "Congratulations! You have completed the lesson.",
+  },
 };
 
 const LearnDrawer = ({ status, word, onNext }: Props) => {
