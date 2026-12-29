@@ -57,7 +57,7 @@ export default function App() {
       <NavbarMenu />
       <Outlet />
 
-      <div className="fixed bottom-5 right-5 md:right-10 select-none">
+      <div className="fixed bottom-5 right-5 z-60 pointer-events-none select-none md:right-10">
         <p className="text-base-content/40 font-mono text-xs md:text-sm">
           {VERSION_NUMBER}
         </p>

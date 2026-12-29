@@ -1,4 +1,5 @@
 import { PiInfo } from "react-icons/pi";
+import { twMerge } from "tailwind-merge";
 
 type Props = {
   href?: string;
@@ -6,19 +7,24 @@ type Props = {
 };
 
 const InfoButton = ({ href, disabled }: Props) => {
+  const isDisabled = disabled || !href;
+
   return (
     <div
       className="inline-block md:tooltip md:tooltip-bottom"
-      data-tip={disabled ? undefined : "View description and variants"}
+      data-tip={isDisabled ? undefined : "View description and variants"}
     >
-      <button
-        type="button"
-        className="btn btn-square btn-info"
-        onClick={() => window.open(href, "_blank")}
-        disabled={disabled}
+      <a
+        href={isDisabled ? undefined : href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={twMerge(
+          "btn btn-square btn-info",
+          isDisabled && "btn-disabled",
+        )}
       >
         <PiInfo className="text-2xl" />
-      </button>
+      </a>
     </div>
   );
 };

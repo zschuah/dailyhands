@@ -111,7 +111,7 @@ export default function Bank() {
       <NavbarIsland isScrolled isHidden={isNavHidden} />
       <LetterScrubber letters={AVAILABLE_LETTERS} />
 
-      <h2 className="text-5xl pt-20">Bank</h2>
+      <h2 className="text-5xl pt-20 select-none">Bank</h2>
 
       <div className="flex flex-col items-center gap-4">
         <ProgressCircular
