@@ -132,40 +132,40 @@ _Avoid_: untagged word, unmatched word
 The user-facing grouping of bank entries by **Lesson label**: one Unit per
 distinct label, numbered from 1 in curriculum order (`L1L3` is Unit 1, `L1L4`
 is Unit 2, …; the extra-word labels `L1L99`, `L2L99`, `L3L99` are ordinary
-Units). A Unit's progress counts its **Unlocked** entries out of all its
-entries. The **Upcoming lesson**'s Unit is the only one that can be taught
-next; the **Starter set** forms Units 1–3.
+Units). A Unit's progress counts its **Learned sign**s out of all its entries.
+The **Upcoming lesson**'s Unit is the only one that can be taught next; the
+**Starter unit** is Unit 1.
 _Avoid_: lesson, chapter, module
 
 **Upcoming lesson**:
 The earliest **Lesson label** in curriculum order — `L1L3` … `L1L11`, `L1L99`,
 `L2L1` … `L2L10`, `L2L99`, `L3L1` … `L3L10`, `L3L99` — that still has at least
-one unlearnt bank entry that is not in the **Starter set**.
+one unlearnt bank entry.
 _Avoid_: next unit, current lesson
 
-**Starter set**:
-The bank entries every user has unlocked from the start: those labelled
-`L1L3`, `L1L4` and `L1L5`, the first three lessons of Level 1. They are
-treated as known and are never taught in Learn; they form Units 1–3 and show
-as completed. Derived from the lesson labels, not stored per user.
-_Avoid_: initial 50, default signs
+**Starter unit**:
+The bank entries every user has unlocked from the start: Unit 1, labelled
+`L1L3`. It keeps Practice, Bank and Hard Mode playable before anything is
+learned, but is not treated as known: it is still taught first in Learn.
+Derived from the lesson label, not stored per user.
+_Avoid_: starter set, initial 50, default signs
 
 **Learned sign**:
 A bank entry the user has answered correctly in Learn. Learned state attaches
 to the **Bank entry**, not to its recording: two entries sharing one sign are
-learned separately. Stored as the user's progress; combined with the starter
-set to give the unlocked set.
+learned separately. Stored as the user's progress; combined with the Starter
+unit to give the unlocked set.
 _Avoid_: unlocked, ticked
 
 **Unlocked**:
-A bank entry in the starter set or the user's learned signs. Every other
+A bank entry in the **Starter unit** or the user's learned signs. Every other
 entry is **Locked**. An entry sharing a recording with an unlocked entry is
 still locked or unlocked on its own.
 _Avoid_: available, open
 
 **Learn session**:
 A run of up to ten words drawn from the **Upcoming lesson**'s **Unit**: its
-unlearnt, non-starter entries in alphabetical order by name, first up to ten
+unlearnt entries in alphabetical order by name, first up to ten
 of them (all of them if fewer remain). A session never crosses into another
 lesson, so a Unit with more unlearnt entries than that takes several sessions.
 It ends when every word in it is learned; a wrong answer leaves the word

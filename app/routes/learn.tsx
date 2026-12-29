@@ -6,7 +6,7 @@ import ProgressCircular from "~/components/ProgressCircular";
 import { useAppContext } from "~/context/AppContext";
 import {
   UNITS,
-  getUnlockedCount,
+  getLearnedCount,
   getUnlockedIds,
   getUpcomingUnit,
 } from "~/utils/learnSession";
@@ -23,9 +23,10 @@ export default function Learn() {
   const { learnedIds } = useAppContext();
 
   const unlockedIds = useMemo(() => getUnlockedIds(learnedIds), [learnedIds]);
+  const learnedIdSet = useMemo(() => new Set(learnedIds), [learnedIds]);
   const upcomingUnit = useMemo(() => getUpcomingUnit(learnedIds), [learnedIds]);
-  const upcomingUnlockedCount = upcomingUnit
-    ? getUnlockedCount(upcomingUnit, unlockedIds)
+  const upcomingLearnedCount = upcomingUnit
+    ? getLearnedCount(upcomingUnit, learnedIdSet)
     : 0;
 
   return (
@@ -47,15 +48,15 @@ export default function Learn() {
               })
             }
           >
-            {upcomingUnlockedCount > 0 ? "Continue" : "Start"} Unit{" "}
+            {upcomingLearnedCount > 0 ? "Continue" : "Start"} Unit{" "}
             {upcomingUnit.number}
           </button>
         )}
 
         <ul className="grid grid-cols-3 sm:grid-cols-5 gap-3 w-full max-w-md">
           {UNITS.map((unit) => {
-            const unlockedCount = getUnlockedCount(unit, unlockedIds);
-            const isCompleted = unlockedCount === unit.words.length;
+            const learnedCount = getLearnedCount(unit, learnedIdSet);
+            const isCompleted = learnedCount === unit.words.length;
 
             return (
               <li
@@ -78,7 +79,7 @@ export default function Learn() {
                   ) : (
                     <progress
                       className="progress progress-success w-full"
-                      value={unlockedCount}
+                      value={learnedCount}
                       max={unit.words.length}
                     />
                   )}

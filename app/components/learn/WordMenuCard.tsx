@@ -4,16 +4,16 @@ import type { SignProps } from "~/utils/types";
 type Props = {
   title: string;
   words: SignProps[];
-  unlockedIds?: Set<string>;
+  learnedIds?: Set<string>;
 };
 
-const WordMenuCard = ({ title, words, unlockedIds }: Props) => {
+const WordMenuCard = ({ title, words, learnedIds }: Props) => {
   return (
     <section className="w-full max-w-md bg-base-200 rounded-2xl shadow-md p-6">
       <h2 className="text-center text-xl font-semibold mb-2">{title}</h2>
       <ul className="menu w-full">
         {words.map((word) => {
-          const isUnlocked = unlockedIds?.has(word.id) ?? false;
+          const isLearned = learnedIds?.has(word.id) ?? false;
 
           return (
             <li key={word.id}>
@@ -23,7 +23,7 @@ const WordMenuCard = ({ title, words, unlockedIds }: Props) => {
                 rel="noreferrer"
                 className="justify-center gap-2 text-lg md:text-xl"
               >
-                {isUnlocked && (
+                {isLearned && (
                   <PiCheckCircleFill
                     className="text-lg text-success shrink-0"
                     role="img"

@@ -1,7 +1,7 @@
 import { SIGN_LIST } from "~/utils/signList";
 import type { SignProps } from "~/utils/types";
 
-const STARTER_LESSONS = ["L1L3", "L1L4", "L1L5"];
+const STARTER_LESSON = "L1L3";
 const SESSION_SIZE = 10;
 const OPTION_COUNT = 4;
 
@@ -24,7 +24,7 @@ export const shuffle = <T>(items: T[]): T[] => {
 export const getUnlockedSigns = (learnedIds: string[]): SignProps[] => {
   const learned = new Set(learnedIds);
   return SIGN_LIST.filter(
-    (sign) => STARTER_LESSONS.includes(sign.lesson) || learned.has(sign.id),
+    (sign) => sign.lesson === STARTER_LESSON || learned.has(sign.id),
   );
 };
 
@@ -66,18 +66,16 @@ export const getUnitByNumber = (unitNumber: number): Unit | undefined => {
   return UNITS.find((unit) => unit.number === unitNumber);
 };
 
-export const getUnlockedCount = (
+export const getLearnedCount = (
   unit: Unit,
-  unlockedIds: Set<string>,
-): number => unit.words.filter((word) => unlockedIds.has(word.id)).length;
+  learnedIds: Set<string>,
+): number => unit.words.filter((word) => learnedIds.has(word.id)).length;
 
 export const getUpcomingUnit = (learnedIds: string[]): Unit | null => {
   const learned = new Set(learnedIds);
   return (
-    UNITS.find(
-      (unit) =>
-        !STARTER_LESSONS.includes(unit.lesson) &&
-        unit.words.some((word) => !learned.has(word.id)),
+    UNITS.find((unit) =>
+      unit.words.some((word) => !learned.has(word.id)),
     ) ?? null
   );
 };
@@ -88,9 +86,7 @@ export const getUnitSession = (
 ): SignProps[] => {
   const learned = new Set(learnedIds);
   return unit.words
-    .filter(
-      (sign) => !STARTER_LESSONS.includes(sign.lesson) && !learned.has(sign.id),
-    )
+    .filter((sign) => !learned.has(sign.id))
     .sort((a, b) => a.name.localeCompare(b.name))
     .slice(0, SESSION_SIZE);
 };

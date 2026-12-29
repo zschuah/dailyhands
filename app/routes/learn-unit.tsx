@@ -11,11 +11,10 @@ import ProgressLinear from "~/components/learn/ProgressLinear";
 import WordMenuCard from "~/components/learn/WordMenuCard";
 import { useAppContext } from "~/context/AppContext";
 import {
+  getLearnedCount,
   getOptions,
   getUnitByNumber,
   getUnitSession,
-  getUnlockedCount,
-  getUnlockedIds,
   getUpcomingUnit,
   shuffle,
 } from "~/utils/learnSession";
@@ -38,7 +37,7 @@ export default function LearnUnit() {
   const slugMatch = UNIT_SLUG_PATTERN.exec(unitSlug ?? "");
   const unit = slugMatch ? getUnitByNumber(Number(slugMatch[1])) : undefined;
 
-  const unlockedIds = useMemo(() => getUnlockedIds(learnedIds), [learnedIds]);
+  const learnedIdSet = useMemo(() => new Set(learnedIds), [learnedIds]);
   const upcomingUnit = useMemo(() => getUpcomingUnit(learnedIds), [learnedIds]);
 
   const [activeSession, setActiveSession] = useState<SignProps[] | null>(null);
@@ -149,8 +148,8 @@ export default function LearnUnit() {
 
   if (!unit) return null;
 
-  const unlockedCount = getUnlockedCount(unit, unlockedIds);
-  const isCompleted = unlockedCount === unit.words.length;
+  const learnedCount = getLearnedCount(unit, learnedIdSet);
+  const isCompleted = learnedCount === unit.words.length;
 
   return (
     <div className="relative min-h-dvh bg-base-300">
@@ -170,7 +169,7 @@ export default function LearnUnit() {
             {!isCompleted && (
               <progress
                 className="progress progress-success w-60"
-                value={unlockedCount}
+                value={learnedCount}
                 max={unit.words.length}
               />
             )}
@@ -186,7 +185,7 @@ export default function LearnUnit() {
                   className="btn btn-primary"
                   onClick={handleStart}
                 >
-                  {unlockedCount > 0 ? "Continue" : "Start"}
+                  {learnedCount > 0 ? "Continue" : "Start"}
                 </button>
               )}
             </div>
@@ -194,7 +193,7 @@ export default function LearnUnit() {
             <WordMenuCard
               title={`${unit.words.length} words`}
               words={unit.words}
-              unlockedIds={unlockedIds}
+              learnedIds={learnedIdSet}
             />
           </>
         ) : (
