@@ -9,11 +9,12 @@ import LearnDrawer, {
 } from "~/components/learn/LearnDrawer";
 import StudyProgress from "~/components/learn/StudyProgress";
 import WordMenuCard from "~/components/learn/WordMenuCard";
+import { useAppContext } from "~/context/AppContext";
 import {
-  PHASE_ONE_LESSON,
   getLearnSession,
   getLessonPool,
   getOptions,
+  hasUnlearnt,
   shuffle,
 } from "~/utils/learn";
 import { safeJsonStringify } from "~/utils/helpers";
@@ -27,14 +28,35 @@ export function meta({}: Route.MetaArgs) {
 
 export default function Learn() {
   const navigate = useNavigate();
-  const [session] = useState<SignProps[]>(() => getLearnSession());
-  const pool = useMemo(() => getLessonPool(PHASE_ONE_LESSON), []);
+  const { learnedIds, setLearnedIds } = useAppContext();
+
+  const previewSession = useMemo(
+    () => getLearnSession(learnedIds),
+    [learnedIds],
+  );
+  const [activeSession, setActiveSession] = useState<SignProps[] | null>(null);
+  const session = activeSession ?? previewSession;
+
+  const pool = useMemo(
+    () =>
+      activeSession?.[0] ? getLessonPool(activeSession[0].lesson) : [],
+    [activeSession],
+  );
+
   const [stage, setStage] = useState<"preview" | "question">("preview");
   const [studyList, setStudyList] = useState<SignProps[]>([]);
+  const [sessionLearntIds, setSessionLearntIds] = useState<string[]>([]);
   const [wrongCount, setWrongCount] = useState(0);
   const [drawerStatus, setDrawerStatus] = useState<LearnDrawerStatus | null>(
     null,
   );
+
+  // Only redirect from the preview; a session in progress (incl. its final
+  // word) still gets to finish and reach the dashboard.
+  const shouldRedirect = !hasUnlearnt(learnedIds) && activeSession === null;
+  useEffect(() => {
+    if (shouldRedirect) navigate("/", { replace: true });
+  }, [shouldRedirect, navigate]);
 
   const [isLogoResting, setIsLogoResting] = useState(false);
   const [isContentVisible, setIsContentVisible] = useState(false);
@@ -54,8 +76,12 @@ export default function Learn() {
     [studyItem, pool],
   );
 
+  if (shouldRedirect) return null;
+
   const handleStart = () => {
-    setStudyList(shuffle(session));
+    setActiveSession(previewSession);
+    setStudyList(shuffle(previewSession));
+    setSessionLearntIds([]);
     setWrongCount(0);
     setDrawerStatus(null);
     setStage("question");
@@ -66,11 +92,20 @@ export default function Learn() {
 
     if (option.id !== studyItem.id) {
       setDrawerStatus("wrong");
-    } else if (studyList.length === 1) {
-      setDrawerStatus("finished");
-    } else {
-      setDrawerStatus("correct");
+      return;
     }
+
+    setLearnedIds((prev) =>
+      prev.includes(studyItem.id) ? prev : [...prev, studyItem.id],
+    );
+    const nextRecent = [...sessionLearntIds, studyItem.id];
+    setSessionLearntIds(nextRecent);
+    localStorage.setItem(
+      "recentlyLearnt",
+      safeJsonStringify(nextRecent),
+    );
+
+    setDrawerStatus(studyList.length === 1 ? "finished" : "correct");
   };
 
   const handleNext = () => {
@@ -83,10 +118,6 @@ export default function Learn() {
       setStudyList((prev) => shuffle(prev));
       setDrawerStatus(null);
     } else if (drawerStatus === "finished") {
-      localStorage.setItem(
-        "recentlyLearnt",
-        safeJsonStringify(session.map((word) => word.id)),
-      );
       navigate("/dashboard");
     }
   };

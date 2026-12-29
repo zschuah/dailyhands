@@ -2,8 +2,9 @@ import { Link } from "react-router";
 import NavbarIsland from "~/components/NavbarIsland";
 import DashboardProgress from "~/components/learn/DashboardProgress";
 import WordMenuCard from "~/components/learn/WordMenuCard";
+import { useAppContext } from "~/context/AppContext";
 import { useSSRLocalStorage } from "~/hooks/useSSRLocalStorage";
-import { getStarterSet } from "~/utils/learn";
+import { getUnlockedSet } from "~/utils/learn";
 import { createMeta } from "~/utils/meta";
 import { SIGN_LIST } from "~/utils/signList";
 import type { Route } from "./+types/dashboard";
@@ -13,7 +14,8 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Dashboard() {
-  const unlocked = getStarterSet().length;
+  const { learnedIds } = useAppContext();
+  const unlocked = getUnlockedSet(learnedIds).length;
   const total = SIGN_LIST.length;
 
   const [recentIds] = useSSRLocalStorage<string[]>("recentlyLearnt", []);

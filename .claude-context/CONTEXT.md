@@ -1,7 +1,7 @@
 # Learn mode — shared understanding
 
 Date: 2026-12-29
-Status: **Shared understanding reached (grilling session). Phase 1 ready to build.**
+Status: **Shared understanding reached (grilling session). Phases 1–2 built.**
 
 Units, the Hairline Terrain, the Belt and the HomeChooser stay scrapped. The
 `lesson` labels in `app/data/letter*.ts` remain the source of lessons.
@@ -19,11 +19,16 @@ Units, the Hairline Terrain, the Belt and the HomeChooser stay scrapped. The
   icon row, looping `Card`, 4 same-lesson options, self-built drawer,
   `InfoButton`. No locking; Bank/CardTrio/Hard Mode untouched.
 - **Phase 2 — Real state & locking.** `learnedIds` in `AppContext`
-  (`useSSRLocalStorage`), appended on correct click. Starter set
-  (`L1L3`–`L1L5`) + unlocked helpers; session source becomes earliest lesson
-  with unlearnt words → first 10 alphabetical; empty state + disabled Home
-  button when nothing is left. Navbar "Reset progress"; Bank locked tiles;
-  CardTrio/Hard Mode filtered to unlocked.
+  (`useSSRLocalStorage("learnedSigns", [])`), appended on correct option click
+  together with the session-scoped `recentlyLearnt` list. Starter set
+  (`L1L3`–`L1L5`) + unlocked helpers (`getUnlockedSet`, `getLearnablePool`,
+  `getUpcomingLesson`, `getLearnSession`, `hasUnlearnt`); session source is
+  the earliest lesson with unlearnt words → first 10 alphabetical, frozen on
+  Start. When nothing is left: Home Learn button is a disabled `<button>` and
+  `/learn` redirects home (`replace`) — no empty-state screen. Navbar "Reset
+  progress" clears `learnedIds` + `recentlyLearnt`; Bank locked tiles
+  (`PiLockFill`, dimmed/grayscale, clicks do nothing); CardTrio/Hard Mode
+  pools filtered to unlocked; Dashboard counts starter ∪ learned.
 
 ## Model
 
@@ -52,18 +57,28 @@ Units, the Hairline Terrain, the Belt and the HomeChooser stay scrapped. The
 
 - `learnedIds: string[]` (bank entry ids) in `AppContext`, backed by
   `useSSRLocalStorage("learnedSigns", [])` — same pattern as `score`.
-- A correct answer appends the id immediately (leaving mid-session keeps
-  already-learnt words).
-- "Reset progress" item in the Navbar menu (beside "Reset score") with the
-  same `confirm()` guard; clears learned ids back to the starter set only.
-- Shared helper(s) derive the unlocked set / `hasUnlearnt` so Learn, Bank,
-  CardTrio and Hard Mode agree.
+- A correct option click (including the last word that opens Finished)
+  immediately appends the entry id to `learnedIds` and appends it to the
+  session-scoped `recentlyLearnt` list (`localStorage["recentlyLearnt"]`,
+  written synchronously with `safeJsonStringify`). The first correct click of
+  a new session replaces the previous session's list; leaving mid-session
+  keeps the learnt words and the partial recent list.
+- "Reset progress" item in the Navbar menu (beside "Reset score") with
+  `confirm("Are you sure you want to reset your progress?")`; clears
+  `learnedIds` to `[]` and removes `recentlyLearnt`. Score is untouched.
+- Shared helpers derive the unlocked set / `hasUnlearnt` so Learn, Bank,
+  CardTrio, Hard Mode and Dashboard agree.
 
 ## Unlocking elsewhere
 
 - **Bank**: all entries still listed. Locked entries are visibly locked —
-  dimmed/grayscale with a small lock icon, clicking does nothing (no GIF, no
-  link). Unlocked entries behave as today. The coverage bar stays as is.
+  the name/label is `opacity-50 grayscale` with a small `PiLockFill` icon
+  beside it. Clicking a locked tile toggles a popover above it
+  (`bg-base-100 text-base-content rounded-xl shadow-lg p-4`): "This word is
+  locked.", "Learn to unlock it.", and a "View on the NTU sign bank" link
+  (`sign.link`, new tab); outside click or a second click closes it. No GIF
+  reveal on locked tiles. Unlocked entries behave as today. The coverage bar
+  stays as is.
 - **CardTrio (Practice)**: pool = `SIGN_LIST` filtered to unlocked.
 - **Hard Mode**: pool = `HARD_MODE_LIST` filtered to unlocked.
 - `PROBLEM_IDS` (`At (Preposition)`) stays in the Bank but is not learnable,
@@ -78,8 +93,9 @@ Units, the Hairline Terrain, the Belt and the HomeChooser stay scrapped. The
 - Home **Learn** button becomes a `Link to="/learn"` (keeps hover sketch
   handlers; clears hover on click like Practice).
 - When `hasUnlearnt` is false: the Home Learn button renders as a disabled
-  button (not a Link, no hover sketch); a direct `/learn` visit shows the
-  empty state.
+  `<button disabled>` (not a Link, no hover handlers/sketch); a direct
+  `/learn` visit redirects to `/` (`navigate("/", { replace: true })`) with no
+  empty-state screen.
 - `/learn` has no pill bar / `NavbarIsland`. It uses the shared
   `NavbarIslandLogo` wordmark: starts at the home unscrolled logo spot and
   glides on mount to rest top-center at the top of the page at the same large
@@ -100,7 +116,7 @@ Adopts PeepoDrink's Study approach and styles (read from
 
 ### Page shell
 
-- `min-h-dvh bg-zinc-300`, top-flushed centered column: logo at the top,
+- `min-h-dvh bg-base-300`, top-flushed centered column: logo at the top,
   preview/question content directly below it, no vertical centering (mirrors
   PeepoDrink). The page grows with content.
 - No "Learn" heading on either screen — the logo is the page title.
@@ -113,8 +129,7 @@ Adopts PeepoDrink's Study approach and styles (read from
   hyperlink opening the word's NTU `link` in a new tab — same card/menu
   pattern as the dashboard summary.
 - `Start` button (`btn btn-primary`).
-- **Empty state** (no learnable words left): message such as "You've learnt
-  every word currently in the bank" + a button back home.
+- No empty state — when nothing is learnable left, `/learn` redirects home.
 
 ### Question screen
 
@@ -149,17 +164,17 @@ Adopts PeepoDrink's Study approach and styles (read from
   top padding (`p-5 flex flex-col items-center gap-2`); title
   `text-3xl font-semibold`.
 - **Correct** (`bg-success`): title "Correct!", line "The word is {name}",
-  `InfoButton` for the sign + `Next` button. On Next: word marked learned,
+  `InfoButton` for the sign + `Next` button. On the correct option click the
+  word id is appended to `learnedIds` and `recentlyLearnt`. On Next: word
   removed from the session list, `wrongCount` reset to 0.
 - **Wrong** (`bg-error`): title "Wrong", line "The word is {name}" (the
   correct word), `InfoButton` + `Next` button. On Next: `wrongCount`
   increments, the word stays in the session list, and the remaining list is
   shuffled (any remaining word may come next, including the same one).
 - **Finished** (`bg-secondary`): title "Finished", line "The word is {name}",
-  `InfoButton` + `Finish` button → writes the session's 10 entry ids to
-  `recentlyLearnt` in `localStorage` (`safeJsonStringify`, synchronous, before
-  navigating) and navigates to `/dashboard`. Shown when the last remaining
-  word is answered correctly.
+  `InfoButton` + `Finish` button → navigates to `/dashboard` (the word was
+  already appended to `learnedIds`/`recentlyLearnt` on its correct click).
+  Shown when the last remaining word is answered correctly.
 - Clicking the overlay / Esc triggers the same action as Next/Finish.
 
 ## Dashboard (Phase 1)
@@ -168,17 +183,19 @@ Adopts PeepoDrink's Study approach and styles (read from
   the Finished drawer's `Finish` button (no Navbar menu/Home link).
 - `min-h-dvh bg-base-300` + `NavbarIsland isScrolled`; centered column, no
   heading.
-- Unlocked count = `getStarterSet().length` (51) out of `SIGN_LIST.length`
-  (950) — `shortcut:` Phase 2 replaces this with starter set ∪ `learnedIds`.
+- Unlocked count = `getUnlockedSet(learnedIds).length` (starter set ∪ learned
+  ids) out of `SIGN_LIST.length` (950).
 - Compact daisyUI `radial-progress` ring (6rem, 4px thick) animates 0 →
   percent (~5.4%) over 1 s ease-out on each visit; center `SlotCounter`
   (`text-lg font-bold`) counts 0 → unlocked (`duration={1}`, sequential). The
   caption "of {total} words unlocked" sits beside the ring (same row);
   `Home` button (`btn btn-primary`, `Link to="/"`).
-- **Recently learnt summary**: Learn writes the finished session's 10 entry
-  ids to `localStorage["recentlyLearnt"]` on `Finish`; `/dashboard` reads it
-  with `useSSRLocalStorage("recentlyLearnt", [])` (display-only, separate from
-  Phase 2 `learnedSigns`; Exit mid-session leaves the key unchanged). When
+- **Recently learnt summary**: Learn writes the session-scoped learnt word
+  ids to `localStorage["recentlyLearnt"]` on each correct option click (first
+  correct click of a new session replaces the previous list; Exit mid-session
+  leaves the partial list); `/dashboard` reads it with
+  `useSSRLocalStorage("recentlyLearnt", [])` (display-only, separate from
+  `learnedSigns`). When
   non-empty, a `bg-base-200 rounded-2xl shadow-md p-6 w-full max-w-md` card
   sits between the caption and `Home`: heading "You have learnt these {n}
   words" + daisyUI `menu` list in stored order, same row style as the Learn

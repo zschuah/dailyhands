@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { preload } from "react-dom";
 import { twMerge } from "tailwind-merge";
 import Card from "~/components/Card";
@@ -6,15 +6,17 @@ import InfoButton from "~/components/InfoButton";
 import NavbarIsland from "~/components/NavbarIsland";
 import { useAppContext } from "~/context/AppContext";
 import { getNormalised, getUniqueIntegers } from "~/utils/helpers";
+import { getUnlockedSet } from "~/utils/learn";
 import { createMeta } from "~/utils/meta";
 import { HARD_MODE_LIST } from "~/utils/signList";
+import type { SignProps } from "~/utils/types";
 import type { Route } from "./+types/hard-mode";
 
-const generateNewRound = () => {
+const generateNewRound = (pool: SignProps[]) => {
   const randomSigns = getUniqueIntegers({
-    size: HARD_MODE_LIST.length,
+    size: pool.length,
     count: 1,
-  }).map((integer) => HARD_MODE_LIST[integer]);
+  }).map((integer) => pool[integer]);
 
   return {
     sign: randomSigns[0],
@@ -30,8 +32,14 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Bank() {
-  const { setScore } = useAppContext();
-  const [currentRound, setCurrentRound] = useState(generateNewRound());
+  const { setScore, learnedIds } = useAppContext();
+  const pool = useMemo(() => {
+    const unlocked = new Set(getUnlockedSet(learnedIds).map((sign) => sign.id));
+    return HARD_MODE_LIST.filter((sign) => unlocked.has(sign.id));
+  }, [learnedIds]);
+  const [currentRound, setCurrentRound] = useState(() =>
+    generateNewRound(pool),
+  );
   const [inputValue, setInputValue] = useState("");
 
   const isCorrect =
@@ -61,7 +69,7 @@ export default function Bank() {
       setIsScored(true);
 
       // Generate and preload the next round after submit
-      const upcomingRound = generateNewRound();
+      const upcomingRound = generateNewRound(pool);
       upcomingRoundRef.current = upcomingRound;
       preload(upcomingRound.sign.images.imageAnimated, { as: "image" });
     }

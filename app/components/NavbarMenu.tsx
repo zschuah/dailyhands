@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import {
   PiArrowCounterClockwiseBold,
   PiBankFill,
+  PiGraduationCap,
   PiHandWavingFill,
   PiSkullFill,
 } from "react-icons/pi";
@@ -16,7 +17,8 @@ const ScrollLock = () => {
 };
 
 const NavbarMenu = () => {
-  const { setScore, isMenuOpen, setIsMenuOpen } = useAppContext();
+  const { setScore, setLearnedIds, isMenuOpen, setIsMenuOpen } =
+    useAppContext();
 
   const firstItemRef = useRef<HTMLAnchorElement>(null);
 
@@ -38,6 +40,19 @@ const NavbarMenu = () => {
       setIsMenuOpen(false);
       returnFocusToToggle();
       setScore(0);
+    }
+  };
+
+  const handleResetProgress = () => {
+    const isConfirm = confirm(
+      "Are you sure you want to reset your progress?",
+    );
+
+    if (isConfirm) {
+      setIsMenuOpen(false);
+      returnFocusToToggle();
+      setLearnedIds([]);
+      localStorage.removeItem("recentlyLearnt");
     }
   };
 
@@ -128,6 +143,12 @@ const NavbarMenu = () => {
         <div aria-hidden="true" className="divider my-1" />
 
         <ul className="menu menu-lg w-full bg-transparent p-0">
+          <li>
+            <button onClick={handleResetProgress}>
+              <PiGraduationCap className="text-2xl" />
+              <span>Reset progress</span>
+            </button>
+          </li>
           <li>
             <button onClick={handleResetScore}>
               <PiArrowCounterClockwiseBold className="text-2xl" />

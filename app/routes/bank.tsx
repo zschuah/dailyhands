@@ -7,8 +7,10 @@ import supabase from "~/api/supabase";
 import BankButton from "~/components/BankButton";
 import LetterScrubber from "~/components/LetterScrubber";
 import NavbarIsland from "~/components/NavbarIsland";
+import { useAppContext } from "~/context/AppContext";
 import { useSSRLocalStorage } from "~/hooks/useSSRLocalStorage";
 import { IS_DEV } from "~/utils/constants";
+import { getUnlockedSet } from "~/utils/learn";
 import { createMeta } from "~/utils/meta";
 import { AVAILABLE_LETTERS, AVAILABLE_TAGS, RAW_LIST } from "~/utils/signList";
 import type { Route } from "./+types/bank";
@@ -43,6 +45,11 @@ export async function action({ request }: Route.ActionArgs) {
 }
 
 export default function Bank() {
+  const { learnedIds } = useAppContext();
+  const unlockedIds = useMemo(
+    () => new Set(getUnlockedSet(learnedIds).map((sign) => sign.id)),
+    [learnedIds],
+  );
   const [{ y }] = useWindowScroll();
   const currentY = y ?? 0;
   const prevY = usePrevious(currentY) ?? 0;
@@ -172,6 +179,7 @@ export default function Bank() {
               >
                 <BankButton
                   sign={sign}
+                  isLocked={!unlockedIds.has(sign.id)}
                   isOpen={visibleImages === sign.id}
                   handleToggleVisible={() => handleToggleVisible(sign.id)}
                   hasClickedGif={hasClickedGif}

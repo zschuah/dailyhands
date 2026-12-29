@@ -1,7 +1,7 @@
 import type { Options } from "roughjs/bin/core";
-import { BANK, BANK_PALETTE } from "./bank";
-import { BARBELL, BARBELL_PALETTE } from "./barbell";
-import { CAP, CAP_PALETTE } from "./graduationCap";
+import { BANK, BANK_PALETTE } from "./roughBank";
+import { BARBELL, BARBELL_PALETTE } from "./roughBarbell";
+import { CAP, CAP_PALETTE } from "./roughGraduationCap";
 import {
   ARC_OPTIONS,
   CREASE_OPTIONS,
@@ -13,7 +13,7 @@ import {
   SHADE_PATCHES,
   THUMB_CREASE,
   YELLOW_FILL_OPTIONS,
-} from "./wave";
+} from "./roughWave";
 
 // Canvas box shared by every figure's shape data.
 export const HAND_SIZE = 240;

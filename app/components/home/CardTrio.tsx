@@ -1,15 +1,16 @@
 import { useIntersectionObserver } from "@uidotdev/usehooks";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { getUniqueIntegers } from "~/utils/helpers";
-import { SIGN_LIST } from "~/utils/signList";
+import { getUnlockedSet } from "~/utils/learn";
+import type { SignProps } from "~/utils/types";
 import Card from "~/components/Card";
 import InfoButton from "~/components/InfoButton";
 import { useAppContext } from "~/context/AppContext";
 
-const generateNewRound = () => {
-  const randomSigns = getUniqueIntegers({ size: SIGN_LIST.length }).map(
-    (integer) => SIGN_LIST[integer],
+const generateNewRound = (pool: SignProps[]) => {
+  const randomSigns = getUniqueIntegers({ size: pool.length }).map(
+    (integer) => pool[integer],
   );
   const answerIndex = Math.floor(Math.random() * randomSigns.length);
 
@@ -20,10 +21,13 @@ const generateNewRound = () => {
 };
 
 const CardTrio = () => {
-  const { setScore } = useAppContext();
+  const { setScore, learnedIds } = useAppContext();
+  const pool = useMemo(() => getUnlockedSet(learnedIds), [learnedIds]);
   const [ref, entry] = useIntersectionObserver({ threshold: 0.5 });
 
-  const [currentRound, setCurrentRound] = useState(generateNewRound());
+  const [currentRound, setCurrentRound] = useState(() =>
+    generateNewRound(pool),
+  );
   const [selectedId, setSelectedId] = useState("");
 
   const CARD_LIST = currentRound.signs;
@@ -72,7 +76,7 @@ const CardTrio = () => {
     // Wait for the CSS duration (500ms) to finish
     setTimeout(() => {
       handleReset();
-      setCurrentRound(generateNewRound());
+      setCurrentRound(generateNewRound(pool));
       setIsScored(false);
       setIsFadingOut(false);
     }, 500);
