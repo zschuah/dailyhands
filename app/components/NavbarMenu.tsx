@@ -50,7 +50,6 @@ const NavbarMenu = () => {
       setIsMenuOpen(false);
       returnFocusToToggle();
       setLearnedIds([]);
-      localStorage.removeItem("recentlyLearnt");
     }
   };
 
@@ -112,6 +111,17 @@ const NavbarMenu = () => {
             >
               <PiHandWavingFill className="text-2xl" />
               <span>Home</span>
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink
+              to="/learn"
+              onClick={() => setIsMenuOpen(false)}
+              className={({ isActive }) => (isActive ? "menu-active" : "")}
+            >
+              <PiGraduationCapFill className="text-2xl" />
+              <span>Learn</span>
             </NavLink>
           </li>
 

@@ -4,8 +4,7 @@ A platform for accessing and practicing common SgSL signs.
 
 ## Features
 
-- Learn: Learn new SgSL signs lesson by lesson and unlock them across the app
-- Dashboard: See how many signs you have unlocked and recently learnt
+- Learn: Learn new SgSL signs unit by unit and unlock them across the app
 - CardTrio: Game for clicking the correct SgSL sign from a given word
 - Bank: Easily lookup an SgSL sign
 - Hard Mode: Game for typing the correct word from a given SgSL sign
@@ -20,3 +19,4 @@ A platform for accessing and practicing common SgSL signs.
 - v0.6.0: Added LetterScrubber
 - v0.7.0: Added RoughJS sketches
 - v0.8.0: Added Learn mode, caramellatte theme
+- v0.9.0: Learn units hub and unit pages; removed Dashboard

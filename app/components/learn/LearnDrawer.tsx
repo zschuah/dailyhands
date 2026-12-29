@@ -16,7 +16,7 @@ const STYLES: Record<LearnDrawerStatus, { panel: string; title: string }> = {
   wrong: { panel: "bg-error text-error-content", title: "That is incorrect." },
   finished: {
     panel: "bg-secondary text-secondary-content",
-    title: "Congratulations! You have completed the lesson.",
+    title: "Session complete!",
   },
 };
 

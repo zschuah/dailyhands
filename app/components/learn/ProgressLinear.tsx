@@ -20,10 +20,10 @@ const ProgressLinear = ({
     <div className="flex w-60 h-4 bg-base-100 rounded-full overflow-hidden">
       <div
         className={twMerge(
-          "rounded-full bg-secondary",
+          "rounded-full bg-success",
           "transition-all duration-500",
-          !isFinished && wrongCount > 0 && "bg-accent",
-          isFinished && "bg-primary",
+          !isFinished && wrongCount > 0 && "bg-error",
+          isFinished && "bg-secondary",
         )}
         style={{ width: percentWidth + "%" }}
       />
