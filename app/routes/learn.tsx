@@ -81,7 +81,7 @@ export default function Learn() {
       setStudyList((prev) => shuffle(prev));
       setDrawerStatus(null);
     } else if (drawerStatus === "finished") {
-      navigate("/");
+      navigate("/dashboard");
     }
   };
 

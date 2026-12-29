@@ -39,7 +39,7 @@ const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
   return (
     <nav
       className={twMerge(
-        "fixed top-5 h-16 w-9/10 max-w-3xl bg-base-300 rounded-full z-60",
+        "fixed top-5 left-1/2 -translate-x-1/2 h-16 w-9/10 max-w-3xl bg-base-300 rounded-full z-60",
         "transition duration-500 select-none",
         isScrolled && "bg-base-200 shadow-2xl",
         isHidden && "-translate-y-32",

@@ -13,7 +13,8 @@ Units, the Hairline Terrain, the Belt and the HomeChooser stay scrapped. The
   Session hardcoded to the first 10 alphabetical `L1L6` words (16 entries),
   isolated in one session-source function. `learnt`/resolved state lives only
   in the page component (no persistence, no `AppContext`); Finish navigates
-  home and re-entering shows the same 10 fresh. Logo-only header (no pill
+  to `/dashboard` and re-entering `/learn` shows the same 10 fresh.
+  Logo-only header (no pill
   bar), bottom ghost Exit, no headings, `bg-zinc-300` shell. `StudyProgress`,
   icon row, looping `Card`, 4 same-lesson options, self-built drawer,
   `InfoButton`. No locking; Bank/CardTrio/Hard Mode untouched.
@@ -153,9 +154,22 @@ Adopts PeepoDrink's Study approach and styles (read from
   increments, the word stays in the session list, and the remaining list is
   shuffled (any remaining word may come next, including the same one).
 - **Finished** (`bg-secondary`): title "Finished", line "The word is {name}",
-  `InfoButton` + `Finish` button → navigates home (`/`). Shown when the last
-  remaining word is answered correctly.
+  `InfoButton` + `Finish` button → navigates to `/dashboard`. Shown when the
+  last remaining word is answered correctly.
 - Clicking the overlay / Esc triggers the same action as Next/Finish.
+
+## Dashboard (Phase 1)
+
+- Protected `/dashboard` route (`meta` title "Dashboard"), reached only from
+  the Finished drawer's `Finish` button (no Navbar menu/Home link).
+- `min-h-dvh bg-base-300` + `NavbarIsland isScrolled`; centered column, no
+  heading.
+- Unlocked count = `getStarterSet().length` (51) out of `SIGN_LIST.length`
+  (950) — `shortcut:` Phase 2 replaces this with starter set ∪ `learnedIds`.
+- daisyUI `radial-progress` ring (~12rem, 8px thick) animates 0 → percent
+  (~5.4%) over 1 s ease-out on each visit; center `SlotCounter` counts
+  0 → unlocked (`duration={1}`, sequential). Caption "{unlocked} of {total}
+  words unlocked"; `Home` button (`btn btn-primary`, `Link to="/"`).
 
 ## Explicitly not in this change
 

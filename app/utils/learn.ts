@@ -2,8 +2,13 @@ import { SIGN_LIST } from "~/utils/signList";
 import type { SignProps } from "~/utils/types";
 
 export const PHASE_ONE_LESSON = "L1L6";
+const STARTER_LESSONS = ["L1L3", "L1L4", "L1L5"];
 const SESSION_SIZE = 10;
 const OPTION_COUNT = 4;
+
+// shortcut: Phase 1 unlocked count = starter set only; Phase 2 adds learnedIds from localStorage
+export const getStarterSet = (): SignProps[] =>
+  SIGN_LIST.filter((sign) => STARTER_LESSONS.includes(sign.lesson));
 
 export const shuffle = <T,>(items: T[]): T[] =>
   [...items].sort(() => Math.random() - 0.5);
