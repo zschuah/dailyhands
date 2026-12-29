@@ -10,7 +10,7 @@ import ProgressCircular from "~/components/ProgressCircular";
 import { useAppContext } from "~/context/AppContext";
 import { useSSRLocalStorage } from "~/hooks/useSSRLocalStorage";
 import { IS_DEV } from "~/utils/constants";
-import { getUnlockedSet } from "~/utils/learn";
+import { getUnlockedSet } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
 import {
   AVAILABLE_LETTERS,

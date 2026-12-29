@@ -16,7 +16,7 @@ import {
   getOptions,
   hasUnlearnt,
   shuffle,
-} from "~/utils/learn";
+} from "~/utils/learnSession";
 import { safeJsonStringify } from "~/utils/helpers";
 import { createMeta } from "~/utils/meta";
 import type { SignProps } from "~/utils/types";

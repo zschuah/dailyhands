@@ -2,7 +2,7 @@ import type { PointerEvent } from "react";
 import { PiBankFill, PiBarbell, PiGraduationCap } from "react-icons/pi";
 import { Link } from "react-router";
 import { useAppContext } from "~/context/AppContext";
-import { hasUnlearnt } from "~/utils/learn";
+import { hasUnlearnt } from "~/utils/learnSession";
 
 export type HoveredButton = "learn" | "practice" | "bank" | null;
 

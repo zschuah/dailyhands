@@ -4,7 +4,7 @@ import ProgressCircular from "~/components/ProgressCircular";
 import WordMenuCard from "~/components/learn/WordMenuCard";
 import { useAppContext } from "~/context/AppContext";
 import { useSSRLocalStorage } from "~/hooks/useSSRLocalStorage";
-import { getUnlockedSet } from "~/utils/learn";
+import { getUnlockedSet } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
 import { SIGN_LIST } from "~/utils/signList";
 import type { Route } from "./+types/dashboard";

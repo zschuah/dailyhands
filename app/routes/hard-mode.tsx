@@ -6,7 +6,7 @@ import InfoButton from "~/components/InfoButton";
 import NavbarIsland from "~/components/NavbarIsland";
 import { useAppContext } from "~/context/AppContext";
 import { getNormalised, getUniqueIntegers } from "~/utils/helpers";
-import { getUnlockedSet } from "~/utils/learn";
+import { getUnlockedSet } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
 import { HARD_MODE_LIST } from "~/utils/signList";
 import type { SignProps } from "~/utils/types";

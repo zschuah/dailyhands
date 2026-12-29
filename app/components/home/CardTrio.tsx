@@ -2,7 +2,7 @@ import { useIntersectionObserver } from "@uidotdev/usehooks";
 import { useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { getUniqueIntegers } from "~/utils/helpers";
-import { getUnlockedSet } from "~/utils/learn";
+import { getUnlockedSet } from "~/utils/learnSession";
 import type { SignProps } from "~/utils/types";
 import Card from "~/components/Card";
 import InfoButton from "~/components/InfoButton";
