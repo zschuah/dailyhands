@@ -127,7 +127,7 @@ const CardTrio = () => {
         />
 
         <button
-          className="btn btn-primary"
+          className="btn btn-primary w-40"
           onClick={handleNextClick}
           disabled={isFadingOut || !isReveal}
         >

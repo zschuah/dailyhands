@@ -158,7 +158,7 @@ export default function Bank() {
           <button
             ref={nextBtnRef}
             onClick={handleNextClick}
-            className="btn btn-secondary"
+            className="btn btn-secondary w-40"
             disabled={!isScored}
           >
             Next
