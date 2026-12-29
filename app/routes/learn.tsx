@@ -42,31 +42,16 @@ export default function Learn() {
     [activeSession],
   );
 
-  const [stage, setStage] = useState<"preview" | "question">("preview");
   const [studyList, setStudyList] = useState<SignProps[]>([]);
   const [sessionLearntIds, setSessionLearntIds] = useState<string[]>([]);
   const [wrongCount, setWrongCount] = useState(0);
   const [drawerStatus, setDrawerStatus] = useState<LearnDrawerStatus | null>(
     null,
   );
-
-  // Only redirect from the preview; a session in progress (incl. its final
-  // word) still gets to finish and reach the dashboard.
-  const shouldRedirect = !hasUnlearnt(learnedIds) && activeSession === null;
-  useEffect(() => {
-    if (shouldRedirect) navigate("/", { replace: true });
-  }, [shouldRedirect, navigate]);
+  const [isFadingOut, setIsFadingOut] = useState(false);
 
   const [isLogoResting, setIsLogoResting] = useState(false);
   const [isContentVisible, setIsContentVisible] = useState(false);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setIsLogoResting(true));
-    const timeout = setTimeout(() => setIsContentVisible(true), 700);
-    return () => {
-      cancelAnimationFrame(frame);
-      clearTimeout(timeout);
-    };
-  }, []);
 
   const studyItem = studyList[0];
 
@@ -75,19 +60,16 @@ export default function Learn() {
     [studyItem, pool],
   );
 
-  if (shouldRedirect) return null;
-
   const handleStart = () => {
     setActiveSession(previewSession);
     setStudyList(shuffle(previewSession));
     setSessionLearntIds([]);
     setWrongCount(0);
     setDrawerStatus(null);
-    setStage("question");
   };
 
   const handleOptionClick = (option: SignProps) => {
-    if (!studyItem) return;
+    if (!studyItem || isFadingOut) return;
 
     if (option.id !== studyItem.id) {
       setDrawerStatus("wrong");
@@ -105,18 +87,54 @@ export default function Learn() {
   };
 
   const handleNext = () => {
-    if (drawerStatus === "correct") {
-      setStudyList((prev) => prev.slice(1));
-      setWrongCount(0);
-      setDrawerStatus(null);
-    } else if (drawerStatus === "wrong") {
-      setWrongCount((prev) => prev + 1);
-      setStudyList((prev) => shuffle(prev));
-      setDrawerStatus(null);
-    } else if (drawerStatus === "finished") {
+    if (isFadingOut) return;
+
+    if (drawerStatus === "finished") {
       navigate("/dashboard");
+      return;
     }
+
+    if (drawerStatus !== "correct" && drawerStatus !== "wrong") return;
+
+    const nextList =
+      drawerStatus === "correct" ? studyList.slice(1) : shuffle(studyList);
+    const nextWrongCount = drawerStatus === "correct" ? 0 : wrongCount + 1;
+
+    // Slide the drawer closed while the question block fades out
+    setDrawerStatus(null);
+
+    // Shuffle left the same word on top: swap without a fade
+    if (nextList[0]?.id === studyItem?.id) {
+      setStudyList(nextList);
+      setWrongCount(nextWrongCount);
+      return;
+    }
+
+    setIsFadingOut(true);
+    setTimeout(() => {
+      setStudyList(nextList);
+      setWrongCount(nextWrongCount);
+      setIsFadingOut(false);
+    }, 500);
   };
+
+  // Only redirect from the preview; a session in progress (incl. its final
+  // word) still gets to finish and reach the dashboard.
+  const shouldRedirect = !hasUnlearnt(learnedIds) && activeSession === null;
+  useEffect(() => {
+    if (shouldRedirect) navigate("/", { replace: true });
+  }, [shouldRedirect, navigate]);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setIsLogoResting(true));
+    const timeout = setTimeout(() => setIsContentVisible(true), 700);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timeout);
+    };
+  }, []);
+
+  if (shouldRedirect) return null;
 
   return (
     <div className="relative min-h-dvh bg-base-300">
@@ -139,7 +157,7 @@ export default function Learn() {
             : "opacity-0 pointer-events-none",
         )}
       >
-        {stage === "preview" ? (
+        {activeSession === null ? (
           <>
             <p className="text-base-content/60">
               Progress is saved on this device only.
@@ -159,40 +177,51 @@ export default function Learn() {
         ) : (
           studyItem && (
             <>
-              <div className="flex">
-                {studyList.map((word) => (
-                  <PiHandWavingFill key={word.id} className="text-2xl" />
-                ))}
-              </div>
+              <div className="flex flex-col items-center gap-4 w-full animate-[fadeIn_0.5s_ease-in]">
+                <div className="flex">
+                  {studyList.map((word) => (
+                    <PiHandWavingFill key={word.id} className="text-2xl" />
+                  ))}
+                </div>
 
-              <ProgressLinear
-                current={session.length - studyList.length}
-                total={session.length}
-                wrongCount={wrongCount}
-                isFinished={drawerStatus === "finished"}
-              />
+                <ProgressLinear
+                  current={session.length - studyList.length}
+                  total={session.length}
+                  wrongCount={wrongCount}
+                  isFinished={drawerStatus === "finished"}
+                />
 
-              <Card
-                data={studyItem}
-                variant="spinner"
-                isSelected
-                isReveal={false}
-                isCorrect={false}
-                handleCardClick={() => {}}
-                className="w-9/10 h-60 md:h-96 transition-none cursor-auto"
-              />
+                <div
+                  className={twMerge(
+                    "flex flex-col items-center gap-4 w-full",
+                    "transition duration-500",
+                    isFadingOut ? "opacity-0 pointer-events-none" : "opacity-100",
+                  )}
+                >
+                  <Card
+                    data={studyItem}
+                    variant="spinner"
+                    isSelected
+                    isReveal={false}
+                    isCorrect={false}
+                    handleCardClick={() => {}}
+                    className="w-9/10 h-60 md:h-96 transition-none cursor-auto"
+                  />
 
-              <div className="flex flex-col gap-2">
-                {options.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    className="btn btn-primary w-60"
-                    onClick={() => handleOptionClick(option)}
-                  >
-                    {option.name}
-                  </button>
-                ))}
+                  <div className="flex flex-col gap-2">
+                    {options.map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        className="btn btn-primary w-60"
+                        disabled={isFadingOut}
+                        onClick={() => handleOptionClick(option)}
+                      >
+                        {option.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
 
               <LearnDrawer
@@ -204,7 +233,13 @@ export default function Learn() {
           )
         )}
 
-        <Link to="/" className="btn btn-ghost">
+        <Link
+          to="/"
+          className={twMerge(
+            "btn btn-ghost transition duration-500",
+            isFadingOut ? "opacity-0 pointer-events-none" : "opacity-100",
+          )}
+        >
           Exit
         </Link>
       </main>
