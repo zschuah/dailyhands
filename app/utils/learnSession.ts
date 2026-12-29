@@ -5,11 +5,15 @@ const STARTER_LESSONS = ["L1L3", "L1L4", "L1L5"];
 const SESSION_SIZE = 10;
 const OPTION_COUNT = 4;
 
-export const shuffle = <T,>(items: T[]): T[] =>
-  [...items].sort(() => Math.random() - 0.5);
-
-export const getStarterSet = (): SignProps[] =>
-  SIGN_LIST.filter((sign) => STARTER_LESSONS.includes(sign.lesson));
+// Fisher-Yates shuffle
+export const shuffle = <T,>(items: T[]): T[] => {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+};
 
 export const getUnlockedSet = (learnedIds: string[]): SignProps[] => {
   const learned = new Set(learnedIds);
@@ -19,7 +23,7 @@ export const getUnlockedSet = (learnedIds: string[]): SignProps[] => {
   );
 };
 
-export const getLearnablePool = (learnedIds: string[]): SignProps[] => {
+const getLearnablePool = (learnedIds: string[]): SignProps[] => {
   const learned = new Set(learnedIds);
   return SIGN_LIST.filter(
     (sign) =>
@@ -32,7 +36,7 @@ const parseLesson = (lesson: string): [number, number] => {
   return match ? [Number(match[1]), Number(match[2])] : [99, 99];
 };
 
-export const getUpcomingLesson = (learnedIds: string[]): string | null => {
+const getUpcomingLesson = (learnedIds: string[]): string | null => {
   const lessons = Array.from(
     new Set(getLearnablePool(learnedIds).map((sign) => sign.lesson)),
   );
@@ -70,12 +74,8 @@ export const getOptions = (
       sign.images.imageAnimated !== answer.images.imageAnimated,
   );
 
-  const picked: SignProps[] = [];
-  while (picked.length < OPTION_COUNT - 1 && distractors.length > 0) {
-    const index = Math.floor(Math.random() * distractors.length);
-    picked.push(distractors[index]);
-    distractors.splice(index, 1);
-  }
-
-  return shuffle([answer, ...picked]);
+  return shuffle([
+    answer,
+    ...shuffle(distractors).slice(0, OPTION_COUNT - 1),
+  ]);
 };
