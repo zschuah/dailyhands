@@ -17,7 +17,7 @@ const ProgressCircular = ({ unlocked, total }: Props) => {
 
   return (
     <div className="flex items-center gap-4">
-      <div className="relative flex size-24">
+      <div className="relative flex size-16">
         <span
           aria-hidden="true"
           className="absolute inset-0 rounded-full border-4 border-base-content/15"
@@ -32,7 +32,7 @@ const ProgressCircular = ({ unlocked, total }: Props) => {
           style={
             {
               "--value": isFilled ? percent : 0,
-              "--size": "6rem",
+              "--size": "4rem",
               "--thickness": "4px",
               transition: "--radialprogress 1s ease-out",
             } as CSSProperties
@@ -43,12 +43,12 @@ const ProgressCircular = ({ unlocked, total }: Props) => {
             startValue={0}
             sequentialAnimationMode
             duration={1}
-            containerClassName="text-lg font-bold"
+            containerClassName="text-base font-bold"
           />
         </span>
       </div>
 
-      <p className="text-lg">of {total} words unlocked</p>
+      <p className="text-base">of {total} words unlocked</p>
     </div>
   );
 };

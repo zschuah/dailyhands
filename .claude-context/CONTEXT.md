@@ -84,7 +84,9 @@ Units, the Hairline Terrain, the Belt and the HomeChooser stay scrapped. The
   state, off by default (not persisted); ANDs with the search text. `Clear`
   resets search text only. `LetterScrubber` stays on all `AVAILABLE_LETTERS`.
   The Bank header shows `ProgressCircular` (unlocked of `SIGN_LIST.length`);
-  the old bank-coverage stats live only in the `IS_DEV` section.
+  the old bank-coverage stats live only in the `IS_DEV` section. The Bank
+  scroll-to-top button was removed; scroll tracking / `isNavHidden` stay for
+  `NavbarIsland`.
 - **CardTrio (Practice)**: pool = `SIGN_LIST` filtered to unlocked.
 - **Hard Mode**: pool = `HARD_MODE_LIST` filtered to unlocked.
 - `PROBLEM_IDS` (`At (Preposition)`) stays in the Bank but is not learnable,
@@ -191,10 +193,11 @@ Adopts PeepoDrink's Study approach and styles (read from
   heading.
 - Unlocked count = `getUnlockedSet(learnedIds).length` (starter set ∪ learned
   ids) out of `SIGN_LIST.length` (950).
-- Compact daisyUI `radial-progress` ring (6rem, 4px thick) animates 0 →
+- Compact daisyUI `radial-progress` ring (4rem, 4px thick) animates 0 →
   percent (~5.4%) over 1 s ease-out on each visit; center `SlotCounter`
-  (`text-lg font-bold`) counts 0 → unlocked (`duration={1}`, sequential). The
-  caption "of {total} words unlocked" sits beside the ring (same row);
+  (`text-base font-bold`) counts 0 → unlocked (`duration={1}`, sequential). The
+  caption "of {total} words unlocked" (`text-base`) sits beside the ring (same row);
+  `ProgressCircular` is shared with Bank (same 4rem size);
   `Home` button (`btn btn-primary`, `Link to="/"`).
 - **Recently learnt summary**: Learn writes the session-scoped learnt word
   ids to `localStorage["recentlyLearnt"]` on each correct option click (first

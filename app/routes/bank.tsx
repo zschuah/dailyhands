@@ -1,6 +1,5 @@
 import { usePrevious, useWindowScroll } from "@uidotdev/usehooks";
 import { Fragment, useMemo, useState } from "react";
-import { PiArrowFatLinesUpFill } from "react-icons/pi";
 import { useFetcher } from "react-router";
 import { twMerge } from "tailwind-merge";
 import supabase from "~/api/supabase";
@@ -229,22 +228,6 @@ export default function Bank() {
           );
         })}
       </section>
-
-      <button
-        className={twMerge(
-          "fixed bottom-20 right-5 bg-neutral/50 rounded-full p-4 cursor-pointer",
-          "scale-100 transition duration-500",
-          isNavHidden && "scale-0",
-        )}
-        onClick={() => {
-          window.scrollTo({
-            top: 0,
-            behavior: "smooth",
-          });
-        }}
-      >
-        <PiArrowFatLinesUpFill className="text-3xl text-neutral-content" />
-      </button>
     </div>
   );
 }
