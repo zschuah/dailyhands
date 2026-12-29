@@ -1,9 +1,9 @@
 import { useLockBodyScroll } from "@uidotdev/usehooks";
 import { useEffect, useRef } from "react";
 import {
-  PiArrowCounterClockwiseBold,
   PiBankFill,
-  PiGraduationCap,
+  PiBarbellFill,
+  PiGraduationCapFill,
   PiHandWavingFill,
   PiSkullFill,
 } from "react-icons/pi";
@@ -44,9 +44,7 @@ const NavbarMenu = () => {
   };
 
   const handleResetProgress = () => {
-    const isConfirm = confirm(
-      "Are you sure you want to reset your progress?",
-    );
+    const isConfirm = confirm("Are you sure you want to reset your progress?");
 
     if (isConfirm) {
       setIsMenuOpen(false);
@@ -145,14 +143,14 @@ const NavbarMenu = () => {
         <ul className="menu menu-lg w-full bg-transparent p-0">
           <li>
             <button onClick={handleResetProgress}>
-              <PiGraduationCap className="text-2xl" />
-              <span>Reset progress</span>
+              <PiGraduationCapFill className="text-2xl" />
+              <span>Reset Learn</span>
             </button>
           </li>
           <li>
             <button onClick={handleResetScore}>
-              <PiArrowCounterClockwiseBold className="text-2xl" />
-              <span>Reset score</span>
+              <PiBarbellFill className="text-2xl" />
+              <span>Reset Practice</span>
             </button>
           </li>
         </ul>
