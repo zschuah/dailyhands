@@ -673,7 +673,7 @@ export const letterF: SignProps[] = [
     id: generateId("Frequently"),
     name: "Frequently",
     lesson: "L1L8",
-    images: getImages({ name: "frequently", formatStatic: "png" }),
+    images: getImages({ name: "daily", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Frequently",
   },
   {

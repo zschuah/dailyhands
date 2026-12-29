@@ -34,6 +34,7 @@ const EXCLUDED_IDS = new Set([
   "FASYMI", // Fast (Verb)     Fasting
   "FEEYIE", // Feet            Foot
   "FILGHG", // Film            Movie
+  "FREJNP", // Frequently      Daily
   "FREVLG", // Freezing        Freeze
   "FROZGE", // Frozen          Freeze
   "GERRII", // German          Germany (Country)
