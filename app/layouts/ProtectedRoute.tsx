@@ -13,21 +13,30 @@ export async function clientLoader({}: Route.ClientLoaderArgs) {
   });
 
   // ===== Konami check — comment out this block to temporarily open the site =====
-  const konamiString = localStorage.getItem("konami");
-  if (!konamiString) return redirect("/under-construction");
-
-  const userKonami = safeJsonParse(konamiString);
-
-  const authResult = await apiRequest<{ isKonamiValid: boolean }>({
-    url: "/api/verify-konami",
-    method: "POST",
-    data: { userKonami },
-  });
-
-  if (!authResult.data?.isKonamiValid || authResult.error) {
-    return redirect("/under-construction");
-  }
+  // const konamiString = localStorage.getItem("konami");
+  // if (!konamiString) return redirect("/under-construction");
+  //
+  // const userKonami = safeJsonParse(konamiString);
+  //
+  // const authResult = await apiRequest<{ isKonamiValid: boolean }>({
+  //   url: "/api/verify-konami",
+  //   method: "POST",
+  //   data: { userKonami },
+  // });
+  //
+  // if (!authResult.data?.isKonamiValid || authResult.error) {
+  //   return redirect("/under-construction");
+  // }
   // ===== End konami check =====
+
+  // ===== Client-side gate — comment out to re-enable konami check =====
+  const PASS = "learnsgsl";
+  if (localStorage.getItem("konami2") !== PASS) {
+    const input = window.prompt("Enter passphrase");
+    if (input !== PASS) return redirect("/under-construction");
+    localStorage.setItem("konami2", PASS);
+  }
+  // ===== End client-side gate =====
 
   // ===== Keep SUPABASE free tier alive (7 days) =====
   const SUPABASE_IMG_NAME = RAW_LIST[
