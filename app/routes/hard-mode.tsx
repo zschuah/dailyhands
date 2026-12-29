@@ -55,7 +55,7 @@ export default function Bank() {
 
     // Scoring only if not scored yet
     if (!isScored) {
-      const points = isCorrect ? 2 : -1;
+      const points = isCorrect ? 3 : -1;
 
       setScore((prev) => Math.max(0, prev + points));
       setIsScored(true);
@@ -98,12 +98,7 @@ export default function Bank() {
   }, [isScored, isFadingOut]);
 
   return (
-    <div
-      className={twMerge(
-        "min-h-dvh grid place-items-center",
-        "bg-base-300",
-      )}
-    >
+    <div className="min-h-dvh grid place-items-center bg-base-300">
       <NavbarIsland isScrolled />
 
       <section
@@ -150,10 +145,7 @@ export default function Bank() {
         </form>
 
         <div className="space-x-2">
-          <InfoButton
-            href={currentRound.sign.link}
-            disabled={!isScored}
-          />
+          <InfoButton href={currentRound.sign.link} disabled={!isScored} />
 
           <button
             ref={nextBtnRef}
