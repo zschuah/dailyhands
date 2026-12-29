@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { PiArrowSquareOut, PiHandWavingFill } from "react-icons/pi";
+import { PiHandWavingFill } from "react-icons/pi";
 import { Link, useNavigate } from "react-router";
 import { twMerge } from "tailwind-merge";
 import Card from "~/components/Card";
@@ -8,6 +8,7 @@ import LearnDrawer, {
   type LearnDrawerStatus,
 } from "~/components/learn/LearnDrawer";
 import StudyProgress from "~/components/learn/StudyProgress";
+import WordMenuCard from "~/components/learn/WordMenuCard";
 import {
   PHASE_ONE_LESSON,
   getLearnSession,
@@ -15,6 +16,7 @@ import {
   getOptions,
   shuffle,
 } from "~/utils/learn";
+import { safeJsonStringify } from "~/utils/helpers";
 import { createMeta } from "~/utils/meta";
 import type { SignProps } from "~/utils/types";
 import type { Route } from "./+types/learn";
@@ -81,6 +83,10 @@ export default function Learn() {
       setStudyList((prev) => shuffle(prev));
       setDrawerStatus(null);
     } else if (drawerStatus === "finished") {
+      localStorage.setItem(
+        "recentlyLearnt",
+        safeJsonStringify(session.map((word) => word.id)),
+      );
       navigate("/dashboard");
     }
   };
@@ -108,25 +114,10 @@ export default function Learn() {
       >
         {stage === "preview" ? (
           <>
-            <p>You'll learn these {session.length} words</p>
-            <ul className="menu w-full max-w-md bg-base-200 rounded-2xl shadow-md">
-              {session.map((word) => (
-                <li key={word.id}>
-                  <a
-                    href={word.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="justify-center gap-2 text-lg md:text-xl"
-                  >
-                    <span>{word.name}</span>
-                    <PiArrowSquareOut
-                      className="text-lg opacity-60"
-                      aria-hidden="true"
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <WordMenuCard
+              title={`You'll learn these ${session.length} words`}
+              words={session}
+            />
             <button
               type="button"
               className="btn btn-primary"

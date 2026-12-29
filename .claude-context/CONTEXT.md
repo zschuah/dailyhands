@@ -107,9 +107,11 @@ Adopts PeepoDrink's Study approach and styles (read from
 
 ### Preview screen (entering `/learn`)
 
-- Line like "You'll learn these 10 words" + the session's words as a daisyUI
-  `menu` list (top to bottom, centered, session order alphabetical), each row
-  a hyperlink opening the word's NTU `link` in a new tab.
+- A `bg-base-200 rounded-2xl shadow-md p-6` card with heading "You'll learn
+  these 10 words" (`text-xl font-semibold`) above a daisyUI `menu w-full`
+  list (top to bottom, centered, session order alphabetical), each row a
+  hyperlink opening the word's NTU `link` in a new tab — same card/menu
+  pattern as the dashboard summary.
 - `Start` button (`btn btn-primary`).
 - **Empty state** (no learnable words left): message such as "You've learnt
   every word currently in the bank" + a button back home.
@@ -154,8 +156,10 @@ Adopts PeepoDrink's Study approach and styles (read from
   increments, the word stays in the session list, and the remaining list is
   shuffled (any remaining word may come next, including the same one).
 - **Finished** (`bg-secondary`): title "Finished", line "The word is {name}",
-  `InfoButton` + `Finish` button → navigates to `/dashboard`. Shown when the
-  last remaining word is answered correctly.
+  `InfoButton` + `Finish` button → writes the session's 10 entry ids to
+  `recentlyLearnt` in `localStorage` (`safeJsonStringify`, synchronous, before
+  navigating) and navigates to `/dashboard`. Shown when the last remaining
+  word is answered correctly.
 - Clicking the overlay / Esc triggers the same action as Next/Finish.
 
 ## Dashboard (Phase 1)
@@ -166,10 +170,20 @@ Adopts PeepoDrink's Study approach and styles (read from
   heading.
 - Unlocked count = `getStarterSet().length` (51) out of `SIGN_LIST.length`
   (950) — `shortcut:` Phase 2 replaces this with starter set ∪ `learnedIds`.
-- daisyUI `radial-progress` ring (~12rem, 8px thick) animates 0 → percent
-  (~5.4%) over 1 s ease-out on each visit; center `SlotCounter` counts
-  0 → unlocked (`duration={1}`, sequential). Caption "{unlocked} of {total}
-  words unlocked"; `Home` button (`btn btn-primary`, `Link to="/"`).
+- Compact daisyUI `radial-progress` ring (6rem, 4px thick) animates 0 →
+  percent (~5.4%) over 1 s ease-out on each visit; center `SlotCounter`
+  (`text-lg font-bold`) counts 0 → unlocked (`duration={1}`, sequential). The
+  caption "of {total} words unlocked" sits beside the ring (same row);
+  `Home` button (`btn btn-primary`, `Link to="/"`).
+- **Recently learnt summary**: Learn writes the finished session's 10 entry
+  ids to `localStorage["recentlyLearnt"]` on `Finish`; `/dashboard` reads it
+  with `useSSRLocalStorage("recentlyLearnt", [])` (display-only, separate from
+  Phase 2 `learnedSigns`; Exit mid-session leaves the key unchanged). When
+  non-empty, a `bg-base-200 rounded-2xl shadow-md p-6 w-full max-w-md` card
+  sits between the caption and `Home`: heading "You have learnt these {n}
+  words" + daisyUI `menu` list in stored order, same row style as the Learn
+  preview (centered word + external-link icon, NTU `link` in a new tab).
+  Omitted when the key is empty.
 
 ## Explicitly not in this change
 
