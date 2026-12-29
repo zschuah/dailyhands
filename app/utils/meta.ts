@@ -6,7 +6,7 @@ type Props = {
 
 export function createMeta({
   title,
-  description = "Build your daily signing habit. Practice Singapore Sign Language (SgSL) with interactive tools designed for local learners.",
+  description = "Practice Singapore Sign Language (SgSL) daily with interactive quizzes.",
   isHomepage = false,
 }: Props) {
   const fullTitle = isHomepage

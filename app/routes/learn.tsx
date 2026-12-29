@@ -38,8 +38,7 @@ export default function Learn() {
   const session = activeSession ?? previewSession;
 
   const pool = useMemo(
-    () =>
-      activeSession?.[0] ? getLessonPool(activeSession[0].lesson) : [],
+    () => (activeSession?.[0] ? getLessonPool(activeSession[0].lesson) : []),
     [activeSession],
   );
 
@@ -100,10 +99,7 @@ export default function Learn() {
     );
     const nextRecent = [...sessionLearntIds, studyItem.id];
     setSessionLearntIds(nextRecent);
-    localStorage.setItem(
-      "recentlyLearnt",
-      safeJsonStringify(nextRecent),
-    );
+    localStorage.setItem("recentlyLearnt", safeJsonStringify(nextRecent));
 
     setDrawerStatus(studyList.length === 1 ? "finished" : "correct");
   };
@@ -145,6 +141,9 @@ export default function Learn() {
       >
         {stage === "preview" ? (
           <>
+            <p className="text-base-content/60">
+              Progress is saved on this device only.
+            </p>
             <WordMenuCard
               title={`You'll learn these ${session.length} words`}
               words={session}
