@@ -19,4 +19,4 @@ A platform for accessing and practicing common SgSL signs.
 - v0.6.0: Added LetterScrubber
 - v0.7.0: Added RoughJS sketches
 - v0.8.0: Added Learn mode, caramellatte theme
-- v0.9.0: Learn units hub and unit pages; removed Dashboard
+- v0.9.0: Learn Units hub and unit pages
