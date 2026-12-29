@@ -37,18 +37,20 @@ fold the dashboard into that flow.
   `ProgressCircular` (unlocked / `SIGN_LIST.length`, same as dashboard's),
   then the single Start/Continue Unit N button, then a **responsive grid of
   Unit 1–32** (no level headings): 3 columns on mobile, 5 from `sm` up, inside
-  the existing `max-w-md` container (compact tiles). Each tile shows just
-  "Unit N" and a DaisyUI `progress` bar for that Unit's progress
-  (unlocked / total in Unit), with no completed/upcoming styling, and is
+  the existing `max-w-md` container (compact tiles). Each tile shows "Unit N"
+  and, for incomplete Units, a DaisyUI `progress` bar (unlocked / total in
+  Unit); a completed Unit replaces the bar with a tick icon in the bar's slot
+  (same height so tiles stay aligned). No upcoming styling; every tile is
   clickable to `/learn/unit-N`. `/learn` never redirects when everything is
   learnt — it stays accessible as the progress overview; Home's Learn button
   is always enabled (drop the `hasUnlearnt` disable).
 - **`/learn/unit-N` page**: "Back" button (`btn btn-secondary`, links to
   `/learn`) sits side by side with Start/Continue in a flex row directly above
   `WordMenuCard`, Back on the left and Start/Continue on the right; the
-  Completed badge sits above the progress bar instead (heading → [Completed]
-  → progress bar → [Back + Start/Continue] → WordMenuCard); unit-progress bar using
-  DaisyUI `progress` (not `ProgressLinear`); `WordMenuCard` listing all words
+  Completed badge sits above the progress bar instead, and a completed Unit
+  page omits the progress bar entirely (heading → Completed → [Back] →
+  WordMenuCard); incomplete Units keep the unit-progress bar using DaisyUI
+  `progress` (not `ProgressLinear`); `WordMenuCard` listing all words
   in the Unit with learnt/unlocked words marked (e.g. check/muted);
   Start/Continue is `btn btn-primary` (distinct from Back), and a future
   Unit's page shows words and progress with no Start.

@@ -6,7 +6,7 @@ import InfoButton from "~/components/InfoButton";
 import NavbarIsland from "~/components/NavbarIsland";
 import { useAppContext } from "~/context/AppContext";
 import { getNormalised, getUniqueIntegers } from "~/utils/helpers";
-import { getUnlockedSet } from "~/utils/learnSession";
+import { getUnlockedIds } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
 import { HARD_MODE_LIST } from "~/utils/signList";
 import type { SignProps } from "~/utils/types";
@@ -34,7 +34,7 @@ export function meta({}: Route.MetaArgs) {
 export default function Bank() {
   const { setScore, learnedIds } = useAppContext();
   const pool = useMemo(() => {
-    const unlocked = new Set(getUnlockedSet(learnedIds).map((sign) => sign.id));
+    const unlocked = getUnlockedIds(learnedIds);
     return HARD_MODE_LIST.filter((sign) => unlocked.has(sign.id));
   }, [learnedIds]);
   const [currentRound, setCurrentRound] = useState(() =>

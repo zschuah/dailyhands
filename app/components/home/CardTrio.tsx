@@ -2,7 +2,7 @@ import { useIntersectionObserver } from "@uidotdev/usehooks";
 import { useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { getUniqueIntegers } from "~/utils/helpers";
-import { getUnlockedSet } from "~/utils/learnSession";
+import { getUnlockedSigns } from "~/utils/learnSession";
 import type { SignProps } from "~/utils/types";
 import Card from "~/components/Card";
 import InfoButton from "~/components/InfoButton";
@@ -22,7 +22,7 @@ const generateNewRound = (pool: SignProps[]) => {
 
 const CardTrio = () => {
   const { setScore, learnedIds } = useAppContext();
-  const pool = useMemo(() => getUnlockedSet(learnedIds), [learnedIds]);
+  const pool = useMemo(() => getUnlockedSigns(learnedIds), [learnedIds]);
   const [ref, entry] = useIntersectionObserver({ threshold: 0.5 });
 
   const [currentRound, setCurrentRound] = useState(() =>

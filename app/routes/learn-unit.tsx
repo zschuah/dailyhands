@@ -11,11 +11,11 @@ import ProgressLinear from "~/components/learn/ProgressLinear";
 import WordMenuCard from "~/components/learn/WordMenuCard";
 import { useAppContext } from "~/context/AppContext";
 import {
-  getLessonPool,
   getOptions,
   getUnitByNumber,
   getUnitSession,
-  getUnlockedSet,
+  getUnlockedCount,
+  getUnlockedIds,
   getUpcomingUnit,
   shuffle,
 } from "~/utils/learnSession";
@@ -38,10 +38,7 @@ export default function LearnUnit() {
   const slugMatch = UNIT_SLUG_PATTERN.exec(unitSlug ?? "");
   const unit = slugMatch ? getUnitByNumber(Number(slugMatch[1])) : undefined;
 
-  const unlockedIds = useMemo(
-    () => new Set(getUnlockedSet(learnedIds).map((sign) => sign.id)),
-    [learnedIds],
-  );
+  const unlockedIds = useMemo(() => getUnlockedIds(learnedIds), [learnedIds]);
   const upcomingUnit = useMemo(() => getUpcomingUnit(learnedIds), [learnedIds]);
 
   const [activeSession, setActiveSession] = useState<SignProps[] | null>(null);
@@ -54,14 +51,9 @@ export default function LearnUnit() {
 
   const studyItem = studyList[0];
 
-  const pool = useMemo(
-    () => (activeSession !== null && unit ? getLessonPool(unit.lesson) : []),
-    [activeSession, unit],
-  );
-
   const options = useMemo(
-    () => (studyItem ? getOptions(studyItem, pool) : []),
-    [studyItem, pool],
+    () => (studyItem && unit ? getOptions(studyItem, unit.words) : []),
+    [studyItem, unit],
   );
 
   const handleStart = () => {
@@ -157,10 +149,7 @@ export default function LearnUnit() {
 
   if (!unit) return null;
 
-  const session = activeSession ?? [];
-  const unlockedCount = unit.words.filter((word) =>
-    unlockedIds.has(word.id),
-  ).length;
+  const unlockedCount = getUnlockedCount(unit, unlockedIds);
   const isCompleted = unlockedCount === unit.words.length;
 
   return (
@@ -174,15 +163,17 @@ export default function LearnUnit() {
               Unit {unit.number}
             </h1>
 
-            {isCompleted && !isUpcoming && (
-              <span className="badge badge-secondary">Completed</span>
+            {isCompleted && (
+              <span className="badge badge-success">Completed</span>
             )}
 
-            <progress
-              className="progress progress-success w-60"
-              value={unlockedCount}
-              max={unit.words.length}
-            />
+            {!isCompleted && (
+              <progress
+                className="progress progress-success w-60"
+                value={unlockedCount}
+                max={unit.words.length}
+              />
+            )}
 
             <div className="flex items-center gap-2">
               <Link to="/learn" className="btn btn-secondary">
@@ -217,8 +208,8 @@ export default function LearnUnit() {
                 </div>
 
                 <ProgressLinear
-                  current={session.length - studyList.length}
-                  total={session.length}
+                  current={activeSession.length - studyList.length}
+                  total={activeSession.length}
                   wrongCount={wrongCount}
                   isFinished={drawerStatus === "finished"}
                 />

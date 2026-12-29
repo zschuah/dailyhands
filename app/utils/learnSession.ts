@@ -12,7 +12,7 @@ export type Unit = {
 };
 
 // Fisher-Yates shuffle
-export const shuffle = <T,>(items: T[]): T[] => {
+export const shuffle = <T>(items: T[]): T[] => {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -21,12 +21,15 @@ export const shuffle = <T,>(items: T[]): T[] => {
   return copy;
 };
 
-export const getUnlockedSet = (learnedIds: string[]): SignProps[] => {
+export const getUnlockedSigns = (learnedIds: string[]): SignProps[] => {
   const learned = new Set(learnedIds);
   return SIGN_LIST.filter(
-    (sign) =>
-      STARTER_LESSONS.includes(sign.lesson) || learned.has(sign.id),
+    (sign) => STARTER_LESSONS.includes(sign.lesson) || learned.has(sign.id),
   );
+};
+
+export const getUnlockedIds = (learnedIds: string[]): Set<string> => {
+  return new Set(getUnlockedSigns(learnedIds).map((sign) => sign.id));
 };
 
 const parseLesson = (lesson: string): [number, number] => {
@@ -59,29 +62,24 @@ export const UNITS: Unit[] = Array.from(
     words,
   }));
 
-export const getUnitByNumber = (unitNumber: number): Unit | undefined =>
-  UNITS.find((unit) => unit.number === unitNumber);
-
-const getLearnablePool = (learnedIds: string[]): SignProps[] => {
-  const learned = new Set(learnedIds);
-  return SIGN_LIST.filter(
-    (sign) =>
-      !STARTER_LESSONS.includes(sign.lesson) && !learned.has(sign.id),
-  );
+export const getUnitByNumber = (unitNumber: number): Unit | undefined => {
+  return UNITS.find((unit) => unit.number === unitNumber);
 };
 
-const getUpcomingLesson = (learnedIds: string[]): string | null => {
-  const lessons = Array.from(
-    new Set(getLearnablePool(learnedIds).map((sign) => sign.lesson)),
-  );
-  lessons.sort(compareLessons);
-  return lessons[0] ?? null;
-};
+export const getUnlockedCount = (
+  unit: Unit,
+  unlockedIds: Set<string>,
+): number => unit.words.filter((word) => unlockedIds.has(word.id)).length;
 
 export const getUpcomingUnit = (learnedIds: string[]): Unit | null => {
-  const lesson = getUpcomingLesson(learnedIds);
-  if (!lesson) return null;
-  return UNITS.find((unit) => unit.lesson === lesson) ?? null;
+  const learned = new Set(learnedIds);
+  return (
+    UNITS.find(
+      (unit) =>
+        !STARTER_LESSONS.includes(unit.lesson) &&
+        unit.words.some((word) => !learned.has(word.id)),
+    ) ?? null
+  );
 };
 
 export const getUnitSession = (
@@ -91,15 +89,11 @@ export const getUnitSession = (
   const learned = new Set(learnedIds);
   return unit.words
     .filter(
-      (sign) =>
-        !STARTER_LESSONS.includes(sign.lesson) && !learned.has(sign.id),
+      (sign) => !STARTER_LESSONS.includes(sign.lesson) && !learned.has(sign.id),
     )
     .sort((a, b) => a.name.localeCompare(b.name))
     .slice(0, SESSION_SIZE);
 };
-
-export const getLessonPool = (lesson: string): SignProps[] =>
-  SIGN_LIST.filter((sign) => sign.lesson === lesson);
 
 export const getOptions = (
   answer: SignProps,
@@ -111,8 +105,5 @@ export const getOptions = (
       sign.images.imageAnimated !== answer.images.imageAnimated,
   );
 
-  return shuffle([
-    answer,
-    ...shuffle(distractors).slice(0, OPTION_COUNT - 1),
-  ]);
+  return shuffle([answer, ...shuffle(distractors).slice(0, OPTION_COUNT - 1)]);
 };

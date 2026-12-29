@@ -10,7 +10,7 @@ import ProgressCircular from "~/components/ProgressCircular";
 import { useAppContext } from "~/context/AppContext";
 import { useSSRLocalStorage } from "~/hooks/useSSRLocalStorage";
 import { IS_DEV } from "~/utils/constants";
-import { getUnlockedSet } from "~/utils/learnSession";
+import { getUnlockedIds } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
 import {
   AVAILABLE_LETTERS,
@@ -51,10 +51,7 @@ export async function action({ request }: Route.ActionArgs) {
 
 export default function Bank() {
   const { learnedIds } = useAppContext();
-  const unlockedIds = useMemo(
-    () => new Set(getUnlockedSet(learnedIds).map((sign) => sign.id)),
-    [learnedIds],
-  );
+  const unlockedIds = useMemo(() => getUnlockedIds(learnedIds), [learnedIds]);
   const [{ y }] = useWindowScroll();
   const currentY = y ?? 0;
   const prevY = usePrevious(currentY) ?? 0;
