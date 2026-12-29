@@ -7,7 +7,6 @@ import { useAppContext } from "~/context/AppContext";
 import {
   UNITS,
   getLearnedCount,
-  getUnlockedIds,
   getUpcomingUnit,
 } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
@@ -22,7 +21,6 @@ export default function Learn() {
   const navigate = useNavigate();
   const { learnedIds } = useAppContext();
 
-  const unlockedIds = useMemo(() => getUnlockedIds(learnedIds), [learnedIds]);
   const learnedIdSet = useMemo(() => new Set(learnedIds), [learnedIds]);
   const upcomingUnit = useMemo(() => getUpcomingUnit(learnedIds), [learnedIds]);
   const upcomingLearnedCount = upcomingUnit
@@ -36,7 +34,11 @@ export default function Learn() {
       <main className="min-h-dvh flex flex-col items-center gap-6 px-4 pt-28 pb-16">
         <h1 className="text-4xl md:text-5xl select-none">Learn</h1>
 
-        <ProgressCircular unlocked={unlockedIds.size} total={SIGN_LIST.length} />
+        <ProgressCircular
+          count={learnedIdSet.size}
+          total={SIGN_LIST.length}
+          label="learnt"
+        />
 
         {upcomingUnit && (
           <button

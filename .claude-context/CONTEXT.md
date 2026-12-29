@@ -75,9 +75,11 @@ fold the dashboard into that flow.
 
 ## Notes
 
-- `ProgressCircular` overall progress (on `/learn` and Bank) stays
-  **unlocked**-based (Starter unit + learned), so a fresh user shows 21 of 951
-  unlocked. Per-Unit bars, Completed ticks, the upcoming-Unit gate, and
+- `ProgressCircular` differs by page: `/learn` counts **learned** words and
+  reads "of 951 words learnt" (fresh user 0 of 951); Bank counts **unlocked**
+  (Starter unit + learned) and reads "of 951 words unlocked" (fresh user 21 of
+  951). `ProgressCircular` gets an optional label/noun prop defaulting to
+  "unlocked". Per-Unit bars, Completed ticks, the upcoming-Unit gate, and
   WordMenuCard marking are **learned**-based (Unit 1 = 0/21 at start). Practice
   (CardTrio) and Hard Mode pools stay unlocked-based.
 - Glossary updated: new **Unit** term; **Starter unit** (Unit 1 only, always

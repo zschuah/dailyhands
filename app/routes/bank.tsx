@@ -112,7 +112,7 @@ export default function Bank() {
 
       <div className="flex flex-col items-center gap-4">
         <ProgressCircular
-          unlocked={unlockedIds.size}
+          count={unlockedIds.size}
           total={SIGN_LIST.length}
         />
 

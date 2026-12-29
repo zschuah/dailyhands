@@ -2,12 +2,13 @@ import { useEffect, useState, type CSSProperties } from "react";
 import SlotCounter from "react-slot-counter";
 
 type Props = {
-  unlocked: number;
+  count: number;
   total: number;
+  label?: string;
 };
 
-const ProgressCircular = ({ unlocked, total }: Props) => {
-  const percent = (unlocked / total) * 100;
+const ProgressCircular = ({ count, total, label = "unlocked" }: Props) => {
+  const percent = (count / total) * 100;
 
   const [isFilled, setIsFilled] = useState(false);
   useEffect(() => {
@@ -25,8 +26,8 @@ const ProgressCircular = ({ unlocked, total }: Props) => {
         <span
           className="radial-progress text-primary"
           role="progressbar"
-          aria-label="Words unlocked"
-          aria-valuenow={unlocked}
+          aria-label={`Words ${label}`}
+          aria-valuenow={count}
           aria-valuemin={0}
           aria-valuemax={total}
           style={
@@ -39,7 +40,7 @@ const ProgressCircular = ({ unlocked, total }: Props) => {
           }
         >
           <SlotCounter
-            value={unlocked}
+            value={count}
             startValue={0}
             sequentialAnimationMode
             duration={1}
@@ -48,7 +49,7 @@ const ProgressCircular = ({ unlocked, total }: Props) => {
         </span>
       </div>
 
-      <p className="text-base">of {total} words unlocked</p>
+      <p className="text-base">of {total} words {label}</p>
     </div>
   );
 };
