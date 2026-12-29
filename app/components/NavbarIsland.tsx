@@ -1,5 +1,5 @@
 import { usePrevious } from "@uidotdev/usehooks";
-import { FaTrophy } from "react-icons/fa6";
+import { PiBarbell } from "react-icons/pi";
 import { TiArrowSortedDown, TiArrowSortedUp } from "react-icons/ti";
 import { useLocation, useNavigate } from "react-router";
 import SlotCounter from "react-slot-counter";
@@ -67,7 +67,7 @@ const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
         <span className="w-20 md:w-10"></span>
 
         <div className="flex items-center">
-          <FaTrophy className="text-xl mr-1" />
+          <PiBarbell className="text-2xl mr-1" />
           <SlotCounter
             containerClassName="text-lg font-bold"
             value={score}
