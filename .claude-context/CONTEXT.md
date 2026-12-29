@@ -3,8 +3,6 @@
 Date: 2026-12-28
 Status: **Shared understanding reached (grilling session). No code yet — awaiting plan.**
 
-Supersedes the Learn parts of
-[archive/2026-12-14-lesson-tagging-terrain.md](archive/2026-12-14-lesson-tagging-terrain.md).
 Units, the Hairline Terrain, the Belt and the HomeChooser stay scrapped. The
 `lesson` labels in `app/data/letter*.ts` remain the source of lessons.
 
