@@ -111,10 +111,15 @@ export default function Bank() {
       <h2 className="text-5xl pt-20 select-none">Bank</h2>
 
       <div className="flex flex-col items-center gap-4">
-        <ProgressCircular
-          count={unlockedIds.size}
-          total={SIGN_LIST.length}
-        />
+        <div className="flex flex-col items-center gap-2">
+          <ProgressCircular
+            count={unlockedIds.size}
+            total={SIGN_LIST.length}
+          />
+          <p className="text-sm text-base-content/60">
+            Progress is only stored on this device.
+          </p>
+        </div>
 
         <div className="join">
           <input

@@ -4,11 +4,7 @@ import { Link, useNavigate } from "react-router";
 import NavbarIsland from "~/components/NavbarIsland";
 import ProgressCircular from "~/components/ProgressCircular";
 import { useAppContext } from "~/context/AppContext";
-import {
-  UNITS,
-  getLearnedCount,
-  getUpcomingUnit,
-} from "~/utils/learnSession";
+import { UNITS, getLearnedCount, getUpcomingUnit } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
 import { SIGN_LIST } from "~/utils/signList";
 import type { Route } from "./+types/learn";
@@ -34,11 +30,16 @@ export default function Learn() {
       <main className="min-h-dvh flex flex-col items-center gap-6 px-4 pt-28 pb-16">
         <h1 className="text-4xl md:text-5xl select-none">Learn</h1>
 
-        <ProgressCircular
-          count={learnedIdSet.size}
-          total={SIGN_LIST.length}
-          label="learnt"
-        />
+        <div className="flex flex-col items-center gap-2">
+          <ProgressCircular
+            count={learnedIdSet.size}
+            total={SIGN_LIST.length}
+            label="learnt"
+          />
+          <p className="text-sm text-base-content/60">
+            Progress is only stored on this device.
+          </p>
+        </div>
 
         {upcomingUnit && (
           <button
