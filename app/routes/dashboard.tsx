@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import NavbarIsland from "~/components/NavbarIsland";
-import DashboardProgress from "~/components/learn/DashboardProgress";
+import ProgressCircular from "~/components/ProgressCircular";
 import WordMenuCard from "~/components/learn/WordMenuCard";
 import { useAppContext } from "~/context/AppContext";
 import { useSSRLocalStorage } from "~/hooks/useSSRLocalStorage";
@@ -29,7 +29,7 @@ export default function Dashboard() {
       <NavbarIsland isScrolled />
 
       <main className="min-h-dvh flex flex-col items-center justify-center gap-6 px-4 py-24">
-        <DashboardProgress unlocked={unlocked} total={total} />
+        <ProgressCircular unlocked={unlocked} total={total} />
 
         {recentWords.length > 0 && (
           <WordMenuCard title="Recently learnt words" words={recentWords} />

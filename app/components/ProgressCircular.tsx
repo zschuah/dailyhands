@@ -6,7 +6,7 @@ type Props = {
   total: number;
 };
 
-const DashboardProgress = ({ unlocked, total }: Props) => {
+const ProgressCircular = ({ unlocked, total }: Props) => {
   const percent = (unlocked / total) * 100;
 
   const [isFilled, setIsFilled] = useState(false);
@@ -53,4 +53,4 @@ const DashboardProgress = ({ unlocked, total }: Props) => {
   );
 };
 
-export default DashboardProgress;
+export default ProgressCircular;

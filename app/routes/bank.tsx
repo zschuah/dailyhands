@@ -4,15 +4,21 @@ import { PiArrowFatLinesUpFill } from "react-icons/pi";
 import { useFetcher } from "react-router";
 import { twMerge } from "tailwind-merge";
 import supabase from "~/api/supabase";
-import BankButton from "~/components/BankButton";
-import LetterScrubber from "~/components/LetterScrubber";
+import BankButton from "~/components/bank/BankButton";
+import LetterScrubber from "~/components/bank/LetterScrubber";
 import NavbarIsland from "~/components/NavbarIsland";
+import ProgressCircular from "~/components/ProgressCircular";
 import { useAppContext } from "~/context/AppContext";
 import { useSSRLocalStorage } from "~/hooks/useSSRLocalStorage";
 import { IS_DEV } from "~/utils/constants";
 import { getUnlockedSet } from "~/utils/learn";
 import { createMeta } from "~/utils/meta";
-import { AVAILABLE_LETTERS, AVAILABLE_TAGS, RAW_LIST } from "~/utils/signList";
+import {
+  AVAILABLE_LETTERS,
+  AVAILABLE_TAGS,
+  RAW_LIST,
+  SIGN_LIST,
+} from "~/utils/signList";
 import type { Route } from "./+types/bank";
 
 export function meta({}: Route.MetaArgs) {
@@ -62,15 +68,17 @@ export default function Bank() {
   const PERCENT_TEXT = `(${Math.round((CURRENT_SIGNS / TOTAL_SIGNS) * 100)}%)`;
 
   const [inputValue, setInputValue] = useState("");
+  const [onlyUnlocked, setOnlyUnlocked] = useState(false);
 
   const filteredSigns = useMemo(() => {
     const normalizedInput = inputValue.trim().toLowerCase();
     return BANK_LIST.filter(
       (sign) =>
-        sign.name.toLowerCase().includes(normalizedInput) ||
-        sign.id.toLowerCase().startsWith(normalizedInput),
+        (sign.name.toLowerCase().includes(normalizedInput) ||
+          sign.id.toLowerCase().startsWith(normalizedInput)) &&
+        (!onlyUnlocked || unlockedIds.has(sign.id)),
     );
-  }, [inputValue]);
+  }, [inputValue, onlyUnlocked, unlockedIds]);
 
   const fetcher = useFetcher<{ isSuccess: boolean }>();
   const isUpdating = fetcher.state !== "idle";
@@ -106,32 +114,54 @@ export default function Bank() {
 
       <h2 className="text-5xl pt-20">Bank</h2>
 
-      <div className="flex flex-col items-center gap-2">
-        <p>
-          {CURRENT_SIGNS} out of {TOTAL_SIGNS} words {PERCENT_TEXT}
-        </p>
-        <progress
-          className="progress progress-primary w-60"
-          value={CURRENT_SIGNS}
-          max={TOTAL_SIGNS}
-        ></progress>
-
-        <input
-          className="input input-primary"
-          placeholder="Search for sign"
-          type="text"
-          id="user-search"
-          value={inputValue}
-          onChange={(prev) => setInputValue(prev.target.value)}
+      <div className="flex flex-col items-center gap-4">
+        <ProgressCircular
+          unlocked={unlockedIds.size}
+          total={SIGN_LIST.length}
         />
-        <button className="btn btn-secondary" onClick={() => setInputValue("")}>
-          Clear
+
+        <div className="join">
+          <input
+            className="input input-primary join-item"
+            placeholder="Search for sign"
+            type="text"
+            id="user-search"
+            value={inputValue}
+            onChange={(prev) => setInputValue(prev.target.value)}
+          />
+          <button
+            className="btn btn-secondary join-item"
+            onClick={() => setInputValue("")}
+          >
+            Clear
+          </button>
+        </div>
+
+        <button
+          type="button"
+          aria-pressed={onlyUnlocked}
+          onClick={() => setOnlyUnlocked((prev) => !prev)}
+          className={twMerge(
+            "btn btn-sm",
+            onlyUnlocked ? "btn-primary" : "btn-dash",
+          )}
+        >
+          {onlyUnlocked ? "See all" : "See unlocked only"}
         </button>
       </div>
 
       {/* DEV only section */}
       {IS_DEV && (
         <section className="flex flex-col items-center gap-2">
+          <p>
+            {CURRENT_SIGNS} out of {TOTAL_SIGNS} words {PERCENT_TEXT}
+          </p>
+          <progress
+            className="progress progress-primary w-60"
+            value={CURRENT_SIGNS}
+            max={TOTAL_SIGNS}
+          ></progress>
+
           <p>TAGS: {AVAILABLE_TAGS.join(", ").toString()}</p>
 
           <button
@@ -144,7 +174,7 @@ export default function Bank() {
 
           <div
             className={twMerge(
-              "inline-flex items-center gap-2 text-sm font-bold text-success-content",
+              "inline-flex items-center gap-2 text-sm font-bold text-success",
               !isSuccess && "invisible",
             )}
           >

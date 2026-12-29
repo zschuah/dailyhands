@@ -15,7 +15,7 @@ Units, the Hairline Terrain, the Belt and the HomeChooser stay scrapped. The
   in the page component (no persistence, no `AppContext`); Finish navigates
   to `/dashboard` and re-entering `/learn` shows the same 10 fresh.
   Logo-only header (no pill
-  bar), bottom ghost Exit, no headings, `bg-zinc-300` shell. `StudyProgress`,
+  bar), bottom ghost Exit, no headings, `bg-zinc-300` shell. `ProgressLinear`,
   icon row, looping `Card`, 4 same-lesson options, self-built drawer,
   `InfoButton`. No locking; Bank/CardTrio/Hard Mode untouched.
 - **Phase 2 — Real state & locking.** `learnedIds` in `AppContext`
@@ -77,8 +77,14 @@ Units, the Hairline Terrain, the Belt and the HomeChooser stay scrapped. The
   (`bg-base-100 text-base-content rounded-xl shadow-lg p-4`): "This word is
   locked.", "Learn to unlock it.", and a "View on the NTU sign bank" link
   (`sign.link`, new tab); outside click or a second click closes it. No GIF
-  reveal on locked tiles. Unlocked entries behave as today. The coverage bar
-  stays as is.
+  reveal on locked tiles. Unlocked entries behave as today.
+- **Bank unlocked filter**: standalone `btn btn-sm` below the search row,
+  label "See unlocked only" off (`btn-dash`) / "See all" on (`btn-primary`),
+  `aria-pressed`; component
+  state, off by default (not persisted); ANDs with the search text. `Clear`
+  resets search text only. `LetterScrubber` stays on all `AVAILABLE_LETTERS`.
+  The Bank header shows `ProgressCircular` (unlocked of `SIGN_LIST.length`);
+  the old bank-coverage stats live only in the `IS_DEV` section.
 - **CardTrio (Practice)**: pool = `SIGN_LIST` filtered to unlocked.
 - **Hard Mode**: pool = `HARD_MODE_LIST` filtered to unlocked.
 - `PROBLEM_IDS` (`At (Preposition)`) stays in the Bank but is not learnable,
@@ -137,7 +143,7 @@ Adopts PeepoDrink's Study approach and styles (read from
   session list, in its current order; icons reorder with the shuffle. An icon
   disappears on `Next` after its word is answered correctly (not while the
   drawer is open). Fits mobile at up to 10 icons.
-- `StudyProgress` bar (ported formula): `current` = resolved count, `total` =
+- `ProgressLinear` bar (ported formula): `current` = resolved count, `total` =
   session size, `wrongCount`, `isFinished`;
   `initWidth = ((current + 1) / (total + 1)) * 100`,
   `percent = isFinished ? 100 : initWidth * 0.9 ** wrongCount`;

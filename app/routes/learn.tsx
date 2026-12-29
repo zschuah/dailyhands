@@ -7,7 +7,7 @@ import NavbarIslandLogo from "~/components/NavbarIslandLogo";
 import LearnDrawer, {
   type LearnDrawerStatus,
 } from "~/components/learn/LearnDrawer";
-import StudyProgress from "~/components/learn/StudyProgress";
+import ProgressLinear from "~/components/learn/ProgressLinear";
 import WordMenuCard from "~/components/learn/WordMenuCard";
 import { useAppContext } from "~/context/AppContext";
 import {
@@ -166,7 +166,7 @@ export default function Learn() {
                 ))}
               </div>
 
-              <StudyProgress
+              <ProgressLinear
                 current={session.length - studyList.length}
                 total={session.length}
                 wrongCount={wrongCount}

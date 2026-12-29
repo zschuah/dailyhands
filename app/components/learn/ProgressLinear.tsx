@@ -7,7 +7,7 @@ type Props = {
   wrongCount?: number;
 };
 
-const StudyProgress = ({
+const ProgressLinear = ({
   current,
   total,
   isFinished,
@@ -31,4 +31,4 @@ const StudyProgress = ({
   );
 };
 
-export default StudyProgress;
+export default ProgressLinear;
