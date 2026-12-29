@@ -6,6 +6,7 @@ import SlotCounter from "react-slot-counter";
 import { twMerge } from "tailwind-merge";
 import HamburgerIcon from "~/assets/icons/HamburgerIcon";
 import { useAppContext } from "~/context/AppContext";
+import NavbarIslandLogo from "~/components/NavbarIslandLogo";
 
 type Props = {
   isScrolled: boolean;
@@ -44,18 +45,15 @@ const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
         isHidden && "-translate-y-32",
       )}
     >
-      <h1
+      <NavbarIslandLogo
+        onClick={handleClickLogo}
         className={twMerge(
-          "absolute whitespace-nowrap text-7xl cursor-pointer",
-          "transition-all duration-700",
+          "absolute transition-all duration-700",
           isScrolled
             ? "top-1/2 left-6 -translate-y-1/2 text-xl md:text-3xl"
             : "top-[45vh] left-1/2 -translate-x-1/2 translate-y-[-530%] md:translate-y-[-330%] text-5xl md:text-7xl",
         )}
-        onClick={handleClickLogo}
-      >
-        DailyHands
-      </h1>
+      />
 
       <section
         inert={!isScrolled}

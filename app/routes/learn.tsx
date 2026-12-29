@@ -1,0 +1,192 @@
+import { useEffect, useMemo, useState } from "react";
+import { PiArrowSquareOut, PiHandWavingFill } from "react-icons/pi";
+import { Link, useNavigate } from "react-router";
+import { twMerge } from "tailwind-merge";
+import Card from "~/components/Card";
+import NavbarIslandLogo from "~/components/NavbarIslandLogo";
+import LearnDrawer, {
+  type LearnDrawerStatus,
+} from "~/components/learn/LearnDrawer";
+import StudyProgress from "~/components/learn/StudyProgress";
+import {
+  PHASE_ONE_LESSON,
+  getLearnSession,
+  getLessonPool,
+  getOptions,
+  shuffle,
+} from "~/utils/learn";
+import { createMeta } from "~/utils/meta";
+import type { SignProps } from "~/utils/types";
+import type { Route } from "./+types/learn";
+
+export function meta({}: Route.MetaArgs) {
+  return createMeta({ title: "Learn" });
+}
+
+export default function Learn() {
+  const navigate = useNavigate();
+  const [session] = useState<SignProps[]>(() => getLearnSession());
+  const pool = useMemo(() => getLessonPool(PHASE_ONE_LESSON), []);
+  const [stage, setStage] = useState<"preview" | "question">("preview");
+  const [studyList, setStudyList] = useState<SignProps[]>([]);
+  const [wrongCount, setWrongCount] = useState(0);
+  const [drawerStatus, setDrawerStatus] = useState<LearnDrawerStatus | null>(
+    null,
+  );
+
+  const [isLogoResting, setIsLogoResting] = useState(false);
+  const [isContentVisible, setIsContentVisible] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setIsLogoResting(true));
+    const timeout = setTimeout(() => setIsContentVisible(true), 700);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timeout);
+    };
+  }, []);
+
+  const studyItem = studyList[0];
+
+  const options = useMemo(
+    () => (studyItem ? getOptions(studyItem, pool) : []),
+    [studyItem, pool],
+  );
+
+  const handleStart = () => {
+    setStudyList(shuffle(session));
+    setWrongCount(0);
+    setDrawerStatus(null);
+    setStage("question");
+  };
+
+  const handleOptionClick = (option: SignProps) => {
+    if (!studyItem) return;
+
+    if (option.id !== studyItem.id) {
+      setDrawerStatus("wrong");
+    } else if (studyList.length === 1) {
+      setDrawerStatus("finished");
+    } else {
+      setDrawerStatus("correct");
+    }
+  };
+
+  const handleNext = () => {
+    if (drawerStatus === "correct") {
+      setStudyList((prev) => prev.slice(1));
+      setWrongCount(0);
+      setDrawerStatus(null);
+    } else if (drawerStatus === "wrong") {
+      setWrongCount((prev) => prev + 1);
+      setStudyList((prev) => shuffle(prev));
+      setDrawerStatus(null);
+    } else if (drawerStatus === "finished") {
+      navigate("/");
+    }
+  };
+
+  return (
+    <div className="relative min-h-dvh bg-zinc-300">
+      <NavbarIslandLogo
+        className={twMerge(
+          "absolute left-1/2 -translate-x-1/2 z-30",
+          "text-5xl md:text-7xl",
+          "transition-all duration-700 motion-reduce:transition-none",
+          isLogoResting
+            ? "top-6"
+            : "top-[45vh] mt-5 translate-y-[-530%] md:translate-y-[-330%]",
+        )}
+      />
+
+      <main
+        className={twMerge(
+          "min-h-dvh flex flex-col items-center gap-4 px-4 pt-28 pb-8",
+          isContentVisible
+            ? "animate-[fadeIn_0.5s_ease-in]"
+            : "opacity-0 pointer-events-none",
+        )}
+      >
+        {stage === "preview" ? (
+          <>
+            <p>You'll learn these {session.length} words</p>
+            <ul className="menu w-full max-w-md bg-zinc-200 rounded-2xl shadow-md">
+              {session.map((word) => (
+                <li key={word.id}>
+                  <a
+                    href={word.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="justify-center gap-2 text-lg md:text-xl"
+                  >
+                    <span>{word.name}</span>
+                    <PiArrowSquareOut
+                      className="text-lg opacity-60"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={handleStart}
+            >
+              Start
+            </button>
+          </>
+        ) : (
+          studyItem && (
+            <>
+              <div className="flex">
+                {studyList.map((word) => (
+                  <PiHandWavingFill key={word.id} className="text-2xl" />
+                ))}
+              </div>
+
+              <StudyProgress
+                current={session.length - studyList.length}
+                total={session.length}
+                wrongCount={wrongCount}
+                isFinished={drawerStatus === "finished"}
+              />
+
+              <Card
+                data={studyItem}
+                variant="spinner"
+                isSelected
+                isReveal={false}
+                isCorrect={false}
+                handleCardClick={() => {}}
+                className="w-9/10 h-60 md:h-96 transition-none cursor-auto"
+              />
+
+              <div className="flex flex-col gap-2">
+                {options.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    className="btn btn-secondary w-60"
+                    onClick={() => handleOptionClick(option)}
+                  >
+                    {option.name}
+                  </button>
+                ))}
+              </div>
+
+              <LearnDrawer
+                status={drawerStatus}
+                word={studyItem}
+                onNext={handleNext}
+              />
+            </>
+          )
+        )}
+
+        <Link to="/" className="btn btn-ghost btn-sm">
+          Exit
+        </Link>
+      </main>
+    </div>
+  );
+}

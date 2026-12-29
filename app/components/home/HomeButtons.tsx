@@ -35,15 +35,16 @@ const HomeButtons = ({ onHover }: Props) => {
 
   return (
     <div className="mt-2 grid w-full grid-cols-2 gap-2">
-      <button
-        type="button"
+      <Link
+        to="/learn"
         className={`btn btn-primary ${buttonClass}`}
         onPointerEnter={handlePointerEnter("learn")}
         onPointerLeave={handlePointerLeave}
+        onClick={() => onHover(null)}
       >
         <PiGraduationCap className="size-5 shrink-0" aria-hidden="true" />
         <span className="text-base font-semibold">Learn</span>
-      </button>
+      </Link>
       <Link
         to="/bank"
         className={`btn btn-accent ${buttonClass}`}

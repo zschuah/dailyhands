@@ -12,6 +12,7 @@ export default [
   // Protected routes
   layout("layouts/ProtectedRoute.tsx", [
     index("routes/home.tsx"),
+    route("learn", "routes/learn.tsx"),
     route("bank", "routes/bank.tsx"),
     route("hard-mode", "routes/hard-mode.tsx"),
   ]),
