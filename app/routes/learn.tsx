@@ -174,7 +174,7 @@ export default function Learn() {
           )
         )}
 
-        <Link to="/" className="btn btn-ghost btn-sm">
+        <Link to="/" className="btn btn-ghost">
           Exit
         </Link>
       </main>
