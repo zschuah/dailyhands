@@ -31,6 +31,16 @@ const NavbarMenu = () => {
     returnFocusToToggle();
   };
 
+  const handleResetScore = () => {
+    const isConfirm = confirm("Are you sure you want to reset your score?");
+
+    if (isConfirm) {
+      setIsMenuOpen(false);
+      returnFocusToToggle();
+      setScore(0);
+    }
+  };
+
   // Focus the first item on open and close on Escape
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -48,16 +58,6 @@ const NavbarMenu = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isMenuOpen, setIsMenuOpen]);
 
-  const handleResetScore = () => {
-    const isConfirm = confirm("Are you sure you want to reset your score?");
-
-    if (isConfirm) {
-      setIsMenuOpen(false);
-      returnFocusToToggle();
-      setScore(0);
-    }
-  };
-
   return (
     <>
       {isMenuOpen && <ScrollLock />}
@@ -67,7 +67,6 @@ const NavbarMenu = () => {
         onClick={handleDismiss}
         className={twMerge(
           "fixed inset-0 z-40 bg-black/50 transition-opacity duration-250",
-          "motion-reduce:transition-none",
           isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       />
@@ -84,7 +83,7 @@ const NavbarMenu = () => {
         className={twMerge(
           "fixed inset-x-0 top-24 mx-auto z-50 w-9/10 max-w-md",
           "rounded-3xl bg-zinc-200 p-4 shadow-2xl",
-          "transition-[transform,opacity] motion-reduce:transition-none",
+          "transition-[transform,opacity]",
           isMenuOpen
             ? "opacity-100 duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
             : "pointer-events-none opacity-0 duration-225 ease-in",

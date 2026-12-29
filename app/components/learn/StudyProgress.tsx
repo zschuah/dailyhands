@@ -21,7 +21,7 @@ const StudyProgress = ({
       <div
         className={twMerge(
           "rounded-full bg-secondary",
-          "transition-all duration-500 motion-reduce:transition-none",
+          "transition-all duration-500",
           !isFinished && wrongCount > 0 && "bg-accent",
           isFinished && "bg-primary",
         )}

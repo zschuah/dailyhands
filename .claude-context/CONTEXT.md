@@ -141,7 +141,7 @@ Adopts PeepoDrink's Study approach and styles (read from
 ## Round resolution (PeepoDrink flow)
 
 - Every option click opens a bottom drawer (own component, fixed bottom panel
-  `h-60` + dimmed overlay + 200 ms ease-out slide; no library; reduced-motion
+  `h-60` + dimmed overlay + 300 ms ease-out slide; no library; reduced-motion
   aware). Flat top edge (no rounding), `shadow-2xl`, content anchored to the
   top padding (`p-5 flex flex-col items-center gap-2`); title
   `text-3xl font-semibold`.

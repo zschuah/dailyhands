@@ -91,7 +91,7 @@ export default function Learn() {
         className={twMerge(
           "absolute left-1/2 -translate-x-1/2 z-30",
           "text-5xl md:text-7xl",
-          "transition-all duration-700 motion-reduce:transition-none",
+          "transition-all duration-700",
           isLogoResting
             ? "top-6"
             : "top-[45vh] mt-5 translate-y-[-530%] md:translate-y-[-330%]",

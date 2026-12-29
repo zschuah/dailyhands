@@ -36,7 +36,7 @@ const HamburgerIcon = ({ isOpen, className }: Props) => {
             ? "translateY(128px) rotate(45deg)"
             : "translateY(0) rotate(0deg)",
         }}
-        className="transition-transform duration-250 ease-out motion-reduce:transition-none"
+        className="transition-transform duration-250 ease-out"
       />
       <rect
         x="32"
@@ -46,7 +46,7 @@ const HamburgerIcon = ({ isOpen, className }: Props) => {
         rx="32"
         style={BAR_STYLE}
         className={twMerge(
-          "transition-opacity duration-250 ease-out motion-reduce:transition-none",
+          "transition-opacity duration-250 ease-out",
           isOpen && "opacity-0",
         )}
       />
@@ -62,7 +62,7 @@ const HamburgerIcon = ({ isOpen, className }: Props) => {
             ? "translateY(-128px) rotate(-45deg)"
             : "translateY(0) rotate(0deg)",
         }}
-        className="transition-transform duration-250 ease-out motion-reduce:transition-none"
+        className="transition-transform duration-250 ease-out"
       />
     </svg>
   );
