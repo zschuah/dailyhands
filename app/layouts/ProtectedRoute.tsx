@@ -6,22 +6,28 @@ import type { Route } from "./+types/ProtectedRoute";
 import { RAW_LIST } from "~/utils/signList";
 
 export async function clientLoader({}: Route.ClientLoaderArgs) {
+  // Start ImageKit canary in parallel with anything below
+  const canaryPromise = apiRequest({
+    url: `${STORAGE_URL}/aa_small.jpg`,
+    method: "HEAD",
+  });
+
+  // ===== Konami check — comment out this block to temporarily open the site =====
   const konamiString = localStorage.getItem("konami");
   if (!konamiString) return redirect("/under-construction");
 
   const userKonami = safeJsonParse(konamiString);
 
-  const [authResult, canaryResult] = await Promise.all([
-    apiRequest<{ isKonamiValid: boolean }>({
-      url: "/api/verify-konami",
-      method: "POST",
-      data: { userKonami },
-    }),
-    apiRequest({
-      url: `${STORAGE_URL}/aa_small.jpg`,
-      method: "HEAD",
-    }),
-  ]);
+  const authResult = await apiRequest<{ isKonamiValid: boolean }>({
+    url: "/api/verify-konami",
+    method: "POST",
+    data: { userKonami },
+  });
+
+  if (!authResult.data?.isKonamiValid || authResult.error) {
+    return redirect("/under-construction");
+  }
+  // ===== End konami check =====
 
   // ===== Keep SUPABASE free tier alive (7 days) =====
   const SUPABASE_IMG_NAME = RAW_LIST[
@@ -36,18 +42,13 @@ export async function clientLoader({}: Route.ClientLoaderArgs) {
   }).catch((err) => console.error(err));
   // ===== Keep SUPABASE free tier alive (7 days) =====
 
-  // Checks for Konami code
-  if (!authResult.data?.isKonamiValid || authResult.error) {
-    return redirect("/under-construction");
-  }
-
   // Checks for bandwidth limit in ImageKit (20 GB)
+  const canaryResult = await canaryPromise;
+  localStorage.removeItem("last_error_debug");
   if (canaryResult.error) {
     const errorMessage = safeJsonStringify(canaryResult.error);
     localStorage.setItem("last_error_debug", errorMessage);
     return redirect("/error");
-  } else {
-    localStorage.removeItem("last_error_debug");
   }
 
   return null;
