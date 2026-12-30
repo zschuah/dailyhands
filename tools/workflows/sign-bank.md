@@ -112,8 +112,9 @@ chosen `LxL99` level. The editor pre-fills the suggested lesson and shows the
 reason as a helper line under the Lesson input; the reviewer can override it.
 
 **Human gate — variant/naming review.** Open `sign-images/editor.html` in
-Chrome. Mark every card reviewed, choose a variant where there is more than
-one, set names/base/tags, then **Export**. The browser saves
+Chrome. Each card's **site ↗** link opens the NTU word page in a new tab for
+cross-checking. Mark every card reviewed, choose a variant where there is more
+than one, set names/base/tags, then **Export**. The browser saves
 `261216-letterM-insertions.json` to **Downloads**; leave it there and pass
 its path with `--insertions` (build copies it into the batch record).
 

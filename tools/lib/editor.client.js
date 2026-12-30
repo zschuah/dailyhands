@@ -401,7 +401,7 @@
       badge +
       '<a href="' +
       escapeHtml(remainingWord.link) +
-      '" remainingWord="_blank" rel="noreferrer">site ↗</a></header>' +
+      '" target="_blank" rel="noreferrer">site ↗</a></header>' +
       previewHtml(remainingWord) +
       '<div class="fields">' +
       '<label class="chk"><input type="checkbox" data-field="include"' +

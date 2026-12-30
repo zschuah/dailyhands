@@ -53,6 +53,7 @@ const EXCLUDED_IDS = new Set([
   "MARYKE", // Married             Marry
   "MEAXNQ", // Meaning (Noun)      Mean (Verb)
   "MOTBDI", // Motorbike           Motorcycle
+  "NANCTW", // Nanny (Job)         Babysitter (Job)
 ]);
 
 export const SIGN_LIST = RAW_LIST.filter((sign) => !PROBLEM_IDS.has(sign.id));

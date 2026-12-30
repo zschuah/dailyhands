@@ -11,3 +11,4 @@ export { letterJ } from "./letterJ";
 export { letterK } from "./letterK";
 export { letterL } from "./letterL";
 export { letterM } from "./letterM";
+export { letterN } from "./letterN";
