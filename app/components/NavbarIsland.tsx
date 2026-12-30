@@ -11,9 +11,10 @@ import { DAILY_GOAL_CORRECT } from "~/utils/streak";
 type Props = {
   isScrolled: boolean;
   isHidden?: boolean;
+  onLogoClick?: () => void;
 };
 
-const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
+const NavbarIsland = ({ isScrolled, isHidden, onLogoClick }: Props) => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -27,6 +28,7 @@ const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
 
   const handleClickLogo = () => {
     setIsMenuOpen(false);
+    onLogoClick?.();
 
     if (location.pathname === "/") {
       // Wait a frame so the menu's scroll lock is released first

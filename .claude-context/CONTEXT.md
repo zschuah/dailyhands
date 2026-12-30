@@ -85,6 +85,9 @@ a flame counter in the Navbar island, with a RoughJS fire celebration overlay.
 - One action, `advanceDailyGoal(steps = 1)`: Practice/Hard Mode call it with
   the default 1; Learn calls `advanceDailyGoal(DAILY_GOAL_CORRECT)` on Finish.
   Neither stores the answered word.
+- Home extra: tapping the DailyHands logo on Home disarms the armed button
+  (same reset as cancelling; no-op if nothing armed), leaving the logo's
+  scroll-to-top/navigate behaviour unchanged.
 - Increment timing: Practice/Hard Mode record progress and show the overlay
   immediately when the qualifying correct answer is revealed (no need to
   press Next); Learn records the day and shows the overlay together when

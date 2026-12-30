@@ -56,7 +56,10 @@ export default function Home() {
           "bg-base-300",
         )}
       >
-        <NavbarIsland isScrolled={isScrolled} />
+        <NavbarIsland
+          isScrolled={isScrolled}
+          onLogoClick={() => setArmed(null)}
+        />
 
         <div className="-mt-20 md:mt-0">
           <div
