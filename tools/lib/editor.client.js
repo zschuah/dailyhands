@@ -341,12 +341,6 @@
         );
       })
       .join("");
-    options +=
-      '<label><input type="radio" name="' +
-      group +
-      '" value="__auto__"' +
-      (card.choice === "__auto__" ? " checked" : "") +
-      "> No preference (use the first variant)</label>";
 
     return (
       '<fieldset class="variants"><legend>Choose a variant</legend>' +
@@ -699,8 +693,11 @@
         problems.push(remainingWord.word + " — cannot include: page fetch failed.");
         return;
       }
-      if (remainingWord.variants.length > 1 && !state.choice) {
-        problems.push(remainingWord.word + " — choose a variant or No preference.");
+      if (
+        remainingWord.variants.length > 1 &&
+        (!state.choice || state.choice === "__auto__")
+      ) {
+        problems.push(remainingWord.word + " — choose a variant.");
       }
       (result.errors.get(remainingWord.param) || []).forEach(function (text) {
         problems.push(remainingWord.word + " — " + text);
@@ -722,11 +719,8 @@
       cards: remainingWords.map(function (remainingWord) {
         var state = cards[remainingWord.param];
         var variant = "";
-        var variantAuto = false;
         if (remainingWord.variants.length === 1) {
           variant = remainingWord.variants[0].label;
-        } else if (state.choice === "__auto__") {
-          variantAuto = true;
         } else if (state.choice) {
           variant = state.choice;
         }
@@ -742,7 +736,6 @@
           lesson: normaliseLesson(state.lesson),
           tags: state.tags.slice(),
           variant: variant,
-          variantAuto: variantAuto,
           note: state.note,
           reviewed: !!state.reviewed,
           variants: remainingWord.variants.map(function (item) {

@@ -13,3 +13,6 @@ export { letterL } from "./letterL";
 export { letterM } from "./letterM";
 export { letterN } from "./letterN";
 export { letterO } from "./letterO";
+export { letterP } from "./letterP";
+export { letterQ } from "./letterQ";
+export { letterR } from "./letterR";

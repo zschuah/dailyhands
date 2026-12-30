@@ -55,6 +55,21 @@ const EXCLUDED_IDS = new Set([
   "MOTBDI", // Motorbike           Motorcycle
   "NANCTW", // Nanny (Job)         Babysitter (Job)
   "ORCTFQ", // Orchard (Singapore) Orchard (Place)
+  "PAIDRV", // Painting (Noun)     Paint (Verb)
+  "PAIXDV", // Paint (Noun)        Paint (Verb)
+  "PARYLI", // Park (Verb)         Park (Noun)
+  "PERHUH", // Percentage (Math)   Percent (Math)
+  "PERTUX", // Perhaps             Maybe
+  "PLAOGJ", // Play (Noun)         Play (Verb)
+  "PLAVGF", // Plan (Verb)         Plan (Noun)
+  "PLAYCP", // Plant (Verb)        Plant (Noun)
+  "PORMBS", // Pork                Pig (Animal)
+  "PREXMT", // Present (Verb)      Present (Gift)
+  "PROCSM", // Protest (Noun)      Protest (Verb)
+  "RACZVL", // Race (Sports)       Race (Verb)
+  "REBGVD", // Rebel (Noun)        Rebel (Verb)
+  "RESDGR", // Research            Analyse
+  "RHIOWF", // Rhino (Animal)      Rhinoceros (Animal)
 ]);
 
 export const SIGN_LIST = RAW_LIST.filter((sign) => !PROBLEM_IDS.has(sign.id));

@@ -18,7 +18,7 @@ import { writeCsv } from "./lib/manifest.mjs";
 
 const DATA_DIR = path.join(REPO_ROOT, "app", "data");
 const KEEP_GIF_UNDER = 2 * 1024 * 1024; // Phase 2b: keep pristine GIFs ≤ 2 MiB
-const OVER_BUDGET_BYTES = 500 * 1024;
+const OVER_BUDGET_BYTES = 2 * 1024 * 1024;
 
 const COLUMNS = [
   "name",
@@ -130,11 +130,6 @@ function parseArgs(argv) {
   return options;
 }
 
-const sumDelays = (delays) =>
-  Array.isArray(delays)
-    ? delays.reduce((total, delay) => total + delay, 0)
-    : Number(delays || 0);
-
 const effectiveDelays = (delays) =>
   Array.isArray(delays)
     ? delays.reduce((total, delay) => total + (delay < 20 ? 100 : delay), 0)
@@ -230,7 +225,7 @@ async function buildOwn(entry, context) {
   }
 
   const outPages = outMeta.pages ?? 1;
-  const outDuration = sumDelays(outMeta.delay);
+  const outDuration = effectiveDelays(outMeta.delay);
   const outLoop = outMeta.loop ?? 0;
 
   const flags = [];
