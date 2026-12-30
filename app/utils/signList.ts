@@ -54,6 +54,7 @@ const EXCLUDED_IDS = new Set([
   "MEAXNQ", // Meaning (Noun)      Mean (Verb)
   "MOTBDI", // Motorbike           Motorcycle
   "NANCTW", // Nanny (Job)         Babysitter (Job)
+  "ORCTFQ", // Orchard (Singapore) Orchard (Place)
 ]);
 
 export const SIGN_LIST = RAW_LIST.filter((sign) => !PROBLEM_IDS.has(sign.id));
