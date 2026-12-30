@@ -1,12 +1,12 @@
-import { usePrevious } from "@uidotdev/usehooks";
-import { PiBarbell } from "react-icons/pi";
-import { TiArrowSortedDown, TiArrowSortedUp } from "react-icons/ti";
+import { PiFireFill } from "react-icons/pi";
 import { useLocation, useNavigate } from "react-router";
 import SlotCounter from "react-slot-counter";
 import { twMerge } from "tailwind-merge";
 import HamburgerIcon from "~/assets/icons/HamburgerIcon";
 import { useAppContext } from "~/context/AppContext";
 import NavbarIslandLogo from "~/components/NavbarIslandLogo";
+import StreakRing from "~/components/StreakRing";
+import { DAILY_GOAL_CORRECT } from "~/utils/streak";
 
 type Props = {
   isScrolled: boolean;
@@ -17,8 +17,13 @@ const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { score, isMenuOpen, setIsMenuOpen } = useAppContext();
-  const prevScore = usePrevious(score);
+  const {
+    streakCount,
+    ringProgress,
+    setActiveCelebration,
+    isMenuOpen,
+    setIsMenuOpen,
+  } = useAppContext();
 
   const handleClickLogo = () => {
     setIsMenuOpen(false);
@@ -67,19 +72,29 @@ const NavbarIsland = ({ isScrolled, isHidden }: Props) => {
         <span className="w-20 md:w-10"></span>
 
         <div className="flex items-center">
-          <PiBarbell className="text-2xl mr-1" />
+          <button
+            type="button"
+            aria-label="Show streak celebration"
+            onClick={() => setActiveCelebration(Math.max(1, streakCount))}
+            className="relative mr-1 inline-flex size-9 cursor-pointer items-center justify-center"
+          >
+            <PiFireFill
+              className={twMerge(
+                "relative text-xl transition-colors duration-300",
+                ringProgress === DAILY_GOAL_CORRECT
+                  ? "text-orange-500"
+                  : "text-base-content/30",
+              )}
+              aria-hidden="true"
+            />
+            <StreakRing progress={ringProgress} />
+          </button>
           <SlotCounter
             containerClassName="text-lg font-bold"
-            value={score}
+            value={streakCount}
             sequentialAnimationMode
             autoAnimationStart={false}
           />
-          {score > prevScore && (
-            <TiArrowSortedUp className="text-3xl text-green-500" />
-          )}
-          {score < prevScore && (
-            <TiArrowSortedDown className="text-3xl text-red-500" />
-          )}
         </div>
 
         <button

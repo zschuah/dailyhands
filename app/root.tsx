@@ -12,6 +12,7 @@ import {
 import type { Route } from "./+types/root";
 import "./app.css";
 import NavbarMenu from "./components/NavbarMenu";
+import StreakCelebration from "./components/StreakCelebration";
 import { AppProvider } from "./context/AppContext";
 import { VERSION_NUMBER } from "./utils/constants";
 
@@ -55,6 +56,7 @@ export default function App() {
   return (
     <AppProvider>
       <NavbarMenu />
+      <StreakCelebration />
       <Outlet />
 
       <div className="fixed bottom-5 right-5 z-60 pointer-events-none select-none md:right-10">

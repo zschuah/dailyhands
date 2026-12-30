@@ -2,7 +2,7 @@ import { useLockBodyScroll } from "@uidotdev/usehooks";
 import { useEffect, useMemo, useRef } from "react";
 import {
   PiBankFill,
-  PiBarbellFill,
+  PiFireFill,
   PiGraduationCapFill,
   PiHandWavingFill,
   PiLockFill,
@@ -19,8 +19,13 @@ const ScrollLock = () => {
 };
 
 const NavbarMenu = () => {
-  const { setScore, learnedIds, setLearnedIds, isMenuOpen, setIsMenuOpen } =
-    useAppContext();
+  const {
+    learnedIds,
+    setLearnedIds,
+    resetStreak,
+    isMenuOpen,
+    setIsMenuOpen,
+  } = useAppContext();
   const unlockedCount = useMemo(
     () => getUnlockedIds(learnedIds).size,
     [learnedIds],
@@ -40,13 +45,13 @@ const NavbarMenu = () => {
     returnFocusToToggle();
   };
 
-  const handleResetScore = () => {
-    const isConfirm = confirm("Are you sure you want to reset your score?");
+  const handleResetStreak = () => {
+    const isConfirm = confirm("Are you sure you want to reset your streak?");
 
     if (isConfirm) {
       setIsMenuOpen(false);
       returnFocusToToggle();
-      setScore(0);
+      resetStreak();
     }
   };
 
@@ -173,9 +178,9 @@ const NavbarMenu = () => {
             </button>
           </li>
           <li>
-            <button onClick={handleResetScore}>
-              <PiBarbellFill className="text-2xl" />
-              <span>Reset Practice</span>
+            <button onClick={handleResetStreak}>
+              <PiFireFill className="text-2xl" />
+              <span>Reset Streak</span>
             </button>
           </li>
         </ul>

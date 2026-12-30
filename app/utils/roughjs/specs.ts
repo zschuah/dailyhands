@@ -1,6 +1,7 @@
 import type { Options } from "roughjs/bin/core";
 import { BANK, BANK_PALETTE } from "./roughBank";
 import { BARBELL, BARBELL_PALETTE } from "./roughBarbell";
+import { FIRE, FIRE_PALETTE } from "./roughFire";
 import { CAP, CAP_PALETTE } from "./roughGraduationCap";
 import {
   ARC_OPTIONS,
@@ -62,7 +63,7 @@ export type SketchSpec = {
   beats: Beat[];
 };
 
-export type SketchFigure = "hand" | "cap" | "barbell" | "bank";
+export type SketchFigure = "hand" | "cap" | "barbell" | "bank" | "fire";
 
 export const HAND_SKETCH: SketchSpec = {
   label: "wave",
@@ -495,9 +496,76 @@ export const BANK_SKETCH: SketchSpec = {
   ],
 };
 
+export const FIRE_SKETCH: SketchSpec = {
+  label: "Fire",
+  beats: [
+    {
+      kind: "fill",
+      duration: ICON_FILL_MS,
+      parts: [
+        {
+          clipPath: FIRE.outer,
+          options: { ...ICON_FILL_BASE, fill: FIRE_PALETTE.orange, seed: 401 },
+          color: FIRE_PALETTE.orange,
+          width: ICON_FILL_BASE.fillWeight ?? 2,
+        },
+        {
+          clipPath: FIRE.top,
+          options: { ...ICON_FILL_BASE, fill: FIRE_PALETTE.red, seed: 403 },
+          color: FIRE_PALETTE.red,
+          width: ICON_FILL_BASE.fillWeight ?? 2,
+        },
+      ],
+    },
+    {
+      kind: "fill",
+      duration: ICON_SHADE_MS,
+      parts: [
+        {
+          clipPath: FIRE.inner,
+          options: { ...ICON_FILL_BASE, fill: FIRE_PALETTE.yellow, seed: 405 },
+          color: FIRE_PALETTE.yellow,
+          width: ICON_FILL_BASE.fillWeight ?? 2,
+        },
+        {
+          clipPath: FIRE.core,
+          options: { ...ICON_FILL_BASE, fill: FIRE_PALETTE.core, seed: 407 },
+          color: FIRE_PALETTE.core,
+          width: ICON_FILL_BASE.fillWeight ?? 2,
+        },
+      ],
+    },
+    {
+      kind: "stroke",
+      duration: ICON_STROKE_MS,
+      parts: [
+        {
+          shape: { kind: "path", d: FIRE.outer },
+          options: { ...ICON_STROKE_BASE, stroke: FIRE_PALETTE.outline, seed: 411 },
+          color: FIRE_PALETTE.outline,
+          width: 4,
+          weight: 0.55,
+        },
+        {
+          shape: { kind: "path", d: FIRE.inner },
+          options: {
+            ...ICON_STROKE_BASE,
+            stroke: FIRE_PALETTE.innerOutline,
+            seed: 413,
+          },
+          color: FIRE_PALETTE.innerOutline,
+          width: 2.5,
+          weight: 0.45,
+        },
+      ],
+    },
+  ],
+};
+
 export const SKETCHES: Record<SketchFigure, SketchSpec> = {
   hand: HAND_SKETCH,
   cap: CAP_SKETCH,
   barbell: BARBELL_SKETCH,
   bank: BANK_SKETCH,
+  fire: FIRE_SKETCH,
 };

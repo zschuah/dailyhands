@@ -19,6 +19,7 @@ import {
   shuffle,
 } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
+import { DAILY_GOAL_CORRECT } from "~/utils/streak";
 import type { SignProps } from "~/utils/types";
 import type { Route } from "./+types/learn-unit";
 
@@ -32,7 +33,7 @@ export default function LearnUnit() {
   const { unitSlug } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { learnedIds, setLearnedIds } = useAppContext();
+  const { learnedIds, setLearnedIds, advanceDailyGoal } = useAppContext();
 
   const slugMatch = UNIT_SLUG_PATTERN.exec(unitSlug ?? "");
   const unit = slugMatch ? getUnitByNumber(Number(slugMatch[1])) : undefined;
@@ -92,6 +93,7 @@ export default function LearnUnit() {
     if (isFadingOut) return;
 
     if (drawerStatus === "finished") {
+      advanceDailyGoal(DAILY_GOAL_CORRECT);
       handleExit();
       return;
     }

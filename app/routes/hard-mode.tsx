@@ -37,7 +37,7 @@ type GameProps = {
 };
 
 const HardModeGame = ({ pool }: GameProps) => {
-  const { setScore } = useAppContext();
+  const { advanceDailyGoal } = useAppContext();
   const [currentRound, setCurrentRound] = useState(() =>
     generateNewRound(pool),
   );
@@ -62,11 +62,9 @@ const HardModeGame = ({ pool }: GameProps) => {
     e.preventDefault();
     setIsReveal(true);
 
-    // Scoring only if not scored yet
+    // Only record once per round
     if (!isScored) {
-      const points = isCorrect ? 3 : -1;
-
-      setScore((prev) => Math.max(0, prev + points));
+      if (isCorrect) advanceDailyGoal();
       setIsScored(true);
 
       // Generate and preload the next round after submit

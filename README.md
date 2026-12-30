@@ -20,3 +20,4 @@ A platform for accessing and practicing common SgSL signs.
 - v0.7.0: Added RoughJS sketches
 - v0.8.0: Added Learn mode, caramellatte theme
 - v0.9.0: Learn Units hub and unit pages
+- v0.10.0: Added daily streak and fire celebration overlay

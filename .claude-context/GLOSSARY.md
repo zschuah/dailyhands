@@ -158,3 +158,19 @@ lesson, so a Unit with more locked entries than that takes several sessions.
 It ends when every word in it is unlocked; a wrong answer leaves the word
 locked and in the session, to return later in the same session.
 _Avoid_: lesson, round
+
+## Streaks
+
+**Streak**:
+The count of consecutive local calendar days on which the user has earned the
+**Daily goal**. Earned at most once per calendar day; a day with no earned
+goal breaks the streak (back to 0); wrong answers never reduce it. Persists
+per device; independent of unlocked words.
+_Avoid_: score, points
+
+**Daily goal**:
+The qualifying activity that earns the day for the **Streak**: finishing a
+**Learn session**, or five correct answers in CardTrio and Hard Mode
+combined. A finished Learn session earns the day directly, filling the
+day's five-step progress regardless of how many correct answers came before.
+_Avoid_: target, quota

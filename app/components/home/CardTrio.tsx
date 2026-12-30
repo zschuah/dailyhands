@@ -21,7 +21,7 @@ const generateNewRound = (pool: SignProps[]) => {
 };
 
 const CardTrio = () => {
-  const { setScore, learnedIds } = useAppContext();
+  const { learnedIds, advanceDailyGoal } = useAppContext();
   const pool = useMemo(() => getUnlockedSigns(learnedIds), [learnedIds]);
   const [ref, entry] = useIntersectionObserver({ threshold: 0.5 });
 
@@ -53,12 +53,9 @@ const CardTrio = () => {
     // Reveal when clicked again
     setIsReveal(true);
 
-    // Scoring only if not scored yet
+    // Only record once per round
     if (!isScored) {
-      const isCorrect = selectedId === answer.id;
-      const points = isCorrect ? 1 : -1;
-
-      setScore((prev) => Math.max(0, prev + points));
+      if (selectedId === answer.id) advanceDailyGoal();
       setIsScored(true);
     }
   };
