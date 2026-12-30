@@ -1,9 +1,9 @@
 import { SIGN_LIST } from "~/utils/signList";
 import type { SignProps } from "~/utils/types";
 
-const STARTER_LESSON = "L1L3";
 const SESSION_SIZE = 10;
 const OPTION_COUNT = 4;
+export const PRACTICE_UNLOCK_COUNT = 10;
 
 export type Unit = {
   number: number;
@@ -22,10 +22,8 @@ export const shuffle = <T>(items: T[]): T[] => {
 };
 
 export const getUnlockedSigns = (learnedIds: string[]): SignProps[] => {
-  const learned = new Set(learnedIds);
-  return SIGN_LIST.filter(
-    (sign) => sign.lesson === STARTER_LESSON || learned.has(sign.id),
-  );
+  const unlocked = new Set(learnedIds);
+  return SIGN_LIST.filter((sign) => unlocked.has(sign.id));
 };
 
 export const getUnlockedIds = (learnedIds: string[]): Set<string> => {

@@ -1,75 +1,63 @@
-# Home sketch previews on touch — unified "armed" model
+# Everything starts locked — Unlocked is Learned, practice gates at 10 words
 
 Date: 2026-12-30
 Status: **Agreed, not implemented.**
 
-Problem: Home's RoughJS sketches ([HomeSketch.tsx](app/components/home/HomeSketch.tsx))
-only draw on mouse hover ([HomeButtons.tsx](app/components/home/HomeButtons.tsx)
-ignores non-mouse pointers), so touch users only ever see the default "hand"
-sketch. Goal: let touch users preview each button's sketch with tap-once-to-see,
-tap-again-to-enter, with an unmistakable "first tap registered" indicator — and
-do it without desktop regressions or SSR/media-query machinery.
+Problem: the Starter unit (`L1L3`, 21 words) is unlocked for every user so
+Practice, Bank and Hard Mode are playable before any learning. That keeps two
+overlapping sets (**Learned** vs **Unlocked**), two ProgressCircular labels
+("learnt" on Learn, "unlocked" on Bank), and lets a fresh user play games with
+words they were never taught. Decision: collapse the model — a word is
+**Unlocked** iff the user answered it correctly in Learn; practice content
+gates at 10 unlocked words (one Learn session).
 
 ## Decisions
 
-- **Model U2 (unified arming).** One state in [home.tsx](app/routes/home.tsx):
-  `armed: ButtonId | null`. There is no separate "hovered" vs "armed" pair.
-  Mouse hover arms a button (via existing `pointerType === "mouse"` checks on
-  `onPointerEnter`/`onPointerLeave`); touch first tap arms it. **Armed means the
-  next activation enters.** Armed drives the sketch figure, the button fill,
-  and the welcome text.
-- **Uniform click rule.** `handleClick(id, activate)`: `if (event.detail === 0)
-  { onDisarm(); activate(); return; }` (one-line comment: keyboard/screen-reader
-  click, not a pointer), then `if (armed !== id) { event.preventDefault();
-  onArm(id); return; }`, else `onDisarm(); activate();`. No `pointerType` check
-  in the click handler. Consequences: desktop mouse hover arms → first click
-  enters (unchanged one-click navigation); touch: first tap arms, second tap
-  enters; hybrid devices work per input (finger taps arm because touch
-  `pointerenter` is ignored; mouse hovers arm via its own events).
-- **Keyboard / screen reader**: `detail === 0` guard activates directly (one
-  Enter navigates, no preview) — today's behavior. No `:focus-visible` arming
-  (rejected: extra handlers/ordering traps).
-- **All three buttons share the rule.** Learn and Bank are `<Link>`s; Practice
-  is a scroll button: first tap arms (barbell sketch), second tap disarms and
-  smooth-scrolls to the game section, same reset-to-hand desktop already has.
-- **No timeout, no click-away.** Armed persists until activation, tapping a
-  different button (switches preview and arms that one), mouse `pointerleave`
-  (desktop, existing behavior), or Practice's scroll/unmount. Tapping elsewhere
-  (canvas, text, background) leaves it armed. Effectively a touch-only rule:
-  on desktop the mouse leaving the button always disarms.
-- **Armed visual = daisyUI `btn-dash` removed.** Unarmed buttons have
-  `btn-dash` (`btn btn-primary btn-dash` etc.): transparent bg, dashed colored
-  border, colored label. Armed removes `btn-dash` → normal solid filled button.
-  No ring/pulse indicator. daisyUI's own `:hover`/`:focus-visible` rules already
-  drop the dashed style on mouse hover, matching arming; its
-  `@media (hover: none)` clause keeps touch buttons dashed on sticky hover until
-  our state removes `btn-dash`. The three buttons therefore look dashed at rest
-  on Home (accepted visual change).
-- **Welcome text line** (under the sketch): idle is plain `"Welcome! Welcome!"`
-  on every device — no hint copy, no CSS media query. Armed shows a short
-  description of where the button goes, single line, **no second "tap again"
-  prompt** (the dashed→solid flip plus description carry the cue):
-  - Learn: `Unlock more SgSL signs`
-  - Bank: `View all SgSL signs`
-  - Practice: `Practice unlocked signs`
-  Reserve a fixed/min text-slot height so the card doesn't jump between
-  `"Welcome! Welcome!"` and descriptions wrapping on narrow screens.
-- **No JS or CSS media-query device detection.** No `(hover: none)` CSS variant,
-  no `matchMedia` hook (the library's `useMediaQuery` throws during SSR and
-  hydration in this `ssr: true` app; a custom `useSyncExternalStore` hook was
-  rejected as unnecessary under U2). `pointerType` is used only in the existing
-  mouse hover handlers.
-- **Versioning**: bump `VERSION_NUMBER` to `v0.9.4`. No README changelog line
-  (user's call, deviating from the usual convention).
+- **Unlocked = Learned. No Starter unit.** Delete `STARTER_LESSON` and the
+  starter clause from `getUnlockedSigns` ([learnSession.ts](app/utils/learnSession.ts));
+  a fresh user has nothing unlocked. `learnedIds` stays the stored progress;
+  "Unlocked" is the canonical term. Glossary updated: **Starter unit** and
+  **Learned sign** removed, **Unlocked** redefined, Unit / Upcoming lesson /
+  Learn session now say unlocked/locked.
+- **ProgressCircular unified.** Remove the `label` prop; hardcode "unlocked"
+  (text and `aria-label`). Both Learn and Bank pass the unlocked count
+  (`getUnlockedIds(learnedIds).size`) and `SIGN_LIST.length`; Learn's
+  "learnt" wording disappears. Learn still computes the upcoming unit from
+  `learnedIds`.
+- **Practice threshold = 10 unlocked words** (one `SESSION_SIZE` Learn
+  session; define a named constant rather than reusing SESSION_SIZE by
+  accident).
+- **Home is unchanged above the fold.** Practice button stays enabled (no
+  disabled state), the "Scroll down to practice!" prompt always shows, and
+  the U2 armed behaviour stays. The only effect of <10 unlocked is in the
+  game section below the hero: `<CardTrio />` is replaced by the shared
+  locked placeholder.
+- **Shared locked placeholder component**, used on Home's game section
+  (<10 unlocked) and on `/hard-mode` (<10 unlocked, or ≥10 unlocked but the
+  `HARD_MODE_LIST` filter leaves the pool empty — then show a fallback line
+  like "No unlocked words available for this mode yet" instead of the
+  progress). Content: lock icon, heading ("Practice unlocks at 10 words" on
+  Home; Hard Mode-specific heading on `/hard-mode`), progress line
+  `X of 10 words unlocked`, and a "Go to Learn" button/link to `/learn`.
+- **Hard Mode gating.** `/hard-mode` renders the placeholder when gated or
+  when its filtered pool is empty (it currently crashes at 0 unlocked). The
+  navbar menu's Hard Mode row stays visible but is a disabled, non-clickable
+  row: `PiSkullFill` + "Hard Mode" + a trailing `PiLockFill`, muted/disabled
+  styling; it becomes the normal `NavLink` at ≥10 unlocked. No unlock-rule
+  text in the menu.
+- **Bank unchanged except terminology already consistent**: all entries locked
+  until unlocked; "See unlocked only" filter and "Learn to unlock it." overlay
+  stay. NavbarMenu "Reset Learn" still clears `learnedIds` to `[]` (now
+  re-locks everything).
+- **Version**: bump `VERSION_NUMBER` to `v0.9.5`. No README changelog line.
 
 ## Notes
 
-- Copy caveats accepted as written: "Unlock more SgSL signs" is shown even to a
-  user who has completed every Unit; "Practice unlocked signs" echoes the
-  button label.
-- Screen-reader: consider `aria-live="polite"` on the text line when
-  implementing (not separately decided).
-- Files expected to change: [app/routes/home.tsx](app/routes/home.tsx),
-  [app/components/home/HomeButtons.tsx](app/components/home/HomeButtons.tsx),
-  [app/utils/constants.ts](app/utils/constants.ts) (`VERSION_NUMBER`).
 - No implementation edits made during grilling; awaiting Plan mode.
+- Expected files: [learnSession.ts](app/utils/learnSession.ts),
+  [ProgressCircular.tsx](app/components/ProgressCircular.tsx),
+  [learn.tsx](app/routes/learn.tsx), [bank.tsx](app/routes/bank.tsx),
+  [home.tsx](app/routes/home.tsx), [CardTrio.tsx](app/components/home/CardTrio.tsx)
+  (consumers), [hard-mode.tsx](app/routes/hard-mode.tsx),
+  [NavbarMenu.tsx](app/components/NavbarMenu.tsx), new placeholder component,
+  [constants.ts](app/utils/constants.ts).

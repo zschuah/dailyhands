@@ -4,10 +4,9 @@ import SlotCounter from "react-slot-counter";
 type Props = {
   count: number;
   total: number;
-  label?: string;
 };
 
-const ProgressCircular = ({ count, total, label = "unlocked" }: Props) => {
+const ProgressCircular = ({ count, total }: Props) => {
   const percent = (count / total) * 100;
 
   const [isFilled, setIsFilled] = useState(false);
@@ -26,7 +25,7 @@ const ProgressCircular = ({ count, total, label = "unlocked" }: Props) => {
         <span
           className="radial-progress text-primary"
           role="progressbar"
-          aria-label={`Words ${label}`}
+          aria-label="Words unlocked"
           aria-valuenow={count}
           aria-valuemin={0}
           aria-valuemax={total}
@@ -49,7 +48,7 @@ const ProgressCircular = ({ count, total, label = "unlocked" }: Props) => {
         </span>
       </div>
 
-      <p className="text-base">of {total} words {label}</p>
+      <p className="text-base">of {total} words unlocked</p>
     </div>
   );
 };

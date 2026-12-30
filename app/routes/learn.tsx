@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router";
 import NavbarIsland from "~/components/NavbarIsland";
 import ProgressCircular from "~/components/ProgressCircular";
 import { useAppContext } from "~/context/AppContext";
-import { UNITS, getLearnedCount, getUpcomingUnit } from "~/utils/learnSession";
+import { UNITS, getLearnedCount, getUnlockedIds, getUpcomingUnit } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
 import { SIGN_LIST } from "~/utils/signList";
 import type { Route } from "./+types/learn";
@@ -18,6 +18,10 @@ export default function Learn() {
   const { learnedIds } = useAppContext();
 
   const learnedIdSet = useMemo(() => new Set(learnedIds), [learnedIds]);
+  const unlockedCount = useMemo(
+    () => getUnlockedIds(learnedIds).size,
+    [learnedIds],
+  );
   const upcomingUnit = useMemo(() => getUpcomingUnit(learnedIds), [learnedIds]);
   const upcomingLearnedCount = upcomingUnit
     ? getLearnedCount(upcomingUnit, learnedIdSet)
@@ -31,11 +35,7 @@ export default function Learn() {
         <h1 className="text-4xl md:text-5xl select-none">Learn</h1>
 
         <div className="flex flex-col items-center gap-2">
-          <ProgressCircular
-            count={learnedIdSet.size}
-            total={SIGN_LIST.length}
-            label="learnt"
-          />
+          <ProgressCircular count={unlockedCount} total={SIGN_LIST.length} />
           <p className="text-sm text-base-content/60">
             Progress is only stored on this device.
           </p>

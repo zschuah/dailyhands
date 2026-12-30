@@ -1,11 +1,14 @@
 import { useWindowScroll } from "@uidotdev/usehooks";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { PiArrowFatLinesDownFill } from "react-icons/pi";
 import { twMerge } from "tailwind-merge";
 import CardTrio from "~/components/home/CardTrio";
 import HomeButtons, { type ButtonId } from "~/components/home/HomeButtons";
 import HomeSketch from "~/components/home/HomeSketch";
+import PracticeLocked from "~/components/home/PracticeLocked";
 import NavbarIsland from "~/components/NavbarIsland";
+import { useAppContext } from "~/context/AppContext";
+import { PRACTICE_UNLOCK_COUNT, getUnlockedIds } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
 import type { SketchFigure } from "~/utils/roughjs/specs";
 import type { Route } from "./+types/home";
@@ -37,6 +40,12 @@ export default function Home() {
   const currentY = y ?? 0;
   const isScrolled = currentY > 100;
   const [armed, setArmed] = useState<ButtonId | null>(null);
+  const { learnedIds } = useAppContext();
+  const unlockedCount = useMemo(
+    () => getUnlockedIds(learnedIds).size,
+    [learnedIds],
+  );
+  const isPracticeLocked = unlockedCount < PRACTICE_UNLOCK_COUNT;
 
   return (
     <>
@@ -81,7 +90,11 @@ export default function Home() {
           "bg-base-300",
         )}
       >
-        <CardTrio />
+        {isPracticeLocked ? (
+          <PracticeLocked unlockedCount={unlockedCount} />
+        ) : (
+          <CardTrio />
+        )}
       </section>
     </>
   );

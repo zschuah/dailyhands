@@ -1,15 +1,17 @@
 import { useLockBodyScroll } from "@uidotdev/usehooks";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import {
   PiBankFill,
   PiBarbellFill,
   PiGraduationCapFill,
   PiHandWavingFill,
+  PiLockFill,
   PiSkullFill,
 } from "react-icons/pi";
 import { NavLink } from "react-router";
 import { twMerge } from "tailwind-merge";
 import { useAppContext } from "~/context/AppContext";
+import { PRACTICE_UNLOCK_COUNT, getUnlockedIds } from "~/utils/learnSession";
 
 const ScrollLock = () => {
   useLockBodyScroll();
@@ -17,8 +19,13 @@ const ScrollLock = () => {
 };
 
 const NavbarMenu = () => {
-  const { setScore, setLearnedIds, isMenuOpen, setIsMenuOpen } =
+  const { setScore, learnedIds, setLearnedIds, isMenuOpen, setIsMenuOpen } =
     useAppContext();
+  const unlockedCount = useMemo(
+    () => getUnlockedIds(learnedIds).size,
+    [learnedIds],
+  );
+  const isHardModeLocked = unlockedCount < PRACTICE_UNLOCK_COUNT;
 
   const firstItemRef = useRef<HTMLAnchorElement>(null);
 
@@ -136,15 +143,23 @@ const NavbarMenu = () => {
             </NavLink>
           </li>
 
-          <li>
-            <NavLink
-              to="/hard-mode"
-              onClick={() => setIsMenuOpen(false)}
-              className={({ isActive }) => (isActive ? "menu-active" : "")}
-            >
-              <PiSkullFill className="text-2xl" />
-              <span>Hard Mode</span>
-            </NavLink>
+          <li className={isHardModeLocked ? "menu-disabled" : undefined}>
+            {isHardModeLocked ? (
+              <button type="button" disabled>
+                <PiSkullFill className="text-2xl" />
+                <span>Hard Mode</span>
+                <PiLockFill className="ml-auto text-xl" aria-hidden="true" />
+              </button>
+            ) : (
+              <NavLink
+                to="/hard-mode"
+                onClick={() => setIsMenuOpen(false)}
+                className={({ isActive }) => (isActive ? "menu-active" : "")}
+              >
+                <PiSkullFill className="text-2xl" />
+                <span>Hard Mode</span>
+              </NavLink>
+            )}
           </li>
         </ul>
 
