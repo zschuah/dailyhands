@@ -28,7 +28,6 @@ const HomeButtons = ({ armed, onArm, onDisarm }: Props) => {
     (event: MouseEvent<HTMLElement>) => {
       // detail 0 = keyboard/screen-reader activation, not a pointer click
       if (event.detail === 0) {
-        onDisarm();
         activate();
         return;
       }
@@ -37,11 +36,11 @@ const HomeButtons = ({ armed, onArm, onDisarm }: Props) => {
         onArm(button);
         return;
       }
-      onDisarm();
       activate();
     };
 
   const scrollToGame = () => {
+    onDisarm();
     window.scrollTo({
       top: document.body.scrollHeight,
       behavior: "smooth",
