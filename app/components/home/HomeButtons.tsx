@@ -1,5 +1,5 @@
 import type { MouseEvent, PointerEvent } from "react";
-import { PiBankFill, PiBarbell, PiGraduationCap } from "react-icons/pi";
+import { PiBank, PiBarbell, PiGraduationCap } from "react-icons/pi";
 import { Link } from "react-router";
 import { twMerge } from "tailwind-merge";
 
@@ -75,7 +75,7 @@ const HomeButtons = ({ armed, onArm, onDisarm }: Props) => {
         onPointerLeave={handlePointerLeave}
         onClick={handleClick("bank", () => {})}
       >
-        <PiBankFill className="size-5 shrink-0" aria-hidden="true" />
+        <PiBank className="size-5 shrink-0" aria-hidden="true" />
         <span className="text-base font-semibold">Bank</span>
       </Link>
       <button
