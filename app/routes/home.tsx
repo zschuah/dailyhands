@@ -3,7 +3,7 @@ import { useState } from "react";
 import { PiArrowFatLinesDownFill } from "react-icons/pi";
 import { twMerge } from "tailwind-merge";
 import CardTrio from "~/components/home/CardTrio";
-import HomeButtons, { type HoveredButton } from "~/components/home/HomeButtons";
+import HomeButtons, { type ButtonId } from "~/components/home/HomeButtons";
 import HomeSketch from "~/components/home/HomeSketch";
 import NavbarIsland from "~/components/NavbarIsland";
 import { createMeta } from "~/utils/meta";
@@ -17,20 +17,26 @@ export function meta({}: Route.MetaArgs) {
   });
 }
 
-const getFigure = (hovered: HoveredButton): SketchFigure =>
-  hovered === "learn"
+const getFigure = (armed: ButtonId | null): SketchFigure =>
+  armed === "learn"
     ? "cap"
-    : hovered === "practice"
+    : armed === "practice"
       ? "barbell"
-      : hovered === "bank"
+      : armed === "bank"
         ? "bank"
         : "hand";
+
+const ARMED_TEXT: Record<ButtonId, string> = {
+  learn: "Unlock more SgSL signs",
+  bank: "View all SgSL signs",
+  practice: "Practice unlocked signs",
+};
 
 export default function Home() {
   const [{ y }] = useWindowScroll();
   const currentY = y ?? 0;
   const isScrolled = currentY > 100;
-  const [hovered, setHovered] = useState<HoveredButton>(null);
+  const [armed, setArmed] = useState<ButtonId | null>(null);
 
   return (
     <>
@@ -50,9 +56,15 @@ export default function Home() {
               "rounded-3xl animate-[fadeIn_0.5s_ease-in]",
             )}
           >
-            <HomeSketch figure={getFigure(hovered)} />
-            <p>Welcome! Welcome!</p>
-            <HomeButtons onHover={setHovered} />
+            <HomeSketch figure={getFigure(armed)} />
+            <p className="min-h-6" aria-live="polite">
+              {armed ? ARMED_TEXT[armed] : "Welcome! Welcome!"}
+            </p>
+            <HomeButtons
+              armed={armed}
+              onArm={setArmed}
+              onDisarm={() => setArmed(null)}
+            />
           </div>
         </div>
 
