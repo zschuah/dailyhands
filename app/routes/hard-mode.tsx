@@ -1,13 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
-import { useNavigate } from "react-router";
 import { twMerge } from "tailwind-merge";
 import Card from "~/components/Card";
 import InfoButton from "~/components/InfoButton";
 import NavbarIsland from "~/components/NavbarIsland";
 import { useAppContext } from "~/context/AppContext";
 import { getNormalised, getUniqueIntegers } from "~/utils/helpers";
-import { PRACTICE_UNLOCK_COUNT, getUnlockedIds } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
 import { HARD_MODE_LIST } from "~/utils/signList";
 import type { SignProps } from "~/utils/types";
@@ -169,21 +167,5 @@ const HardModeGame = ({ pool }: GameProps) => {
 };
 
 export default function HardMode() {
-  const { learnedIds } = useAppContext();
-  const unlockedIds = useMemo(() => getUnlockedIds(learnedIds), [learnedIds]);
-  const pool = useMemo(
-    () => HARD_MODE_LIST.filter((sign) => unlockedIds.has(sign.id)),
-    [unlockedIds],
-  );
-  const isLocked =
-    unlockedIds.size < PRACTICE_UNLOCK_COUNT || pool.length === 0;
-
-  const navigate = useNavigate();
-  useEffect(() => {
-    if (isLocked) navigate("/", { replace: true });
-  }, [isLocked, navigate]);
-
-  if (isLocked) return null;
-
-  return <HardModeGame pool={pool} />;
+  return <HardModeGame pool={HARD_MODE_LIST} />;
 }
