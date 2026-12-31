@@ -10,7 +10,9 @@ export const RAW_LIST = Object.values(letters).flat();
 
 // Kept in the bank for parity, but not playable.
 const PROBLEM_IDS = new Set<string>([
-  "ATIWNI", // At (Preposition)  — site page empty; placeholder images
+  "ATIWNI", // At (Preposition)
+  "THASIF", // That
+  "THIGQS", // This
 ]);
 
 // These are excluded from Hard Mode
@@ -70,7 +72,6 @@ const EXCLUDED_IDS = new Set([
   "SURJKB", // Surgery             Operation
   "TABZPA", // Tablet (Medical)    Pill (Medical)
   "TAKGGL", // Takashimaya (Place) Ngee Ann City (Place)
-  "THASIF", // That                This
   "URIVQE", // Urinate             Urine
   "WAGFVF", // Wages               Salary
   "WEDYYE", // Wed                 Wedding
