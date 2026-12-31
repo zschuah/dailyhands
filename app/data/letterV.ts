@@ -1,0 +1,166 @@
+import { generateId, getImages } from "~/utils/helpers";
+import type { SignProps } from "~/utils/types";
+
+export const letterV: SignProps[] = [
+  {
+    id: generateId("Vacuum (Verb)"),
+    name: "Vacuum (Verb)",
+    lesson: "L2L99",
+    images: getImages({
+      name: "vacuum_verb",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Vacuum",
+  },
+  {
+    id: generateId("Valentine's Day"),
+    name: "Valentine's Day",
+    lesson: "L3L7",
+    images: getImages({
+      name: "valentines_day",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Valentine%E2%80%99s%20Day",
+  },
+  {
+    id: generateId("Value"),
+    name: "Value",
+    lesson: "L2L5",
+    images: getImages({ name: "value", formatStatic: "png" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Value",
+  },
+  {
+    id: generateId("Vase"),
+    name: "Vase",
+    lesson: "L1L99",
+    images: getImages({
+      name: "vase",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Vase",
+  },
+  {
+    id: generateId("Vegetable"),
+    name: "Vegetable",
+    lesson: "L2L6",
+    images: getImages({ name: "vegetable", formatStatic: "png" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Vegetable",
+  },
+  {
+    id: generateId("Vegetarian"),
+    name: "Vegetarian",
+    lesson: "L3L5",
+    images: getImages({
+      name: "vegetarian",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Vegetarian",
+  },
+  {
+    id: generateId("Very"),
+    name: "Very",
+    lesson: "L1L99",
+    images: getImages({
+      name: "very",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Very",
+  },
+  {
+    id: generateId("Vesak Day"),
+    name: "Vesak Day",
+    lesson: "L3L7",
+    images: getImages({
+      name: "vesak_day",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Vesak%20Day",
+  },
+  {
+    id: generateId("Vest"),
+    name: "Vest",
+    lesson: "L2L3",
+    images: getImages({ name: "vest", formatStatic: "png" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Vest",
+  },
+  {
+    id: generateId("Videographer"),
+    name: "Videographer",
+    lesson: "L2L10",
+    images: getImages({ name: "videographer", formatStatic: "png" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Videographer",
+  },
+  {
+    id: generateId("Vietnam (Country)"),
+    name: "Vietnam (Country)",
+    lesson: "L3L10",
+    images: getImages({
+      name: "vietnam",
+      formatStatic: "jpg",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Vietnam",
+    tags: ["country"],
+  },
+  {
+    id: generateId("Virus"),
+    name: "Virus",
+    lesson: "L3L1",
+    images: getImages({
+      name: "virus",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Virus",
+  },
+  {
+    id: generateId("Visit"),
+    name: "Visit",
+    lesson: "L1L10",
+    images: getImages({ name: "visit", formatStatic: "jpg" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Visit",
+  },
+  {
+    id: generateId("Vivo City (Place)"),
+    name: "Vivo City (Place)",
+    lesson: "L3L4",
+    images: getImages({
+      name: "vivo_city",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Vivo%20City%20(place)",
+    tags: ["place"],
+  },
+  {
+    id: generateId("Voice"),
+    name: "Voice",
+    lesson: "L2L7",
+    images: getImages({ name: "voice", formatStatic: "png" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Voice",
+  },
+  {
+    id: generateId("Vomit"),
+    name: "Vomit",
+    lesson: "L3L99",
+    images: getImages({ name: "vomit", formatStatic: "jpg" }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Vomit%20(Medical)",
+  },
+  {
+    id: generateId("Vow"),
+    name: "Vow",
+    lesson: "L3L99",
+    images: getImages({
+      name: "vow",
+      formatStatic: "png",
+      formatAnimated: "webp",
+    }),
+    link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Vow",
+  },
+];

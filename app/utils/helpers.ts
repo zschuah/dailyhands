@@ -34,9 +34,8 @@ export const generateId = (rootWord?: string) => {
 
   const firstBlock = rootWord
     ?.substring(0, 3)
-    // Remove hyphens and underscores
-    .replace(/[-_]/g, " ")
-    .trim();
+    // Remove hyphens, underscores and spaces
+    .replace(/[-_\s]/g, "");
   const secondBlock = getAlphaFromHash(rootWord, ID_LENGTH - firstBlock.length);
 
   return [firstBlock, secondBlock].join("").toUpperCase();

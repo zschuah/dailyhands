@@ -30,8 +30,7 @@ export const generateId = (rootWord) => {
 
   const firstBlock = rootWord
     .substring(0, 3)
-    .replace(/[-_]/g, " ")
-    .trim();
+    .replace(/[-_\s]/g, "");
   const secondBlock = getAlphaFromHash(rootWord, ID_LENGTH - firstBlock.length);
 
   return [firstBlock, secondBlock].join("").toUpperCase();

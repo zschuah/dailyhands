@@ -672,8 +672,8 @@ export const letterP: SignProps[] = [
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Plug%20(Electricity)",
   },
   {
-    id: generateId("Plus sign (Math)"),
-    name: "Plus sign (Math)",
+    id: generateId("Plus (Math)"),
+    name: "Plus (Math)",
     lesson: "L2L99",
     images: getImages({ name: "plus_sign", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Plus%20sign%20(Mathematics)",

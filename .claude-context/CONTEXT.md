@@ -1,40 +1,39 @@
-# Static RoughJS brand assets + OG image fix
+# Hard Mode exclusions — same-answer aliases
 
-Date: 2026-12-30
-Status: **Agreed, not implemented.**
+Date: 2026-12-31
+Status: **Implemented** (`EXCLUDED_IDS` now holds the 48 remaining IDs).
 
-Problem: `public/favicon.ico` and `public/waving.png` still use the animated
-emoji art; replace them with static renders of the RoughJS hand sketch
-(`HAND_SKETCH` / `roughWave.ts`). WhatsApp isn't showing the OG image: the file
-is only 48.6 KB at 512×512 (well within limits), so the likely cause is
-`og:image` being the relative `"/waving.png"` in `app/utils/meta.ts` — link
-preview crawlers need an absolute URL.
+Hard Mode checks the typed answer with `getNormalised(input) ===
+getNormalised(round.answer)` ([hard-mode.tsx](../../app/routes/hard-mode.tsx),
+[helpers.ts](../../app/utils/helpers.ts)), so entries that differ only in a
+parenthetical (`Search (Noun)` / `Search (Verb)`) accept the same typed word.
+`EXCLUDED_IDS` in [signList.ts](../../app/utils/signList.ts) currently holds 62
+IDs, added by the batch alias workflow ("defer to the original in Hard Mode").
+
+## Findings
+
+- **14** excluded entries share a base/image with an included entry whose
+  normalised answer is identical:
+  `BRAOPG` Branch (Verb), `CHAEOL` Chase (Noun), `ORCTFQ` Orchard (Singapore),
+  `PAIXDV` Paint (Noun), `PARYLI` Park (Verb), `PLAVGF` Plan (Verb),
+  `PLAYCP` Plant (Verb), `PLAOGJ` Play (Noun), `PREXMT` Present (Verb),
+  `PROCSM` Protest (Noun), `RACZVL` Race (Sports), `REBGVD` Rebel (Noun),
+  `SEAUMD` Search (Noun), `SPOHAH` Sponsor (Noun).
+- **48** excluded entries share an image with an entry whose answer normalises
+  differently (e.g. Feet/Foot, Scare/Scared, Sleepy/Sleep, Able/Can,
+  Film/Cinema/Movie), plus `AtQENB`-style singletons like At sign (Symbol),
+  International Week of Deaf People, International Week of the Deaf.
+- Hard Mode already includes 21 image groups with more than one entry in the
+  pool (Calm (Adj)/Calm (Noun), Care (Noun)/Care (Verb), Catch (Noun)/Catch
+  (Verb), Fire/Fire (Noun), Foot/Foot (Unit), …), all same-normalised-answer
+  pairs — so the 14 exclusions are inconsistent with existing behaviour.
 
 ## Decisions
 
-- **OG metadata**: add `SITE_URL = "https://dailyhands.vercel.app"` (constant,
-  no env var); in `createMeta` emit `og:image` as
-  `${SITE_URL}/waving.png`, `og:url` = `${SITE_URL}`, plus `og:image:width`
-  (512), `og:image:height` (512), `og:image:type` (`image/png`), and
-  `twitter:card` = `summary_large_image` (with matching title/description/image
-  if desired). Mention WhatsApp cache: may need re-sharing / query cache-bust.
-- **`public/favicon.ico`**: single-size **32×32** ICO, cream rounded-square
-  background (app card/base-200 colour) with the static rough hand sketch
-  centered. Filename unchanged, no `<link>` change needed.
-- **`public/waving.png`**: **512×512** PNG, solid cream background (no
-  transparency), static rough hand sketch centered — same role/size as the
-  existing file.
-- **Generation is one-off**: produce the two files with a throwaway script
-  (roughjs generator + flat path extraction + `sharp` from devDependencies),
-  write public assets, delete the script; no `tools/` generator or npm script
-  kept.
-- No version bump requested for this change.
-
-## Notes
-
-- Rendering approach: roughjs generator drawables → flatten ops to SVG paths
-  (same flattening as `reveal.ts`) + SVG `<clipPath>` for fills → rasterise
-  with `sharp` (32×32 and 512×512); build the ICO container from the 32px PNG.
-- Expected files: `public/favicon.ico`, `public/waving.png`,
-  `app/utils/meta.ts` (and maybe `app/utils/constants.ts` if `SITE_URL` lives
-  there). Leave changes unstaged.
+- **Remove the 14 same-answer IDs from `EXCLUDED_IDS`.** They become ordinary
+  Hard Mode pool entries, like the existing Calm/Care/Catch pairs: the shared
+  image can be drawn once per entry and both accept the same typed word. No
+  change to matching logic or pool construction.
+- **Keep the other 48 excluded** for now. Accepting alternative normalised
+  names for a different-answer image pair (or deduping the pool by image) is a
+  separate design decision, out of scope for this change.

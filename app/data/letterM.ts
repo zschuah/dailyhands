@@ -495,8 +495,8 @@ export const letterM: SignProps[] = [
     tags: ["numeral"],
   },
   {
-    id: generateId("Minus sign (Math)"),
-    name: "Minus sign (Math)",
+    id: generateId("Minus (Math)"),
+    name: "Minus (Math)",
     lesson: "L2L99",
     images: getImages({ name: "minus_sign", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Minus%20sign%20(Mathematics)",

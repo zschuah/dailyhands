@@ -19,8 +19,7 @@
     var hashString = HASH(rootWord).toString();
     var firstBlock = rootWord
       .substring(0, 3)
-      .replace(/[-_]/g, " ")
-      .trim();
+      .replace(/[-_\s]/g, "");
     var alphaLength = ID_LENGTH - firstBlock.length;
     var segmentLength = hashString.length / alphaLength;
     var secondBlock = "";
