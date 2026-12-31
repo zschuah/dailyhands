@@ -72,6 +72,7 @@ const EXCLUDED_IDS = new Set([
   "TAKGGL", // Takashimaya (Place) Ngee Ann City (Place)
   "THASIF", // That                This
   "URIVQE", // Urinate             Urine
+  "WAGFVF", // Wages               Salary
   "WEDYYE", // Wed                 Wedding
   "YETAMC", // Yet                 Not yet
 ]);

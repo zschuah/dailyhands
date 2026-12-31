@@ -6,7 +6,7 @@ export const letterW: SignProps[] = [
     id: generateId("Wages"),
     name: "Wages",
     lesson: "L2L5",
-    images: getImages({ name: "wages", formatStatic: "jpg" }),
+    images: getImages({ name: "salary", formatStatic: "jpg" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Wages",
   },
   {
