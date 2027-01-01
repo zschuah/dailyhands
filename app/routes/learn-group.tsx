@@ -20,7 +20,6 @@ import {
   getUnitByNumber,
   getUpcomingUnit,
   shuffle,
-  type Group,
 } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
 import { DAILY_GOAL_CORRECT } from "~/utils/streak";
@@ -31,49 +30,22 @@ export function meta({}: Route.MetaArgs) {
   return createMeta({ title: "Learn" });
 }
 
-type ResolvedGroup = {
-  kind: "unit" | "topic";
-  group: Group;
-  title: string;
-  backTo: string;
-};
-
 export default function LearnGroup() {
   const { type, value } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const { learnedIds, setLearnedIds, advanceDailyGoal } = useAppContext();
 
-  const resolved = useMemo<ResolvedGroup | null>(() => {
-    if (type === "topic") {
-      const topic = getTopicByTag(value ?? "");
-      return topic
-        ? {
-            kind: "topic",
-            group: topic,
-            title: topic.name,
-            backTo: LEARN_TOPICS_PATH,
-          }
-        : null;
-    }
-
-    if (type === "unit" && value && /^\d+$/.test(value)) {
-      const unit = getUnitByNumber(Number(value));
-      return unit
-        ? {
-            kind: "unit",
-            group: unit,
-            title: `Unit ${unit.number}`,
-            backTo: LEARN_UNITS_PATH,
-          }
-        : null;
-    }
-
-    return null;
-  }, [type, value]);
+  const topic =
+    type === "topic" ? getTopicByTag(value ?? "") : undefined;
+  const unit =
+    type === "unit" && value && /^\d+$/.test(value)
+      ? getUnitByNumber(Number(value))
+      : undefined;
+  const group = topic ?? unit;
 
   const learnedIdSet = useMemo(() => new Set(learnedIds), [learnedIds]);
-  const upcomingUnit = useMemo(() => getUpcomingUnit(learnedIds), [learnedIds]);
+  const upcomingUnit = getUpcomingUnit(learnedIds);
 
   const [activeSession, setActiveSession] = useState<SignProps[] | null>(null);
   const [studyList, setStudyList] = useState<SignProps[]>([]);
@@ -86,16 +58,13 @@ export default function LearnGroup() {
   const studyItem = studyList[0];
 
   const options = useMemo(
-    () =>
-      studyItem && resolved
-        ? getOptions(studyItem, resolved.group.words)
-        : [],
-    [studyItem, resolved],
+    () => (studyItem && group ? getOptions(studyItem, group.words) : []),
+    [studyItem, group],
   );
 
   const handleStart = () => {
-    if (!resolved) return;
-    const session = getGroupSession(resolved.group, learnedIds);
+    if (!group) return;
+    const session = getGroupSession(group, learnedIds);
     if (session.length === 0) return;
 
     setActiveSession(session);
@@ -163,25 +132,23 @@ export default function LearnGroup() {
     (location.state as { autoStart?: boolean } | null)?.autoStart,
   );
 
-  const isInvalidGroup = !resolved;
   useEffect(() => {
-    if (!isInvalidGroup) return;
+    if (group) return;
     navigate(type === "topic" ? LEARN_TOPICS_PATH : LEARN_UNITS_PATH, {
       replace: true,
     });
-  }, [isInvalidGroup, navigate, type]);
+  }, [group, navigate, type]);
 
-  const isUpcoming =
-    resolved?.kind === "unit" && resolved.group === upcomingUnit;
+  const isUpcoming = unit !== undefined && unit === upcomingUnit;
   useEffect(() => {
-    if (!autoStart || !resolved || activeSession !== null) return;
+    if (!autoStart || !group || activeSession !== null) return;
     if (!isUpcoming) return;
 
     handleStart();
     navigate(location.pathname, { replace: true, state: null });
   }, [
     autoStart,
-    resolved,
+    group,
     activeSession,
     isUpcoming,
     learnedIds,
@@ -189,9 +156,10 @@ export default function LearnGroup() {
     location.pathname,
   ]);
 
-  if (!resolved) return null;
+  if (!group) return null;
 
-  const { group, title, backTo } = resolved;
+  const title = topic ? topic.name : `Unit ${unit?.number}`;
+  const backTo = topic ? LEARN_TOPICS_PATH : LEARN_UNITS_PATH;
   const learnedCount = getLearnedCount(group, learnedIdSet);
   const isCompleted = learnedCount === group.words.length;
 

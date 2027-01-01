@@ -70,6 +70,7 @@ export default function Learn() {
         <div role="tablist" className="tabs tabs-box">
           <Link
             role="tab"
+            aria-selected={!isTopicsTab}
             to={LEARN_UNITS_PATH}
             className={twMerge("tab", !isTopicsTab && "tab-active")}
           >
@@ -77,6 +78,7 @@ export default function Learn() {
           </Link>
           <Link
             role="tab"
+            aria-selected={isTopicsTab}
             to={LEARN_TOPICS_PATH}
             className={twMerge("tab", isTopicsTab && "tab-active")}
           >

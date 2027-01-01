@@ -55,21 +55,13 @@ const compareLessons = (a: string, b: string) => {
 
 // One Unit per distinct lesson label, numbered in curriculum order
 export const UNITS: Unit[] = Array.from(
-  SIGN_LIST.reduce((map, sign) => {
-    const words = map.get(sign.lesson);
-    if (words) {
-      words.push(sign);
-    } else {
-      map.set(sign.lesson, [sign]);
-    }
-    return map;
-  }, new Map<string, SignProps[]>()),
+  new Set(SIGN_LIST.map((sign) => sign.lesson)),
 )
-  .sort(([lessonA], [lessonB]) => compareLessons(lessonA, lessonB))
-  .map(([lesson, words], index) => ({
+  .sort(compareLessons)
+  .map((lesson, index) => ({
     number: index + 1,
     lesson,
-    words,
+    words: SIGN_LIST.filter((sign) => sign.lesson === lesson),
   }));
 
 export const getUnitByNumber = (unitNumber: number): Unit | undefined => {
