@@ -1,10 +1,19 @@
 import { useMemo } from "react";
-import { PiCheckCircleFill } from "react-icons/pi";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
+import { twMerge } from "tailwind-merge";
 import NavbarIsland from "~/components/NavbarIsland";
 import ProgressCircular from "~/components/ProgressCircular";
+import GroupCard from "~/components/learn/GroupCard";
 import { useAppContext } from "~/context/AppContext";
-import { UNITS, getLearnedCount, getUnlockedIds, getUpcomingUnit } from "~/utils/learnSession";
+import {
+  LEARN_TOPICS_PATH,
+  LEARN_UNITS_PATH,
+  TOPICS,
+  UNITS,
+  getLearnedCount,
+  getUnlockedIds,
+  getUpcomingUnit,
+} from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
 import { SIGN_LIST } from "~/utils/signList";
 import type { Route } from "./+types/learn";
@@ -15,7 +24,10 @@ export function meta({}: Route.MetaArgs) {
 
 export default function Learn() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { learnedIds } = useAppContext();
+
+  const isTopicsTab = searchParams.get("tab") === "topics";
 
   const learnedIdSet = useMemo(() => new Set(learnedIds), [learnedIds]);
   const unlockedCount = useMemo(
@@ -26,6 +38,20 @@ export default function Learn() {
   const upcomingLearnedCount = upcomingUnit
     ? getLearnedCount(upcomingUnit, learnedIdSet)
     : 0;
+
+  const groups = isTopicsTab
+    ? TOPICS.map((topic) => ({
+        key: topic.tag,
+        to: `/learn/topic/${topic.tag}`,
+        label: topic.name,
+        words: topic.words,
+      }))
+    : UNITS.map((unit) => ({
+        key: unit.lesson,
+        to: `/learn/unit/${unit.number}`,
+        label: `Unit ${unit.number}`,
+        words: unit.words,
+      }));
 
   return (
     <div className="min-h-dvh bg-base-300">
@@ -41,12 +67,29 @@ export default function Learn() {
           </p>
         </div>
 
-        {upcomingUnit && (
+        <div role="tablist" className="tabs tabs-box">
+          <Link
+            role="tab"
+            to={LEARN_UNITS_PATH}
+            className={twMerge("tab", !isTopicsTab && "tab-active")}
+          >
+            Units
+          </Link>
+          <Link
+            role="tab"
+            to={LEARN_TOPICS_PATH}
+            className={twMerge("tab", isTopicsTab && "tab-active")}
+          >
+            Topics
+          </Link>
+        </div>
+
+        {!isTopicsTab && upcomingUnit && (
           <button
             type="button"
             className="btn btn-primary"
             onClick={() =>
-              navigate(`/learn/unit-${upcomingUnit.number}`, {
+              navigate(`/learn/unit/${upcomingUnit.number}`, {
                 state: { autoStart: true },
               })
             }
@@ -56,40 +99,23 @@ export default function Learn() {
           </button>
         )}
 
-        <ul className="grid grid-cols-3 sm:grid-cols-5 gap-3 w-full max-w-md">
-          {UNITS.map((unit) => {
-            const learnedCount = getLearnedCount(unit, learnedIdSet);
-            const isCompleted = learnedCount === unit.words.length;
-
-            return (
-              <li
-                key={unit.number}
-                className="relative bg-base-200 rounded-2xl shadow-md p-3 flex flex-col items-center gap-2"
-              >
-                <Link
-                  to={`/learn/unit-${unit.number}`}
-                  className="font-semibold after:absolute after:inset-0 after:rounded-2xl"
-                >
-                  Unit {unit.number}
-                </Link>
-                <div className="flex h-5 w-full items-center justify-center pointer-events-none">
-                  {isCompleted ? (
-                    <PiCheckCircleFill
-                      className="text-xl text-success"
-                      role="img"
-                      aria-label="Completed"
-                    />
-                  ) : (
-                    <progress
-                      className="progress progress-success w-full"
-                      value={learnedCount}
-                      max={unit.words.length}
-                    />
-                  )}
-                </div>
-              </li>
-            );
-          })}
+        <ul
+          className={twMerge(
+            "gap-3 w-full max-w-md",
+            isTopicsTab ? "flex flex-col" : "grid grid-cols-3 sm:grid-cols-5",
+          )}
+        >
+          {groups.map((group) => (
+            <li key={group.key}>
+              <GroupCard
+                to={group.to}
+                label={group.label}
+                learnedCount={getLearnedCount(group, learnedIdSet)}
+                total={group.words.length}
+                layout={isTopicsTab ? "row" : "tile"}
+              />
+            </li>
+          ))}
         </ul>
       </main>
     </div>

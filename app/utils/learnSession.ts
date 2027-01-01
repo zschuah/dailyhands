@@ -1,14 +1,26 @@
-import { SIGN_LIST } from "~/utils/signList";
+import { AVAILABLE_TAGS, SIGN_LIST } from "~/utils/signList";
 import type { SignProps } from "~/utils/types";
 
 const SESSION_SIZE = 10;
 const OPTION_COUNT = 4;
 export const PRACTICE_UNLOCK_COUNT = 10;
 
-export type Unit = {
+export const LEARN_UNITS_PATH = "/learn";
+export const LEARN_TOPICS_PATH = "/learn?tab=topics";
+
+// Anything learnable as a session: a Unit or a Topic
+export type Group = {
+  words: SignProps[];
+};
+
+export type Unit = Group & {
   number: number;
   lesson: string;
-  words: SignProps[];
+};
+
+export type Topic = Group & {
+  tag: string;
+  name: string;
 };
 
 // Fisher-Yates shuffle
@@ -64,10 +76,21 @@ export const getUnitByNumber = (unitNumber: number): Unit | undefined => {
   return UNITS.find((unit) => unit.number === unitNumber);
 };
 
+// One Topic per distinct tag, named after it with a capital
+export const TOPICS: Topic[] = AVAILABLE_TAGS.map((tag) => ({
+  tag,
+  name: tag[0].toUpperCase() + tag.slice(1),
+  words: SIGN_LIST.filter((sign) => sign.tags?.includes(tag)),
+}));
+
+export const getTopicByTag = (tag: string): Topic | undefined => {
+  return TOPICS.find((topic) => topic.tag === tag);
+};
+
 export const getLearnedCount = (
-  unit: Unit,
+  group: Group,
   learnedIds: Set<string>,
-): number => unit.words.filter((word) => learnedIds.has(word.id)).length;
+): number => group.words.filter((word) => learnedIds.has(word.id)).length;
 
 export const getUpcomingUnit = (learnedIds: string[]): Unit | null => {
   const learned = new Set(learnedIds);
@@ -78,12 +101,12 @@ export const getUpcomingUnit = (learnedIds: string[]): Unit | null => {
   );
 };
 
-export const getUnitSession = (
-  unit: Unit,
+export const getGroupSession = (
+  group: Group,
   learnedIds: string[],
 ): SignProps[] => {
   const learned = new Set(learnedIds);
-  return unit.words
+  return group.words
     .filter((sign) => !learned.has(sign.id))
     .sort((a, b) => a.name.localeCompare(b.name))
     .slice(0, SESSION_SIZE);

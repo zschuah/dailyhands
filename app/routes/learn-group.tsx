@@ -11,32 +11,66 @@ import ProgressLinear from "~/components/learn/ProgressLinear";
 import WordMenuCard from "~/components/learn/WordMenuCard";
 import { useAppContext } from "~/context/AppContext";
 import {
+  LEARN_TOPICS_PATH,
+  LEARN_UNITS_PATH,
+  getGroupSession,
   getLearnedCount,
   getOptions,
+  getTopicByTag,
   getUnitByNumber,
-  getUnitSession,
   getUpcomingUnit,
   shuffle,
+  type Group,
 } from "~/utils/learnSession";
 import { createMeta } from "~/utils/meta";
 import { DAILY_GOAL_CORRECT } from "~/utils/streak";
 import type { SignProps } from "~/utils/types";
-import type { Route } from "./+types/learn-unit";
-
-const UNIT_SLUG_PATTERN = /^unit-(\d+)$/;
+import type { Route } from "./+types/learn-group";
 
 export function meta({}: Route.MetaArgs) {
   return createMeta({ title: "Learn" });
 }
 
-export default function LearnUnit() {
-  const { unitSlug } = useParams();
+type ResolvedGroup = {
+  kind: "unit" | "topic";
+  group: Group;
+  title: string;
+  backTo: string;
+};
+
+export default function LearnGroup() {
+  const { type, value } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const { learnedIds, setLearnedIds, advanceDailyGoal } = useAppContext();
 
-  const slugMatch = UNIT_SLUG_PATTERN.exec(unitSlug ?? "");
-  const unit = slugMatch ? getUnitByNumber(Number(slugMatch[1])) : undefined;
+  const resolved = useMemo<ResolvedGroup | null>(() => {
+    if (type === "topic") {
+      const topic = getTopicByTag(value ?? "");
+      return topic
+        ? {
+            kind: "topic",
+            group: topic,
+            title: topic.name,
+            backTo: LEARN_TOPICS_PATH,
+          }
+        : null;
+    }
+
+    if (type === "unit" && value && /^\d+$/.test(value)) {
+      const unit = getUnitByNumber(Number(value));
+      return unit
+        ? {
+            kind: "unit",
+            group: unit,
+            title: `Unit ${unit.number}`,
+            backTo: LEARN_UNITS_PATH,
+          }
+        : null;
+    }
+
+    return null;
+  }, [type, value]);
 
   const learnedIdSet = useMemo(() => new Set(learnedIds), [learnedIds]);
   const upcomingUnit = useMemo(() => getUpcomingUnit(learnedIds), [learnedIds]);
@@ -52,13 +86,16 @@ export default function LearnUnit() {
   const studyItem = studyList[0];
 
   const options = useMemo(
-    () => (studyItem && unit ? getOptions(studyItem, unit.words) : []),
-    [studyItem, unit],
+    () =>
+      studyItem && resolved
+        ? getOptions(studyItem, resolved.group.words)
+        : [],
+    [studyItem, resolved],
   );
 
   const handleStart = () => {
-    if (!unit) return;
-    const session = getUnitSession(unit, learnedIds);
+    if (!resolved) return;
+    const session = getGroupSession(resolved.group, learnedIds);
     if (session.length === 0) return;
 
     setActiveSession(session);
@@ -126,21 +163,25 @@ export default function LearnUnit() {
     (location.state as { autoStart?: boolean } | null)?.autoStart,
   );
 
-  const isInvalidUnit = !unit;
+  const isInvalidGroup = !resolved;
   useEffect(() => {
-    if (isInvalidUnit) navigate("/learn", { replace: true });
-  }, [isInvalidUnit, navigate]);
+    if (!isInvalidGroup) return;
+    navigate(type === "topic" ? LEARN_TOPICS_PATH : LEARN_UNITS_PATH, {
+      replace: true,
+    });
+  }, [isInvalidGroup, navigate, type]);
 
-  const isUpcoming = unit !== undefined && upcomingUnit?.number === unit.number;
+  const isUpcoming =
+    resolved?.kind === "unit" && resolved.group === upcomingUnit;
   useEffect(() => {
-    if (!autoStart || !unit || activeSession !== null) return;
+    if (!autoStart || !resolved || activeSession !== null) return;
     if (!isUpcoming) return;
 
     handleStart();
     navigate(location.pathname, { replace: true, state: null });
   }, [
     autoStart,
-    unit,
+    resolved,
     activeSession,
     isUpcoming,
     learnedIds,
@@ -148,10 +189,11 @@ export default function LearnUnit() {
     location.pathname,
   ]);
 
-  if (!unit) return null;
+  if (!resolved) return null;
 
-  const learnedCount = getLearnedCount(unit, learnedIdSet);
-  const isCompleted = learnedCount === unit.words.length;
+  const { group, title, backTo } = resolved;
+  const learnedCount = getLearnedCount(group, learnedIdSet);
+  const isCompleted = learnedCount === group.words.length;
 
   return (
     <div className="relative min-h-dvh bg-base-300">
@@ -160,9 +202,7 @@ export default function LearnUnit() {
       <main className="min-h-dvh flex flex-col items-center gap-4 px-4 pt-28 pb-8">
         {activeSession === null ? (
           <>
-            <h1 className="text-4xl md:text-5xl select-none">
-              Unit {unit.number}
-            </h1>
+            <h1 className="text-4xl md:text-5xl select-none">{title}</h1>
 
             {isCompleted && (
               <span className="badge badge-success">Completed</span>
@@ -172,16 +212,16 @@ export default function LearnUnit() {
               <progress
                 className="progress progress-success w-60"
                 value={learnedCount}
-                max={unit.words.length}
+                max={group.words.length}
               />
             )}
 
             <div className="flex items-center gap-2">
-              <Link to="/learn" className="btn btn-secondary">
+              <Link to={backTo} className="btn btn-secondary">
                 Back
               </Link>
 
-              {isUpcoming && (
+              {!isCompleted && (
                 <button
                   type="button"
                   className="btn btn-primary"
@@ -193,8 +233,8 @@ export default function LearnUnit() {
             </div>
 
             <WordMenuCard
-              title={`${unit.words.length} words`}
-              words={unit.words}
+              title={`${group.words.length} words`}
+              words={group.words}
               learnedIds={learnedIdSet}
             />
           </>

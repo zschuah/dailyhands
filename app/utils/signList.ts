@@ -94,5 +94,9 @@ export const AVAILABLE_LETTERS = Array.from(
 ).sort();
 
 export const AVAILABLE_TAGS = Array.from(
-  new Set(SIGN_LIST.flatMap((sign) => sign.tags).filter(Boolean)),
+  new Set(
+    SIGN_LIST.flatMap((sign) => sign.tags).filter(
+      (tag): tag is string => Boolean(tag),
+    ),
+  ),
 ).sort();

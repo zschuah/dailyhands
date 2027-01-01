@@ -74,8 +74,9 @@ _Avoid_: optimised, output
 **Tag**:
 The metadata pairing an entry's parenthetical sense label with its `tags`
 array: `(Place)` ↔ `place`, `(Country)` ↔ `country`, `(Animal)` ↔ `animal`,
-`(Numeral)` ↔ `numeral`, `(Month)` ↔ `month`, `(Job)` ↔ `job`, `(Brand)` ↔
-`brand`. A suffix without its tag, or a tag without its suffix, is a bug.
+`(Numeral)` ↔ `numeral`, `(Month)` ↔ `month`, `(Job)` ↔ `job`. A suffix
+without its tag, or a tag without its suffix, is a bug — except `(Brand)`,
+which stays in the name as a sense label and carries no tag.
 
 - `place` — a named location: district, estate, city, landmark or venue.
 - `country` — a country.
@@ -86,7 +87,6 @@ array: `(Place)` ↔ `place`, `(Country)` ↔ `country`, `(Animal)` ↔ `animal`
   nouns (`Buyer`, `Clown`) and roles or titles (`Boss (Noun)`, `King`) are not
   jobs; `Grocer`, `Hawker` and `Cashier` are occupations deliberately left
   unlabelled.
-- `brand` — a named company, product or platform.
 
 _Avoid_: tag without suffix, suffix without tag
 
@@ -133,9 +133,19 @@ The user-facing grouping of bank entries by **Lesson label**: one Unit per
 distinct label, numbered from 1 in curriculum order (`L1L3` is Unit 1, `L1L4`
 is Unit 2, …; the extra-word labels `L1L99`, `L2L99`, `L3L99` are ordinary
 Units). A Unit's progress counts its **Unlocked** entries out of all its
-entries. The **Upcoming lesson**'s Unit is the only one that can be taught
-next.
+entries. Any Unit with locked entries can be started in any order; the
+**Upcoming lesson**'s Unit is the Learn page's default next lesson.
 _Avoid_: lesson, chapter, module
+
+**Topic**:
+The user-facing grouping of bank entries by **Tag**: one Topic per tag, named
+after it with a capital — `Animal`, `Country`, `Job`, `Month`, `Numeral`,
+`Place`. A Topic's progress counts its **Unlocked** entries out of all its
+entries. Any Topic with locked entries can be started in any order. A Topic
+is played exactly like a **Unit** — a **Learn session** drawn from its locked
+entries — but its entries span many Units, and unlocked state is shared with
+them.
+_Avoid_: category, theme
 
 **Upcoming lesson**:
 The earliest **Lesson label** in curriculum order — `L1L3` … `L1L11`, `L1L99`,
@@ -151,12 +161,13 @@ unlocked separately. Stored as the user's progress.
 _Avoid_: learned sign, available, open, ticked
 
 **Learn session**:
-A run of up to ten words drawn from the **Upcoming lesson**'s **Unit**: its
-locked entries in alphabetical order by name, first up to ten
-of them (all of them if fewer remain). A session never crosses into another
-lesson, so a Unit with more locked entries than that takes several sessions.
-It ends when every word in it is unlocked; a wrong answer leaves the word
-locked and in the session, to return later in the same session.
+A run of up to ten words drawn from a **Unit** or a **Topic**: its locked
+entries in alphabetical order by name, first up to ten of them (all of them
+if fewer remain). A session never crosses into another group, so a group with
+more locked entries than that takes several sessions. It ends when every word
+in it is unlocked; a wrong answer leaves the word locked and in the session,
+to return later in the same session. The **Upcoming lesson**'s Unit is the
+default next session.
 _Avoid_: lesson, round
 
 ## Streaks

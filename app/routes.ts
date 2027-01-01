@@ -13,7 +13,7 @@ export default [
   layout("layouts/ProtectedRoute.tsx", [
     index("routes/home.tsx"),
     route("learn", "routes/learn.tsx"),
-    route("learn/:unitSlug", "routes/learn-unit.tsx"),
+    route("learn/:type/:value", "routes/learn-group.tsx"),
     route("bank", "routes/bank.tsx"),
     route("hard-mode", "routes/hard-mode.tsx"),
   ]),

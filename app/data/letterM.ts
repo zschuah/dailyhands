@@ -317,7 +317,6 @@ export const letterM: SignProps[] = [
     lesson: "L1L10",
     images: getImages({ name: "mcdonalds", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Mcdonald%27s%20(Brand)",
-    tags: ["brand"],
   },
   {
     id: generateId("Mean (Verb)"),

@@ -279,7 +279,6 @@ export const letterG: SignProps[] = [
     lesson: "L2L99",
     images: getImages({ name: "grab_brand", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Grab%20(Brand)",
-    tags: ["brand"],
   },
   {
     id: generateId("Grandfather"),

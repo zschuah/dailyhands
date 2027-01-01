@@ -19,7 +19,6 @@ export const letterF: SignProps[] = [
     lesson: "L2L99",
     images: getImages({ name: "facebook", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Facebook%20(Brand)",
-    tags: ["brand"],
   },
   {
     id: generateId("Fail"),

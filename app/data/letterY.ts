@@ -103,7 +103,6 @@ export const letterY: SignProps[] = [
     lesson: "L2L99",
     images: getImages({ name: "youtube", formatStatic: "png" }),
     link: "https://blogs.ntu.edu.sg/sgslsignbank/word/?frm-word=Youtube%20(Brand)",
-    tags: ["brand"],
   },
   {
     id: generateId("Yusheng (Food)"),

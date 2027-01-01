@@ -136,7 +136,6 @@ const BankButton = ({
         )}
       >
         <span>{sign.name}</span>
-        {sign.tags && <span>*</span>}
         {isLocked && <PiLockFill className="text-base" aria-hidden="true" />}
       </div>
     </div>
